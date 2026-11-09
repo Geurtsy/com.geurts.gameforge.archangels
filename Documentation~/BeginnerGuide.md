@@ -72,3 +72,9 @@ Use per-role overrides for ordinary project additions. A generated file's owners
 ## Help for code extensions
 
 Ordinary use needs no code. Developers can call the same supported settings/generation APIs described in [API.md](API.md) for custom tooling. That path shares validation and preservation guards; it grants no new account or mutation permissions.
+
+## Setup directly in Unity
+
+The expanded setup card gives four steps. Configure Project and Roles, click Save Settings, then Generate Agent Files. Status distinguishes no saved configuration, unsaved changes, missing/stale output, ready files and preserved conflicts. Choose a role under Use your agents to see its purpose, enter a short task if wanted, and click Copy Start Request. Open the displayed project folder in a custom-agent-capable Codex client and send the short request in a new chat. You do not paste or search for role-definition contents. Copy Project Folder and Show Generated Agent Files are optional navigation aids. Copy Start Request is enabled only when selected generated files match saved settings.
+
+If another process changes saved settings, reload and review. Modified generated files remain conflicts; preserve custom direction in the role override or under another file name before explicitly resolving a collision. This window does not control Codex UI, authorize Notion or launch persistent agents.

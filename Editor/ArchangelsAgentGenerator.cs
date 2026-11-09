@@ -9,6 +9,17 @@ using System.Text.RegularExpressions;
 
 namespace Geurts.GameForge.Archangels.Editor
 {
+    /// <summary>Read-only actual generation state, never a claim that an agent has started.</summary>
+    public sealed class ArchangelsGenerationStatus
+    {
+        public int EnabledRoles { get; internal set; }
+        public int ReadyRoles { get; internal set; }
+        public int PendingChanges { get; internal set; }
+        public int Conflicts { get; internal set; }
+        public string[] Findings { get; internal set; } = Array.Empty<string>();
+        public bool Ready => EnabledRoles > 0 && PendingChanges == 0 && Conflicts == 0 && ReadyRoles == EnabledRoles;
+    }
+
     /// <summary>Generates bounded native Codex files while preserving unrelated routes and custom definitions.</summary>
     public static class ArchangelsAgentGenerator
     {
@@ -77,6 +88,31 @@ namespace Geurts.GameForge.Archangels.Editor
                 throw new IOException("Generation did not complete. Earlier changed targets: " + (completed.Count == 0 ? "none" : string.Join(", ", completed)) + ". " + error.Message, error);
             }
             return "Complete: " + written + " written, " + removed + " unchanged owned disabled definitions removed, " + unchanged + " unchanged. No agents started; no Notion connection made.";
+        }
+
+        /// <summary>Reads every fixed owned target and compares actual bytes with the current saved definitions without creating files.</summary>
+        public static ArchangelsGenerationStatus Inspect(string projectRoot, ArchangelsSettings settings, string definitionRoot)
+        {
+            var status = new ArchangelsGenerationStatus(); var findings = new List<string>();
+            try
+            {
+                string failure = settings.ValidateSettings(); if (failure != null) throw new InvalidDataException(failure);
+                string root = Path.GetFullPath(projectRoot), destination = Path.Combine(root, ".codex", "agents"); CheckedPath(root, destination);
+                string common = File.ReadAllText(Path.Combine(definitionRoot, "Common.md"), Encoding);
+                foreach (var role in settings.roles)
+                {
+                    string path = Path.Combine(destination, "geurts_" + role.identifier + ".toml"); CheckedPath(root, path);
+                    if (role.enabled) CheckedPath(root, path + "." + new string('0', 32) + ".tmp");
+                    if (role.enabled) status.EnabledRoles++;
+                    byte[] original = ReadExisting(path);
+                    if (original != null && !Owned(original)) { status.Conflicts++; findings.Add("Custom/modified file preserved: " + Path.GetFileName(path)); continue; }
+                    byte[] expected = role.enabled ? Encoding.GetBytes(Render(settings, role, common, File.ReadAllText(Path.Combine(definitionRoot, role.identifier + ".md"), Encoding))) : null;
+                    if (!Equal(original, expected)) { status.PendingChanges++; findings.Add(role.enabled ? "Generate/update " + Path.GetFileName(path) : "Remove unchanged disabled " + Path.GetFileName(path)); }
+                    else if (role.enabled) status.ReadyRoles++;
+                }
+            }
+            catch (Exception error) { status.Conflicts++; findings.Add(error.Message); }
+            status.Findings = findings.ToArray(); return status;
         }
 
         /// <summary>Creates a same-directory temporary file and rechecks expected bytes and path ownership before promotion.</summary>

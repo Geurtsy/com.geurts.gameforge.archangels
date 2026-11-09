@@ -161,9 +161,26 @@ namespace Geurts.GameForge.Archangels.Tests
             foreach (var role in settings.roles)
                 File.WriteAllText(Path.Combine(output, "geurts_" + role.identifier + ".toml"), ArchangelsAgentGenerator.Render(settings, role, common, File.ReadAllText(Path.Combine(Definitions, role.identifier + ".md"))), new UTF8Encoding(false));
             settings.projectName = "Quotes \"\"\" and C:\\game\nline";
-            settings.projectRules = "TOML \\\"\"\"\nname = \"injected\"\u0000\t😀";
+            settings.projectRules = "TOML \\\"\"\"\nname = \"injected\"\u0000\tðŸ˜€";
             File.WriteAllText(Path.Combine(output, "escaping.toml"), ArchangelsAgentGenerator.Render(settings, settings.roles[0], common, "role instructions"), new UTF8Encoding(false));
             File.WriteAllText(Path.Combine(output, "expected-rules.txt"), settings.projectRules, new UTF8Encoding(false));
+        }
+
+        /// <summary>Checks visible setup status uses actual current files and never creates targets while inspecting.</summary>
+        [Test]
+        public void SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting()
+        {
+            var settings = new ArchangelsSettings(); var missing = ArchangelsAgentGenerator.Inspect(_root, settings, Definitions);
+            Assert.That(missing.Ready, Is.False); Assert.That(missing.PendingChanges, Is.EqualTo(5));
+            Assert.That(Directory.Exists(Path.Combine(_root, ".codex")), Is.False);
+            ArchangelsAgentGenerator.Generate(_root, settings, Definitions);
+            Assert.That(ArchangelsAgentGenerator.Inspect(_root, settings, Definitions).Ready, Is.True);
+            settings.projectName = "New saved project name";
+            Assert.That(ArchangelsAgentGenerator.Inspect(_root, settings, Definitions).PendingChanges, Is.EqualTo(5));
+            string lead = Path.Combine(_root, ".codex", "agents", "geurts_lead_developer.toml"); File.AppendAllText(lead, "#custom"); byte[] before = File.ReadAllBytes(lead);
+            var conflict = ArchangelsAgentGenerator.Inspect(_root, settings, Definitions);
+            Assert.That(conflict.Ready, Is.False); Assert.That(conflict.Conflicts, Is.EqualTo(1));
+            Assert.That(File.ReadAllBytes(lead), Is.EqualTo(before));
         }
 
         /// <summary>Builds and disposes the actual hidden Toolkit/Odin window without desktop interaction or claiming pixel acceptance.</summary>
@@ -176,6 +193,8 @@ namespace Geurts.GameForge.Archangels.Tests
                 window.CreateGUI();
                 Assert.That(window.rootVisualElement.Query<UnityEngine.UIElements.Button>().ToList().Select(button => button.text), Does.Contain("Save Settings"));
                 Assert.That(window.rootVisualElement.Query<UnityEngine.UIElements.Button>().ToList().Select(button => button.text), Does.Contain("Generate Agent Files"));
+                Assert.That(window.rootVisualElement.Query<UnityEngine.UIElements.Button>().ToList().Select(button => button.text), Does.Contain("Copy Start Request"));
+                Assert.That(window.rootVisualElement.Query<UnityEngine.UIElements.HelpBox>().ToList().Any(box => box.text.Contains("You do not need to find or paste any role definitions")), Is.True);
                 Assert.That(window.rootVisualElement.Query<UnityEngine.UIElements.HelpBox>().ToList().Any(box => box.text.Contains("Continuous recovery is unavailable") || box.text.Contains("GitFlow is not installed")), Is.True);
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }

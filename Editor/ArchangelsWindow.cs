@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.IO;
+using System.Linq;
 using Geurts.GameForge.God;
 using Geurts.GameForge.God.Editor;
 using Sirenix.OdinInspector.Editor;
@@ -25,6 +26,13 @@ namespace Geurts.GameForge.Archangels.Editor
         private HelpBox _result;
         private HelpBox _queueStatus;
         private HelpBox _workerStatus;
+        private HelpBox _setupStatus;
+        private HelpBox _rolePurpose;
+        private DropdownField _startRole;
+        private TextField _startTask;
+        private TextField _startRequest;
+        private Button _copyStart;
+        private Button _revealFiles;
         private Button _save;
         private Button _generate;
         private string _loadFailure;
@@ -40,8 +48,11 @@ namespace Geurts.GameForge.Archangels.Editor
             rootVisualElement.Clear(); ForgeEditorTheme.ApplyToolkit(rootVisualElement);
             var scroll = new ScrollView(); rootVisualElement.Add(scroll);
             var title = new Label("Geurts Game Forge Archangels"); title.AddToClassList("forge-title"); scroll.Add(title);
+            var quickStart = Section("Set up your agents", true);
+            quickStart.Add(new HelpBox("1. In Project below, enter the project name and optional Notion links.\n2. In Roles, choose the agents and any extra direction. The five core roles are ready by default.\n3. Click Save Settings, then Generate Agent Files.\n4. Open this project folder in a Codex client that supports custom agents. In a new chat, use the short start request below. You do not need to find or paste any role definitions.", HelpBoxMessageType.Info));
+            _setupStatus = new HelpBox("Checking saved configuration and actual generated files...", HelpBoxMessageType.Info); quickStart.Add(_setupStatus); scroll.Add(quickStart);
             var help = Section("Help", false);
-            help.Add(new HelpBox("Configure this game, then Save Settings and Generate Agent Files. Open the game in a current Codex client and ask it to use geurts_lead_developer. Start with the design interview. You remain the coordinator.\n\nPrerequisites: God 0.43.0+, licensed Odin Inspector and Quantum Console, current local Commandments, and your own authorized Notion connection when needed.\n\nNotion links are pointers. No model work, network call, package installation or documentation update starts here. The roles inherit your active Codex tools and permissions.\n\nGenerated files live in .codex/agents. Custom edits are preserved as conflicts. Add custom direction in Roles, Save, then Generate again. Disabled roles remove only unchanged owned files.\n\nShare the project settings and generated files through Git. Each teammate connects their own account. See the package's Documentation~/BeginnerGuide.md for handoffs, updates and limitations.", HelpBoxMessageType.Info));
+            help.Add(new HelpBox("Configure this game, then Save Settings and Generate Agent Files. Open the game in a current Codex client and ask it to use geurts_lead_developer. Start with the design interview. You remain the coordinator.\n\nPrerequisites: God 0.44.0+ (requires Compatibility 0.1.0), licensed Odin Inspector and Quantum Console, current local Commandments, and your own authorized Notion connection when needed.\n\nNotion links are pointers. No model work, network call, package installation or documentation update starts here. The roles inherit your active Codex tools and permissions.\n\nGenerated files live in .codex/agents. Custom edits are preserved as conflicts. Add custom direction in Roles, Save, then Generate again. Disabled roles remove only unchanged owned files.\n\nShare the project settings and generated files through Git. Each teammate connects their own account. See the package's Documentation~/BeginnerGuide.md for handoffs, updates and limitations.", HelpBoxMessageType.Info));
             scroll.Add(help);
             _findings = new HelpBox("Not checked", HelpBoxMessageType.Info); scroll.Add(_findings);
             var configuration = Section("Configuration (Project and Roles)", true);
@@ -63,6 +74,18 @@ namespace Geurts.GameForge.Archangels.Editor
             _generate = new Button(GenerateAgentFiles) { text = "Generate Agent Files" }; actions.Add(_generate);
             actions.Add(new Button(ReloadSettings) { text = "Reload Saved Settings (discard unsaved draft)" });
             scroll.Add(actions);
+            var start = Section("Use your agents", true);
+            start.Add(new Label("Project folder: " + ProjectRoot()));
+            start.Add(new Button(() => EditorGUIUtility.systemCopyBuffer = ProjectRoot()) { text = "Copy Project Folder" });
+            _startRole = new DropdownField("Choose an enabled role", new System.Collections.Generic.List<string> { "Lead Developer" }, 0); start.Add(_startRole);
+            _rolePurpose = new HelpBox("", HelpBoxMessageType.Info); start.Add(_rolePurpose);
+            _startTask = new TextField("What should it help with?") { multiline = true, value = "" }; start.Add(_startTask);
+            _startRequest = new TextField("Short request for Codex") { multiline = true, isReadOnly = true }; start.Add(_startRequest);
+            _copyStart = new Button(() => { EditorGUIUtility.systemCopyBuffer = _startRequest.value; Outcome("Start request copied. Open this project in Codex and send the request in a new chat. Files alone do not start agents.", false); }) { text = "Copy Start Request" }; start.Add(_copyStart);
+            _revealFiles = new Button(() => EditorUtility.RevealInFinder(Path.Combine(ProjectRoot(), ".codex", "agents"))) { text = "Show Generated Agent Files" }; start.Add(_revealFiles);
+            start.Add(new Button(RefreshFindings) { text = "Check Setup and Generated Files" });
+            start.Add(new HelpBox("Codex uses your existing account, tools and permissions. Each teammate opens the same project and authorizes their own Notion connection. Generation does not authenticate Notion, start AI work or keep agents running. The optional queue worker has separate explicit controls above.", HelpBoxMessageType.Info));
+            _startRole.RegisterValueChangedCallback(_ => RefreshStartRequest()); _startTask.RegisterValueChangedCallback(_ => RefreshStartRequest()); scroll.Add(start);
             _result = new HelpBox("Not run. No agents are running because of this window.", HelpBoxMessageType.Info); scroll.Add(_result);
             if (_settings == null || _loadedPayload == null) LoadSettings(); else RebuildProperties();
             RefreshFindings();
@@ -146,6 +169,7 @@ namespace Geurts.GameForge.Archangels.Editor
             try
             {
                 RequireActionReady();
+                if (!File.Exists(Path.Combine(ProjectRoot(), "ProjectSettings", "GeurtsGameForge", ArchangelsBrick.PackageIdentity + ".json"))) throw new IOException("Save Settings first, then generate your shared agent files.");
                 var store = Store(); var saved = store.Load<ArchangelsSettings>(ArchangelsBrick.PackageIdentity);
                 if (store.Read(ArchangelsBrick.PackageIdentity).json != _loadedPayload || JsonUtility.ToJson(saved) != JsonUtility.ToJson(_settings))
                     throw new IOException("Save Settings first, or reload settings changed elsewhere, then generate.");
@@ -182,7 +206,78 @@ namespace Geurts.GameForge.Archangels.Editor
             if (_queueStatus != null) _queueStatus.text = ArchangelsQueueSupport.Status;
             _findings.messageType = failure == null ? HelpBoxMessageType.Info : HelpBoxMessageType.Error;
             _findings.text = failure == null ? "Information: Project and Roles configuration checked. Save and generation remain explicit. Notion access and rendered appearance have not been checked." : "Error in Project / Roles configuration: " + failure;
-            _save?.SetEnabled(failure == null); _generate?.SetEnabled(failure == null);
+            _save?.SetEnabled(failure == null); _generate?.SetEnabled(failure == null && File.Exists(Path.Combine(ProjectRoot(), "ProjectSettings", "GeurtsGameForge", ArchangelsBrick.PackageIdentity + ".json")));
+            RefreshSetup(failure);
+        }
+
+        /// <summary>Shows unsaved, missing, ready and preserved-conflict states from actual saved payload and fixed target bytes.</summary>
+        private void RefreshSetup(string failure)
+        {
+            if (_setupStatus == null) return;
+            bool ready = false; string message; bool failed = false;
+            try
+            {
+                if (failure != null) { message = "Setup blocked: " + failure; failed = true; }
+                else
+                {
+                    var store = Store(); var saved = store.Load<ArchangelsSettings>(ArchangelsBrick.PackageIdentity);
+                    if (!File.Exists(Path.Combine(ProjectRoot(), "ProjectSettings", "GeurtsGameForge", ArchangelsBrick.PackageIdentity + ".json"))) message = "Step 3: Save Settings first. This project has no saved Archangels configuration yet.";
+                    else if (store.Read(ArchangelsBrick.PackageIdentity).json != _loadedPayload || JsonUtility.ToJson(saved) != JsonUtility.ToJson(_settings)) message = "Step 3: Save Settings first. Your project/role draft has changes; generated files still use the saved settings.";
+                    else
+                    {
+                        var package = PackageInfo.FindForAssembly(typeof(ArchangelsWindow).Assembly);
+                        if (package == null) throw new IOException("Resolve Archangels as its own package first.");
+                        var state = ArchangelsAgentGenerator.Inspect(ProjectRoot(), saved, Path.Combine(package.resolvedPath, "RoleDefinitions~"));
+                        ready = state.Ready;
+                        if (state.Conflicts != 0) { failed = true; message = "Conflict preserved. Review the named file; copy its custom changes into the role override or preserve it under another name, then explicitly resolve this collision.\n" + string.Join("\n", state.Findings); }
+                        else if (state.EnabledRoles == 0) message = "Step 2: Enable a role in the Roles tab, then Save and Generate.";
+                        else if (!ready) message = "Step 3: Generate Agent Files. " + state.PendingChanges + " saved file changes are waiting; " + state.ReadyRoles + " roles already match.";
+                        else message = "Ready: " + state.ReadyRoles + " selected agent files match your saved project settings. Step 4: open this project in Codex and use Copy Start Request below. No agent has been started by this window.";
+                    }
+                }
+            }
+            catch (Exception error) { message = "Setup unavailable: " + error.Message; failed = true; }
+            _setupStatus.text = message; _setupStatus.messageType = failed ? HelpBoxMessageType.Error : HelpBoxMessageType.Info;
+            _copyStart?.SetEnabled(ready); _revealFiles?.SetEnabled(ready);
+            if (_startRole != null)
+            {
+                string previous = _startRole.value;
+                var choices = _settings?.roles?.Where(role => role != null && role.enabled).Select(role => RoleLabel(role.identifier)).ToList() ?? new System.Collections.Generic.List<string>();
+                _startRole.choices = choices; _startRole.SetValueWithoutNotify(choices.Contains(previous) ? previous : choices.FirstOrDefault() ?? "");
+                _startRole.SetEnabled(choices.Count > 0); RefreshStartRequest();
+            }
+        }
+
+        /// <summary>Builds only a short explicit task request; it never pastes role contents or executes a model/client.</summary>
+        private void RefreshStartRequest()
+        {
+            if (_startRequest == null || _settings?.roles == null) return;
+            var selected = _settings.roles.FirstOrDefault(role => role != null && role.enabled && RoleLabel(role.identifier) == _startRole.value);
+            if (selected == null) { _startRequest.SetValueWithoutNotify(""); _rolePurpose.text = "Choose an enabled role after saving/generating."; return; }
+            string task = string.IsNullOrWhiteSpace(_startTask.value) ? selected.identifier == "lead_developer" ? "Interview me about this project, one useful question at a time. Help me prepare the GDD and clear tasks before building." : "Help with the next clear task for your role. Confirm the task boundary and current project evidence first." : _startTask.value;
+            _startRequest.SetValueWithoutNotify("Use the geurts_" + selected.identifier + " agent for " + _settings.projectName + ". " + task);
+            _rolePurpose.text = RolePurpose(selected.identifier);
+        }
+
+        /// <summary>Uses clear human role labels while keeping generated identifiers stable.</summary>
+        private static string RoleLabel(string identifier)
+        {
+            switch (identifier) { case "lead_developer": return "Lead Developer"; case "programmer": return "Programmer"; case "forge_specialist": return "Forge Specialist"; case "tester": return "Tester"; case "reviewer": return "Reviewer"; case "gitflow_queue_steward": return "GitFlow Queue Steward"; default: return identifier; }
+        }
+
+        /// <summary>Explains each enabled role without requiring a separate guide or agent-definition lookup.</summary>
+        private static string RolePurpose(string identifier)
+        {
+            switch (identifier)
+            {
+                case "lead_developer": return "Start here: asks useful design questions, helps build the Notion GDD, records decisions and coordinates clear ready tasks. You remain the coordinator.";
+                case "programmer": return "Implements a bounded task while preserving the approved design and reporting discoveries.";
+                case "forge_specialist": return "Checks the actual current installed Forge documentation, reusable bricks, dependencies and compliance.";
+                case "tester": return "Checks requirements, meaningful tests, bugs and what still needs real gameplay verification.";
+                case "reviewer": return "Reviews the implementation and evidence before handoff; does not assume untested behavior works.";
+                case "gitflow_queue_steward": return "Helps diagnose the configured GitFlow queue. This chat request is not a continuous worker; continuous operation uses the separate explicit boot-worker setup.";
+                default: return "Use the selected saved role for a clear project task.";
+            }
         }
 
         /// <summary>Retains genuine operation failures in the view and routes them through God's optional capture-only logging.</summary>

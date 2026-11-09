@@ -30,7 +30,7 @@
       "sourceFiles": [
         {
           "path": "Editor/ArchangelsAgentGenerator.cs",
-          "sha256": "2e5f6a245d07a6b77c5df83ce74a2c6056a816c05df04c716e2f46de89d7fcad"
+          "sha256": "9a6f8aeabe8feb736d681a3f22a0e8f5d9a39873f3c2c548464ed9b17c9516d7"
         },
         {
           "path": "Editor/ArchangelsBrick.cs",
@@ -50,7 +50,7 @@
         },
         {
           "path": "Editor/ArchangelsWindow.cs",
-          "sha256": "b0ec409488ffa56ef04ff041409519c721b019c30ec4e40a402e9ee515042021"
+          "sha256": "ccdaedf9f346243a33df4fc779608ba131d1edaf1b12e34310c22a3e637414d8"
         }
       ]
     }
@@ -137,5 +137,6 @@
     "failed": 0,
     "scope": "bounded eligibility, backoff persistence, optional actual installation and no duplicate publisher operation",
     "actualRuntime": "Boot task installed, observed running with heartbeat and actual same-S4U-context Git read/local Codex login. Currently held disabled for coordinated dedicated runner maintenance; must be reenabled after reviewed adoption."
-  }
+  },
+  "guidedSetupNativeRetest": "Pending: current own-source warning4/warnaserror compile passes; new status regression and guided hidden-window checks await native candidate test."
 }
