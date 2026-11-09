@@ -1,6 +1,14 @@
 # Archangels validation
 
-## Status
+## Current initial release acceptance
+
+The source-bound [release receipt](Evidence/Release0.1.0.json) supersedes historical candidate publication status below. All seven current C# files exactly match native-tested44a8805:11/11checks passed, with no failed/skipped Archangels checks. The complete67-assembly default-diagnostic qualification is centralized once in Compatibilityv0.1.0:zero diagnostics,2,546inputs unchanged, both Archangels Editor/test assemblies included. All seven current C# raw hashes match that qualified source. Native immutable-package warn0 remains disclosed; only private complete-response copies restore default policy. Nine current worker regressions pass; the unchanged source IPC protocol has isolated actual Windows persistence/duplicate-launch/cleanup evidence, and is not deployed to live Dreadvault.
+
+Visual acceptance is explicitly user-waived, not passed: “Ignore visual checks and push. Continue live queue.” Desktop control stays stopped. Compiler and functional requirements were not waived. Real reboot/pre-sign-in operation, native Notion writes, voice behavior, native Steam/network/player services and autonomous game-source repair remain outside this release's verified scope. Generating files starts no agents and provides no authentication. God0.44.0 is the required package floor; Compatibility0.1.0 is required transitively. The stale repository-identity paragraph in AGENTS.md remains untouched after automatic review rejection; README/package metadata identify the actual private repository.
+
+The following sections retain historical evidence and its original limitations; they do not describe current remote publication or runtime state.
+
+## Historical candidate status
 
 Local candidate0.1.0: **10 historical Editor behavior tests passed, 0 failed/skipped** at f337a634. That fixture inherited suppressCommonWarnings=1 / warning level0; it is **not** the strict zero-warning gate. The current owning C# source, including boot-setup controls, separately compiles at visible warning level4 with all nowarn entries removed and warnings as errors, producing zero own-source diagnostics against real dependencies. This component check does not recompile dependency sources or establish native UI acceptance. Six worker checks pass. Python3.14.7 independently parses all six current actual-renderer TOMLs, verifies escaping/hashes/CRLF and confirms no forced model/effort fields. The durable record is [Validation.json](Validation.json).
 

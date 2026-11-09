@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "packageId": "com.geurts.gameforge.archangels",
+  "packageVersion": "0.1.0",
+  "publicationReady": true,
+  "compiledAndNativeSourceCommit": "44a88053e44c74389f9777a660cf64082af15bab",
+  "currentCSharpFiles": [
+    {
+      "path": "Editor/ArchangelsAgentGenerator.cs",
+      "rawSha256": "9a6f8aeabe8feb736d681a3f22a0e8f5d9a39873f3c2c548464ed9b17c9516d7"
+    },
+    {
+      "path": "Editor/ArchangelsBrick.cs",
+      "rawSha256": "fc4fda076567d320ae76997216a1cdcd2528de41df150da0b558f170f6b7c07f"
+    },
+    {
+      "path": "Editor/ArchangelsQueueSupport.cs",
+      "rawSha256": "6b34e8e02d78fd83ab46ca02b6f0f1bf87616853cb3429713cd26b0bfe82e11e"
+    },
+    {
+      "path": "Editor/ArchangelsQueueWorkerEditor.cs",
+      "rawSha256": "8b6cddb213bebd071afc3a12483bd027a4fb696dc7f46fede0c092de82b016fc"
+    },
+    {
+      "path": "Editor/ArchangelsSettings.cs",
+      "rawSha256": "dcaf02d97b51dd4f326c3208a5c6c648298a2204d58581d2cce4da87e17b2f5a"
+    },
+    {
+      "path": "Editor/ArchangelsWindow.cs",
+      "rawSha256": "ccdaedf9f346243a33df4fc779608ba131d1edaf1b12e34310c22a3e637414d8"
+    },
+    {
+      "path": "Tests/Editor/ArchangelsGenerationTests.cs",
+      "rawSha256": "bcbb972978432a46dc367c5eb150f1c47ebadbddadc6b052195788658a5c983a"
+    }
+  ],
+  "nativeBehavior": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "Documentation~/Evidence/GuidedSetupNative44.json",
+    "sha256": "4e2fad49b8332544dda68de568f4a8b32675f7f3a9426baf756e17789141de77"
+  },
+  "completeCompilerQualification": {
+    "source": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility/blob/v0.1.0/Documentation~/Validation/Forge67Policy262/qualification.json",
+    "sha256": "62ff0c95f1378b65eee6d1179d087cea2c1fea105f08080332d7dd212c53025a",
+    "assemblies": 67,
+    "diagnostics": 0,
+    "inputs": 2546,
+    "inputsUnchanged": true,
+    "policy": "native-default-diagnostics-v1",
+    "archangelsEditorAndTestAssembliesPresent": true,
+    "allSevenCurrentCSharpFilesRawMatch": true,
+    "nativeWarn0Disclosed": true
+  },
+  "host": {
+    "regressionsPassed": 9,
+    "sourceSha256": "46931b41036d7426f0a4babc74b5f5a3dadb827013254140af3d48746adb55ea",
+    "isolatedWindowsLifecyclePassed": true,
+    "liveIpcDeployed": false,
+    "genuineRebootVerified": false
+  },
+  "roles": {
+    "core": 5,
+    "optionalDefaultOff": 1,
+    "modelOrReasoningPins": false
+  },
+  "visualAcceptance": {
+    "status": "user-waived",
+    "visualWaived": true,
+    "passed": false,
+    "userInstruction": "Ignore visual checks and push. Continue live queue.",
+    "desktopControlStopped": true,
+    "compilerWaived": false,
+    "functionalFailuresWaived": false
+  },
+  "prerequisites": {
+    "godMinimum": "0.44.0",
+    "compatibilityTransitive": "0.1.0",
+    "licensedOdinAndQuantumConsoleRequired": true
+  },
+  "limits": [
+    "Visual acceptance user-waived, not passed; desktop control stays stopped.",
+    "Generate writes definitions and never launches agents or authenticates Notion.",
+    "Continuous operation requires explicit Windows task setup plus installed GitFlow and supported existing game runner; no daemon starts on package installation.",
+    "New host IPC protocol is tested in isolation and is not deployed to live Dreadvault. Genuine reboot/pre-sign-in survival remains unverified.",
+    "No native Steam/network/player/voice/Notion-write or successful autonomous source-repair claim.",
+    "A stale repository-identity paragraph in AGENTS.md is retained due automatic review rejection; README/package metadata identify the verified owner."
+  ]
+}

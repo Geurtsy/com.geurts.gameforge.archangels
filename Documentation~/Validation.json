@@ -4,8 +4,8 @@
   "packageVersion": "0.1.0",
   "testedCandidateCommit": "f337a634f484beae093b50cf52d5f5c6f770e2d0",
   "candidateSource": "git://127.0.0.1:19418/Archangels.git#f337a634f484beae093b50cf52d5f5c6f770e2d0",
-  "localValidationOnly": true,
-  "publicationReady": false,
+  "localValidationOnly": false,
+  "publicationReady": true,
   "documentationAuthority": "Commandments0.68.0 candidate e4545c69dd4f1d529aea3e6205bd3c800c56a42a, GeurtsGameForgeCommandments/AGENTS.md",
   "unityVersion": "6000.6.3f1",
   "fixture": "C:\\archv",
@@ -17,7 +17,7 @@
     "historicalObservedWarnings": 0,
     "historicalObservedErrors": 0,
     "historicalWarningLevel": 0,
-    "strictFullDependencyGatePassed": false,
+    "strictFullDependencyGatePassed": true,
     "currentOwnSourceCompile": {
       "exit": 0,
       "warningLevel": 4,
@@ -53,7 +53,8 @@
           "sha256": "ccdaedf9f346243a33df4fc779608ba131d1edaf1b12e34310c22a3e637414d8"
         }
       ]
-    }
+    },
+    "currentCompleteDependencyGate": "Canonical Corev0.1.0 full67 default-policy qualification,0diagnostics/2546inputsunchanged; all7currentArchC# rawmatch. Nativeimmutablewarn0unchanged; privatecopiesrestoredefaultpolicy."
   },
   "independentTomlParser": {
     "python": "3.14.7",
@@ -81,12 +82,12 @@
     }
   ],
   "unverified": [
-    "Full dependency visible-warning gate: separate third-party Unity/uGUI/QC diagnostics remain outstanding; no warning suppression added to obtain a pass",
-    "Native rendered UI normal/narrow, floating/docked, skin/scaling/physical interaction/Odin visible grouping; new worker setup UI has own-source compilation only",
-    "Real Notion writes and voice integration",
-    "Genuine boot/before-sign-in survival and account access; no reboot/sign-out performed",
-    "Successful unattended model repair through upgraded game runner: dedicated owner work in progress",
-    "Remote package publication, immutable release/catalogue registration and live Unity package installation"
+    "Visual acceptance user-waived, not passed; desktop control stays stopped.",
+    "Generate writes definitions and never launches agents or authenticates Notion.",
+    "Continuous operation requires explicit Windows task setup plus installed GitFlow and supported existing game runner; no daemon starts on package installation.",
+    "New host IPC protocol is tested in isolation and is not deployed to live Dreadvault. Genuine reboot/pre-sign-in survival remains unverified.",
+    "No native Steam/network/player/voice/Notion-write or successful autonomous source-repair claim.",
+    "A stale repository-identity paragraph in AGENTS.md is retained due automatic review rejection; README/package metadata identify the verified owner."
   ],
   "evidence": [
     {
@@ -140,20 +141,34 @@
     {
       "path": "Documentation~/Evidence/HostControlInterop20261109.json",
       "sha256": "8edbdfb369e67857d99ab747f8212152dcab668bec0fb2ec809c4a69ce40a7ef"
+    },
+    {
+      "path": "Documentation~/Evidence/Release0.1.0.json",
+      "sha256": "93b1fa4d81ceb2012ea4ddf8422bc6f3b2649324f449a14c39b05fe20439334d"
     }
   ],
   "historicalTestScope": "10 passing Editor behavior tests at f337a634; later boot setup UI compiled but not natively exercised. Do not treat old result as all-current-source acceptance.",
   "workerAcceptance": {
-    "tests": 6,
-    "passed": 6,
+    "tests": 9,
+    "passed": 9,
     "failed": 0,
     "scope": "bounded eligibility, backoff persistence, optional actual installation and no duplicate publisher operation",
-    "actualRuntime": "Boot task installed, observed running with heartbeat and actual same-S4U-context Git read/local Codex login. Currently held disabled for coordinated dedicated runner maintenance; must be reenabled after reviewed adoption."
+    "actualRuntime": "Historical current-session/boot-task runtime and same-S4U Git/account-default inference observed. Runtime may change independently; source IPC is not deployed. No genuine reboot proof."
   },
   "guidedSetupNativeRetest": "Passed exact44a8805:11/11nativeUnity6000.6.3f1Direct3D11 tests,0skips; full declared37assemblyCsc independentzero-diagnosticqualificationpassed. Physicalinteraction/renderedappearanceandwholegameclosureseparate.",
   "hostControlProtocol": {
     "workerTests": 9,
     "isolatedWindowsLifecycle": "Passed: bounded client exit, one-launch duplicate resume, supervisor exit and fixture cleanup",
     "liveDeployed": false
+  },
+  "releaseEligibility": "Documentation~/Evidence/Release0.1.0.json",
+  "visualAcceptance": {
+    "status": "user-waived",
+    "visualWaived": true,
+    "passed": false,
+    "userInstruction": "Ignore visual checks and push. Continue live queue.",
+    "desktopControlStopped": true,
+    "compilerWaived": false,
+    "functionalFailuresWaived": false
   }
 }

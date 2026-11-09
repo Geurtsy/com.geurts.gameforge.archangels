@@ -10,5 +10,10 @@
   },
   "author": {
     "name": "Geurts Game Forge"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/com.geurts.gameforge.archangels.git"
+  },
+  "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.archangels/blob/main/README.md"
 }

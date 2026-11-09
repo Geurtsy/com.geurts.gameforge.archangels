@@ -8,11 +8,11 @@ These files configure supported local Codex clients. They do not automatically c
 
 ## Installation status and prerequisites
 
-This is a local source candidate, not a released Forge installation. The repository owner/visibility and real remote URL have not been selected. Do not paste a guessed GitHub address into Unity or substitute a live local/embedded package.
+Archangels is distributed from the [private Geurtsy source repository](https://github.com/Geurtsy/com.geurts.gameforge.archangels). Choose its verified immutable release explicitly; a source release does not automatically install or start anything.
 
-Before team installation, the owner must publish the tested package to its actual Git remote, finish outstanding acceptance, create an immutable release and add that real target to the Commandments catalogue. Each consumer then explicitly installs that released Git target through Forge/Unity Package Manager after God and the licensed prerequisites are ready. Updates also remain explicit. Nothing in this package installs or updates another package.
+Each teammate explicitly installs the same released Git target through Forge/Unity Package Manager after God and the licensed prerequisites are ready. Verify the release and current catalogue target before installation. Share the project settings and generated definitions through the game repository; each person authorizes their own tools/connections. Updates also remain explicit. Nothing in this package installs or updates another package.
 
-Required: supported Windows Unity6000.6.3f1+, God0.43.0+, separately acquired licensed Odin Inspector and Quantum Console, and the project's current Forge prerequisites. For game work, maintain a current installed Commandments copy with `GeurtsGameForgeCommandments/AGENTS.md`. Notion use additionally needs an authorized Notion connection with access to the configured pages. A URL is not authentication.
+Required: supported Windows Unity6000.6.3f1+, God0.44.0+, separately acquired licensed Odin Inspector and Quantum Console, and the project's current Forge prerequisites. For game work, maintain a current installed Commandments copy with `GeurtsGameForgeCommandments/AGENTS.md`. Notion use additionally needs an authorized Notion connection with access to the configured pages. A URL is not authentication.
 
 ## Configure a game in Unity
 
