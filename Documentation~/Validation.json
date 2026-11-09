@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.archangels",
+  "packageVersion": "0.1.0",
+  "testedCandidateCommit": "f337a634f484beae093b50cf52d5f5c6f770e2d0",
+  "candidateSource": "git://127.0.0.1:19418/Archangels.git#f337a634f484beae093b50cf52d5f5c6f770e2d0",
+  "localValidationOnly": true,
+  "publicationReady": false,
+  "documentationAuthority": "Commandments0.68.0 candidate e4545c69dd4f1d529aea3e6205bd3c800c56a42a, GeurtsGameForgeCommandments/AGENTS.md",
+  "unityVersion": "6000.6.3f1",
+  "fixture": "C:\\archv",
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "compilerDiagnostics": {
+    "warnings": 0,
+    "errors": 0,
+    "warningsAsErrors": false,
+    "responseFiles": [
+      {
+        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.dll.mvfrm.rsp",
+        "warningsAsErrors": false,
+        "sha256": "01513d67b35317c6a08ce56160bcfc8dadd2198686ddca9d0bd2d0b19cd7e44e"
+      },
+      {
+        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.rsp",
+        "warningsAsErrors": true,
+        "sha256": "7b80beb0d20443f4e838f0bdcf4cf031025951ebeeaa729059dc8825e94fecb1"
+      },
+      {
+        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.Tests.dll.mvfrm.rsp",
+        "warningsAsErrors": false,
+        "sha256": "01513d67b35317c6a08ce56160bcfc8dadd2198686ddca9d0bd2d0b19cd7e44e"
+      },
+      {
+        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.Tests.rsp",
+        "warningsAsErrors": true,
+        "sha256": "5e64f6defd16db08441d8a49277aeed517cbddfb5f9d1594c8362a9d21fc9e64"
+      }
+    ]
+  },
+  "independentTomlParser": {
+    "python": "3.14.7",
+    "rolesParsed": 6,
+    "escaping": "passed",
+    "ownership": "passed",
+    "crlf": "passed"
+  },
+  "privateDependencyProfile": [
+    {
+      "name": "Odin4.0.2.4",
+      "allPresentFilesByteEqual": true,
+      "absentAfterImport": [
+        "Odin Inspector/Modules/Unity.Mathematics/MathematicsDrawers.cs",
+        "Odin Inspector/Modules/Unity.Mathematics/Sirenix.OdinInspector.Modules.UnityMathematics.asmdef"
+      ]
+    },
+    {
+      "name": "Existing private repaired Quantum Console profile",
+      "allPresentFilesByteEqual": true,
+      "absentAfterImport": []
+    }
+  ],
+  "unverified": [
+    "Native rendered normal/narrow UI, floating/docked/light/dark/high-DPI/physical interaction and visible Odin grouping",
+    "Real Notion writes, voice and model orchestration",
+    "Actual continuous queue recovery/hosting - separate work remains in progress",
+    "Remote publication, release/catalogue registration and live consumer installation"
+  ],
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Archangels.xml",
+      "sha256": "747afb3538721b9ee67e0b76d308ac9c30078c96a39a46c32e633ac9849ea9ce"
+    },
+    {
+      "path": "Documentation~/Evidence/DependencyHashes.json",
+      "sha256": "4b83c8bab8083dfa41b590ba2418fbe9f6f4a10dddbcd0db4ee73195207a0b54"
+    },
+    {
+      "path": "Documentation~/Evidence/packages-lock.json",
+      "sha256": "cfe532c306e0ecb552ada1f498530724994e0e05c1698c33cedefe5424eae89f"
+    },
+    {
+      "path": "Documentation~/Evidence/Unity6000.6.3f1.log",
+      "sha256": "228c8fbd4315769a869c7ae8651109b01efcea723b362bc8fd8e26802f594377"
+    }
+  ]
+}

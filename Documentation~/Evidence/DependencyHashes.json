@@ -1,0 +1,1701 @@
+[
+  {
+    "name": "Odin4.0.2.4",
+    "sourceRoot": "C:\\gfrv\\Assets\\Plugins\\Sirenix",
+    "files": [
+      {
+        "path": "Assemblies/NoEditor/Sirenix.Serialization.dll",
+        "sourceSha256": "2aa3e18478f330fcad52f853663f2491dc4f8770bafc4dcff72f196512ca5755",
+        "fixtureSha256": "2aa3e18478f330fcad52f853663f2491dc4f8770bafc4dcff72f196512ca5755",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/NoEditor/Sirenix.Utilities.dll",
+        "sourceSha256": "0c6d1642fd824f5002c57c290eae1772fbbdf3f52ddfb0ad13c9be3f51de3c9e",
+        "fixtureSha256": "0c6d1642fd824f5002c57c290eae1772fbbdf3f52ddfb0ad13c9be3f51de3c9e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/NoEmitAndNoEditor/Sirenix.Serialization.dll",
+        "sourceSha256": "b94dead80a79c1b69552e08c27a589b16c22ab2326498ec331f9f5a5f9a89249",
+        "fixtureSha256": "b94dead80a79c1b69552e08c27a589b16c22ab2326498ec331f9f5a5f9a89249",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/NoEmitAndNoEditor/Sirenix.Utilities.dll",
+        "sourceSha256": "13d8298912010df89b5762b155bbc2eac2e0fd62a19db51f37acd3eba4364ec8",
+        "fixtureSha256": "13d8298912010df89b5762b155bbc2eac2e0fd62a19db51f37acd3eba4364ec8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.OdinInspector.Attributes.dll",
+        "sourceSha256": "50f8ef46371268b1f2fa0dad5c2887571b4a6b5d3505e59cf7b5945b82108acf",
+        "fixtureSha256": "50f8ef46371268b1f2fa0dad5c2887571b4a6b5d3505e59cf7b5945b82108acf",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.OdinInspector.Editor.dll",
+        "sourceSha256": "fcb804920ba956132970bcef4a6ef9f63dc58497b4ded0d50fc3ca17cec28d64",
+        "fixtureSha256": "fcb804920ba956132970bcef4a6ef9f63dc58497b4ded0d50fc3ca17cec28d64",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.Reflection.Editor.dll",
+        "sourceSha256": "b65310f8539810f60b44dff689819cfa2b1177513a997a648121c270bc2d9210",
+        "fixtureSha256": "b65310f8539810f60b44dff689819cfa2b1177513a997a648121c270bc2d9210",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.Serialization.Config.dll",
+        "sourceSha256": "7fef7ec5db0b2f01018171cfd3329e9a9c91f4b233ed64bdb7485feba254a6b4",
+        "fixtureSha256": "7fef7ec5db0b2f01018171cfd3329e9a9c91f4b233ed64bdb7485feba254a6b4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.Serialization.dll",
+        "sourceSha256": "2dc86640dc3a992e2901a0a86f50bb3b48e93b558da96c982dfd5779f0956f5f",
+        "fixtureSha256": "2dc86640dc3a992e2901a0a86f50bb3b48e93b558da96c982dfd5779f0956f5f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.Utilities.dll",
+        "sourceSha256": "8a7d6062d8264dde432c7ce6ba142f5999d6bf9776e9829c1d331a0dd99a8051",
+        "fixtureSha256": "8a7d6062d8264dde432c7ce6ba142f5999d6bf9776e9829c1d331a0dd99a8051",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Assemblies/Sirenix.Utilities.Editor.dll",
+        "sourceSha256": "9470deb320634c921fbd37b617b3d69660a614f23c4285a54a6135e93143dff4",
+        "fixtureSha256": "9470deb320634c921fbd37b617b3d69660a614f23c4285a54a6135e93143dff4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Odin Inspector/Modules/Unity.Mathematics/MathematicsDrawers.cs",
+        "sourceSha256": "e681ae183bcd54ffa75ef736287f7a9c7b37864ff152dd874e6f7b855be437ed",
+        "fixtureSha256": null,
+        "equal": false,
+        "observation": "Absent after Odin module import; Unity.Mathematics not installed in fixture"
+      },
+      {
+        "path": "Odin Inspector/Modules/Unity.Mathematics/Sirenix.OdinInspector.Modules.UnityMathematics.asmdef",
+        "sourceSha256": "6226f60e9ce8e88f632cdeb2645cf6cf71c0eb99b55048db93e397a74a695499",
+        "fixtureSha256": null,
+        "equal": false,
+        "observation": "Absent after Odin module import; Unity.Mathematics not installed in fixture"
+      }
+    ],
+    "allPresentFilesEqual": true,
+    "absentAfterImport": [
+      "Odin Inspector/Modules/Unity.Mathematics/MathematicsDrawers.cs",
+      "Odin Inspector/Modules/Unity.Mathematics/Sirenix.OdinInspector.Modules.UnityMathematics.asmdef"
+    ]
+  },
+  {
+    "name": "Existing private repaired Quantum Console profile",
+    "sourceRoot": "C:\\gfcfront\\Assets\\Plugins\\QFSW",
+    "files": [
+      {
+        "path": "Quantum Console/Source/Demo Scene/QFSW.QC.Demo.asmdef",
+        "sourceSha256": "07de64c8bc3230e979d605394b16d00e9165ec1f5de70c6c35118b35f63a7bbb",
+        "fixtureSha256": "07de64c8bc3230e979d605394b16d00e9165ec1f5de70c6c35118b35f63a7bbb",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Demo Scene/Scripts/Gate.cs",
+        "sourceSha256": "8b6bec996d907e42995ebae726ba42a665e2a3c98cfaf401845cc3efb70598d8",
+        "fixtureSha256": "8b6bec996d907e42995ebae726ba42a665e2a3c98cfaf401845cc3efb70598d8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Demo Scene/Scripts/Robot.cs",
+        "sourceSha256": "7384eaec65e210bb1745a6411084d37ce70444c6d499f15f25dc6f26be40505f",
+        "fixtureSha256": "7384eaec65e210bb1745a6411084d37ce70444c6d499f15f25dc6f26be40505f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Demo Scene/Scripts/RobotCollector.cs",
+        "sourceSha256": "625d612cc5ab322a88392861d1505e96ae302723395eda02e39b2bc6125bd6f0",
+        "fixtureSha256": "625d612cc5ab322a88392861d1505e96ae302723395eda02e39b2bc6125bd6f0",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Demo Scene/Scripts/RobotSpawner.cs",
+        "sourceSha256": "0d8028aee0f5b3e31ce2fd85199c16fd5e2d34d39269d2e21e72642f8f6ba2ba",
+        "fixtureSha256": "0d8028aee0f5b3e31ce2fd85199c16fd5e2d34d39269d2e21e72642f8f6ba2ba",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/ApplicationCommands.cs",
+        "sourceSha256": "eb25ab60664b3c72a38e8844873a78f35b2079ffcafb27e3e67e932274a40c95",
+        "fixtureSha256": "eb25ab60664b3c72a38e8844873a78f35b2079ffcafb27e3e67e932274a40c95",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/CoroutineCommands.cs",
+        "sourceSha256": "30237905a423e7509b97b5523fbba1354a2cb42b38796d3c1631f3e99b914c83",
+        "fixtureSha256": "30237905a423e7509b97b5523fbba1354a2cb42b38796d3c1631f3e99b914c83",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/EditorCommands.cs",
+        "sourceSha256": "4cc1f65fa2095dac4467e98db1506aad0a1ee0a0fb22cc4a813704d8f740b410",
+        "fixtureSha256": "4cc1f65fa2095dac4467e98db1506aad0a1ee0a0fb22cc4a813704d8f740b410",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/CodeCompiler.cs",
+        "sourceSha256": "724f019534d825bed0a484258d4d043b8381bf0565a12b312ebdf613b3a0cf51",
+        "fixtureSha256": "724f019534d825bed0a484258d4d043b8381bf0565a12b312ebdf613b3a0cf51",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/CustomDynamicDriver.cs",
+        "sourceSha256": "b988218922d36d866d5355cce2436eef63dab76f72e03a979e1960439aed9e18",
+        "fixtureSha256": "b988218922d36d866d5355cce2436eef63dab76f72e03a979e1960439aed9e18",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/CustomReportPrinter.cs",
+        "sourceSha256": "3be68b946d4f2c7e0da710383714d31401cee85e6c39059a2b9304637a730627",
+        "fixtureSha256": "3be68b946d4f2c7e0da710383714d31401cee85e6c39059a2b9304637a730627",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/DeferredSynchronizeInvoke.cs",
+        "sourceSha256": "e19371a523e30651c47a3a423293086dafbffa32fc0bdd2f5ee0e450bcb4df1d",
+        "fixtureSha256": "e19371a523e30651c47a3a423293086dafbffa32fc0bdd2f5ee0e450bcb4df1d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/Plugins/mcs.dll",
+        "sourceSha256": "1937721e54e1ab5cda1a1ea86b4e3f6b4160d5e05d1cee3ea9aeff2298a4890d",
+        "fixtureSha256": "1937721e54e1ab5cda1a1ea86b4e3f6b4160d5e05d1cee3ea9aeff2298a4890d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/CSharpCompiler/ScriptBundleLoader.cs",
+        "sourceSha256": "ee3801171aa7f611d4c244ad24221dab4621c84bfcead735d1a0a32bf26e82a3",
+        "fixtureSha256": "ee3801171aa7f611d4c244ad24221dab4621c84bfcead735d1a0a32bf26e82a3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/exec/DynamicCodeCommands.cs",
+        "sourceSha256": "30501fa0e10b90d7c5014ef885cf35ee0c958db2ed7e4bed0b7696c3b2f610d1",
+        "fixtureSha256": "30501fa0e10b90d7c5014ef885cf35ee0c958db2ed7e4bed0b7696c3b2f610d1",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/FileCommands.cs",
+        "sourceSha256": "5161b736c468b911de4507686dbadccc4189be4733a839640d676c770ce86bcb",
+        "fixtureSha256": "5161b736c468b911de4507686dbadccc4189be4733a839640d676c770ce86bcb",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/GraphicsCommands.cs",
+        "sourceSha256": "c2226888c417329030c470c92605c726ec273e11f33cecbf3fe7971047ebe95b",
+        "fixtureSha256": "c2226888c417329030c470c92605c726ec273e11f33cecbf3fe7971047ebe95b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/HttpCommands.cs",
+        "sourceSha256": "547537cac499d21832cd4aa302f5913cddd1afa8590da6aeaa9e392be08cafb4",
+        "fixtureSha256": "547537cac499d21832cd4aa302f5913cddd1afa8590da6aeaa9e392be08cafb4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/KeyBinderModule.cs",
+        "sourceSha256": "144367632a4a7c8caddac7125dd8c6c45a4801ed12ff7b373824d66a3014c4d0",
+        "fixtureSha256": "144367632a4a7c8caddac7125dd8c6c45a4801ed12ff7b373824d66a3014c4d0",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/MegaCommands.cs",
+        "sourceSha256": "94f05320a390a3eee753fa3c7018edd49a9926df8955e1c80b553d4632115fb3",
+        "fixtureSha256": "94f05320a390a3eee753fa3c7018edd49a9926df8955e1c80b553d4632115fb3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/QFSW.QC.Extras.asmdef",
+        "sourceSha256": "d17b0c06d161c72b79ff829822893e986e5d61bedfb0320cc24d8ce232e2ff13",
+        "fixtureSha256": "d17b0c06d161c72b79ff829822893e986e5d61bedfb0320cc24d8ce232e2ff13",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/SceneCommands.cs",
+        "sourceSha256": "497bacb5318facdbfedeca1b8dc1a765aa17bdc88269689b9f9d20e308cc6df5",
+        "fixtureSha256": "497bacb5318facdbfedeca1b8dc1a765aa17bdc88269689b9f9d20e308cc6df5",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/ScreenCommands.cs",
+        "sourceSha256": "997a6c654887d69d94596f063d7eefa8d33c0bf1f6229617ee0f05d4886e49b3",
+        "fixtureSha256": "997a6c654887d69d94596f063d7eefa8d33c0bf1f6229617ee0f05d4886e49b3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/TimeCommands.cs",
+        "sourceSha256": "6f7749fcdb086f8469488653608134c7036d75bed3b216d9dd2af0b68b6f683c",
+        "fixtureSha256": "6f7749fcdb086f8469488653608134c7036d75bed3b216d9dd2af0b68b6f683c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/TypeCommands.cs",
+        "sourceSha256": "e4137977d743e52d41a7d8a686e5330551cdfe7e5af1f5b9b0cc4ac2019200c3",
+        "fixtureSha256": "e4137977d743e52d41a7d8a686e5330551cdfe7e5af1f5b9b0cc4ac2019200c3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Extras/UtilCommands.cs",
+        "sourceSha256": "3ed78674653ed09e2edd090cc1e9ddc8a9ed879a295b1b84fa40f925a3c37e4f",
+        "fixtureSha256": "3ed78674653ed09e2edd090cc1e9ddc8a9ed879a295b1b84fa40f925a3c37e4f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Async.cs",
+        "sourceSha256": "778f3d8353ec7c3cc20baf5aaf8634ecc27ee56308e963643a72a53278f028ca",
+        "fixtureSha256": "778f3d8353ec7c3cc20baf5aaf8634ecc27ee56308e963643a72a53278f028ca",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Choice.cs",
+        "sourceSha256": "13d3197011b9ad5c9dcc61c05c5407af9bf7703acdf6acfabfa24147ddf85366",
+        "fixtureSha256": "13d3197011b9ad5c9dcc61c05c5407af9bf7703acdf6acfabfa24147ddf85366",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Composite.cs",
+        "sourceSha256": "91b2065ce2f110151d1146582591395267ee1dfe1952c273e15363f629472c8b",
+        "fixtureSha256": "91b2065ce2f110151d1146582591395267ee1dfe1952c273e15363f629472c8b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Core/ActionContext.cs",
+        "sourceSha256": "a9340672802e0c9af69026a649a2357a4eae6aa237baaecc17d3e6b09559a1a1",
+        "fixtureSha256": "a9340672802e0c9af69026a649a2357a4eae6aa237baaecc17d3e6b09559a1a1",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Core/ActionExecuter.cs",
+        "sourceSha256": "ff2d7d35d560031294c1b1713cb7e7602c150674d804b775f9df51dc271500ee",
+        "fixtureSha256": "ff2d7d35d560031294c1b1713cb7e7602c150674d804b775f9df51dc271500ee",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Core/ActionState.cs",
+        "sourceSha256": "5be17c6a1289c5408946530527bb1b1650793b37e52e3e6065c1c467ef04e520",
+        "fixtureSha256": "5be17c6a1289c5408946530527bb1b1650793b37e52e3e6065c1c467ef04e520",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Core/ICommandAction.cs",
+        "sourceSha256": "2d586d000b29f0dbcb2101b364521fc905f4261a7705332f2ce0ad91bad98fbf",
+        "fixtureSha256": "2d586d000b29f0dbcb2101b364521fc905f4261a7705332f2ce0ad91bad98fbf",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Custom.cs",
+        "sourceSha256": "1f1721953a6b4c0f28a40004fbc4153805f504cf1fb7121d4a2d74d4bf770c2b",
+        "fixtureSha256": "1f1721953a6b4c0f28a40004fbc4153805f504cf1fb7121d4a2d74d4bf770c2b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/GetContext.cs",
+        "sourceSha256": "6c6a0f9d47ccc6fb01f2a0a7e87b9e2927b33a778e69be9457fbb387a3b449b4",
+        "fixtureSha256": "6c6a0f9d47ccc6fb01f2a0a7e87b9e2927b33a778e69be9457fbb387a3b449b4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/GetKey.cs",
+        "sourceSha256": "e83c323314565fda48e1f556b082b3b912036dc60eea7fa89d745191b5b705e4",
+        "fixtureSha256": "e83c323314565fda48e1f556b082b3b912036dc60eea7fa89d745191b5b705e4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/ReadLine.cs",
+        "sourceSha256": "d7029e112688d1c8c2a978144c7639e6aba57bf161da196a2ff5e75a74fe7f21",
+        "fixtureSha256": "d7029e112688d1c8c2a978144c7639e6aba57bf161da196a2ff5e75a74fe7f21",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/ReadValue.cs",
+        "sourceSha256": "fad03adf0903f045d2989107b5bec24902b198793ec624faa144f206e4c1b6e6",
+        "fixtureSha256": "fad03adf0903f045d2989107b5bec24902b198793ec624faa144f206e4c1b6e6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/RemoveLog.cs",
+        "sourceSha256": "173d6228be94d86abd4f097e0afbc0d356f3f8e6d9200736e570d2f52ae69a05",
+        "fixtureSha256": "173d6228be94d86abd4f097e0afbc0d356f3f8e6d9200736e570d2f52ae69a05",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Typewriter.cs",
+        "sourceSha256": "add271af4a1f1cbc10f1cbdd5094593c840ed167b722ea69594b82ace4ebc796",
+        "fixtureSha256": "add271af4a1f1cbc10f1cbdd5094593c840ed167b722ea69594b82ace4ebc796",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Value.cs",
+        "sourceSha256": "e41c75881e29e84709ede30e0d334e9f4047b8816d8cf6a74582448cb0a614d9",
+        "fixtureSha256": "e41c75881e29e84709ede30e0d334e9f4047b8816d8cf6a74582448cb0a614d9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/Wait.cs",
+        "sourceSha256": "7b3b48757efaaeeefca9ccfffef26d4f1342e579a93eb2b38f038f269f76f7cf",
+        "fixtureSha256": "7b3b48757efaaeeefca9ccfffef26d4f1342e579a93eb2b38f038f269f76f7cf",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/WaitFrame.cs",
+        "sourceSha256": "98ff33860af5973cff4fc8ae29170c35d5759434fbbc86901aebea0da305c4ff",
+        "fixtureSha256": "98ff33860af5973cff4fc8ae29170c35d5759434fbbc86901aebea0da305c4ff",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/WaitKey.cs",
+        "sourceSha256": "7fcb474f382b7cf0cb67e667fca34d81391d16a7e98f4f4ac4f7ab05fbd3538f",
+        "fixtureSha256": "7fcb474f382b7cf0cb67e667fca34d81391d16a7e98f4f4ac4f7ab05fbd3538f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/WaitRealtime.cs",
+        "sourceSha256": "5304844929328d012f48adbc24308b4052e163b54f27e3e3ce24930e451b5c71",
+        "fixtureSha256": "5304844929328d012f48adbc24308b4052e163b54f27e3e3ce24930e451b5c71",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/WaitUntil.cs",
+        "sourceSha256": "6b7974dee831ebd9803e3c8ff8dcfa5a35ab39ea2df8c35d6e8e1dcc1c8ac01b",
+        "fixtureSha256": "6b7974dee831ebd9803e3c8ff8dcfa5a35ab39ea2df8c35d6e8e1dcc1c8ac01b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Actions/WaitWhile.cs",
+        "sourceSha256": "c5fa1616263478adb9e3913636c3850fd9c15681217f2347354eb89b1ea9bbb9",
+        "fixtureSha256": "c5fa1616263478adb9e3913636c3850fd9c15681217f2347354eb89b1ea9bbb9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/CommandAttribute.cs",
+        "sourceSha256": "853366115d137879402fb0f2591fdabbbd3a0c1be639c8c755678b4966503664",
+        "fixtureSha256": "853366115d137879402fb0f2591fdabbbd3a0c1be639c8c755678b4966503664",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/CommandDescriptionAttribute.cs",
+        "sourceSha256": "ff964784520c3253ea3aac25943f8497a3e46fabfa3087c6185147fbb7b10a60",
+        "fixtureSha256": "ff964784520c3253ea3aac25943f8497a3e46fabfa3087c6185147fbb7b10a60",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/CommandParameterDescriptionAttribute.cs",
+        "sourceSha256": "236e9643237ac02eccf8e2ebccd3ebf29d7b57db0b604885632fc0c76d5c5aef",
+        "fixtureSha256": "236e9643237ac02eccf8e2ebccd3ebf29d7b57db0b604885632fc0c76d5c5aef",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/CommandPlatformAttribute.cs",
+        "sourceSha256": "8a2fdb729c016c62fe1afbd0816e1a3da822d5ab5d2d0ee10f0ea3c1fd99346e",
+        "fixtureSha256": "8a2fdb729c016c62fe1afbd0816e1a3da822d5ab5d2d0ee10f0ea3c1fd99346e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/CommandPrefixAttribute.cs",
+        "sourceSha256": "dbd53ce01a251cabd1edc0abf9d4b7ba4233b5dc42931564dfd87fa2c10ef15d",
+        "fixtureSha256": "dbd53ce01a251cabd1edc0abf9d4b7ba4233b5dc42931564dfd87fa2c10ef15d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Attributes/QcIgnoreAttribute.cs",
+        "sourceSha256": "af1fcf4a03dfc497b8381a0ef4fcba639b1afa80cf82f7cfef8ff91a98e04d66",
+        "fixtureSha256": "af1fcf4a03dfc497b8381a0ef4fcba639b1afa80cf82f7cfef8ff91a98e04d66",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/AutoScrollOptions.cs",
+        "sourceSha256": "1c62b2667b95edcaf3340b29f5f7c3d2fd0e344d77069b0cebf6e0ebf1257f2a",
+        "fixtureSha256": "1c62b2667b95edcaf3340b29f5f7c3d2fd0e344d77069b0cebf6e0ebf1257f2a",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/CommandData.cs",
+        "sourceSha256": "6c0caf8729fd17ed14734093620ed4901a27aae814f43bb2395142c23f26fa9f",
+        "fixtureSha256": "6c0caf8729fd17ed14734093620ed4901a27aae814f43bb2395142c23f26fa9f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Comparators/AlphanumComparator.cs",
+        "sourceSha256": "8c2bb897bc34c30fb677d90dc009a429dbea3357bf03674753c30c28b27ff1bf",
+        "fixtureSha256": "8c2bb897bc34c30fb677d90dc009a429dbea3357bf03674753c30c28b27ff1bf",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Containers/ArraySingle.cs",
+        "sourceSha256": "6748c5069a0048fbe7761a693cef20b70655b78bb256be00309d03f7d211bbfa",
+        "fixtureSha256": "6748c5069a0048fbe7761a693cef20b70655b78bb256be00309d03f7d211bbfa",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Containers/StringContainer.cs",
+        "sourceSha256": "ef86d0707c84d887d3ce76af5bbc3f3562fdca97b52441f201899b0d8301647c",
+        "fixtureSha256": "ef86d0707c84d887d3ce76af5bbc3f3562fdca97b52441f201899b0d8301647c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/DataEntryPopup.cs",
+        "sourceSha256": "623dc54ced7489e84740cc7c6183f8a1a453165dbd890de9262e989926d37524",
+        "fixtureSha256": "623dc54ced7489e84740cc7c6183f8a1a453165dbd890de9262e989926d37524",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/EditorHelpers.cs",
+        "sourceSha256": "dc4a518e1f4193966affaf4f068395b920db36319daeded7ea78b4b15e2c9a86",
+        "fixtureSha256": "dc4a518e1f4193966affaf4f068395b920db36319daeded7ea78b4b15e2c9a86",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/ModifierKeyComboEditor.cs",
+        "sourceSha256": "dbc5258b11462d721b0d781e8416961f3eb2684acd8135ac8f5054e514c4488e",
+        "fixtureSha256": "dbc5258b11462d721b0d781e8416961f3eb2684acd8135ac8f5054e514c4488e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QCInspectorBase.cs",
+        "sourceSha256": "427c37dea0e5378619df4d8e60e7cefc7b05cbbc799620a2aeea51dac524c5c6",
+        "fixtureSha256": "427c37dea0e5378619df4d8e60e7cefc7b05cbbc799620a2aeea51dac524c5c6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QFSW.QC.Editor.asmdef",
+        "sourceSha256": "91f914f57547d64cef3aaff023d92e7c6890c19aee16f3aaab8dde3ada5cfbe5",
+        "fixtureSha256": "91f914f57547d64cef3aaff023d92e7c6890c19aee16f3aaab8dde3ada5cfbe5",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QGUI/IGUIItem.cs",
+        "sourceSha256": "6c1c75dce678ba46e0713b826133af4fcb0a1f4424e0cb192c3728b70c3cb437",
+        "fixtureSha256": "6c1c75dce678ba46e0713b826133af4fcb0a1f4424e0cb192c3728b70c3cb437",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QGUI/LayoutController.cs",
+        "sourceSha256": "eb891df5396c68363f28041f3f572b07424e060a17231fa7779edb83c4470f43",
+        "fixtureSha256": "eb891df5396c68363f28041f3f572b07424e060a17231fa7779edb83c4470f43",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QGUI/QFSW.QC.QGUI.asmdef",
+        "sourceSha256": "54314c41eccf7b6874de23733e639a9ab5071a6ab9e0412853384196951c82e9",
+        "fixtureSha256": "54314c41eccf7b6874de23733e639a9ab5071a6ab9e0412853384196951c82e9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QGUI/QGUILayout.cs",
+        "sourceSha256": "01e88142779503be8e9710ec8116343226df267eff923e3cbd5a36542b4aafe2",
+        "fixtureSha256": "01e88142779503be8e9710ec8116343226df267eff923e3cbd5a36542b4aafe2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QuantumConsoleInspector.cs",
+        "sourceSha256": "825da67f7b0bdb46ad28e59138f8d45e0fc48d121fb720cb48002999a29a217c",
+        "fixtureSha256": "825da67f7b0bdb46ad28e59138f8d45e0fc48d121fb720cb48002999a29a217c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QuantumKeyConfigInspector.cs",
+        "sourceSha256": "cd3879e6b3a597ce92058b4ba895201dc34a6b7980bbd0f8da2f07039b1ab227",
+        "fixtureSha256": "cd3879e6b3a597ce92058b4ba895201dc34a6b7980bbd0f8da2f07039b1ab227",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QuantumLocalizationInspector.cs",
+        "sourceSha256": "fcc0782688b25f1cc7b4ef0b4e46b81469b4834e30b2429d1402f03b74c2435f",
+        "fixtureSha256": "fcc0782688b25f1cc7b4ef0b4e46b81469b4834e30b2429d1402f03b74c2435f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/QuantumThemeInspector.cs",
+        "sourceSha256": "7044ba9a5a9d16f81f88e1642903c5a24d17a63eec7b0fda53cb31d4e082566a",
+        "fixtureSha256": "7044ba9a5a9d16f81f88e1642903c5a24d17a63eec7b0fda53cb31d4e082566a",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/Tools/PrefabUtil.cs",
+        "sourceSha256": "f2323647b417842c075b5aba4c7bc0ebf9d2adb5c1629af5d4dfbc204044b539",
+        "fixtureSha256": "f2323647b417842c075b5aba4c7bc0ebf9d2adb5c1629af5d4dfbc204044b539",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Editor/Tools/QFSW.QC.Editor.Tools.asmdef",
+        "sourceSha256": "6c82360a1092d69cc3a3410910698eb5e76d488b6a1aa35cc0eefd7c29d57d63",
+        "fixtureSha256": "6c82360a1092d69cc3a3410910698eb5e76d488b6a1aa35cc0eefd7c29d57d63",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/InjectionLoader.cs",
+        "sourceSha256": "c8941eba2d445820a74b20de9d252a32a78d9056d39cc8a2f59c1c5682c66d36",
+        "fixtureSha256": "c8941eba2d445820a74b20de9d252a32a78d9056d39cc8a2f59c1c5682c66d36",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/InputHelper.cs",
+        "sourceSha256": "41dff8024411869463ed3633f62d5a61f33fcd0439e6738113130ada9671ac1f",
+        "fixtureSha256": "41dff8024411869463ed3633f62d5a61f33fcd0439e6738113130ada9671ac1f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Internal/CustomParameter.cs",
+        "sourceSha256": "2e85f5f1d5a25db2ba8dd93ab12ff0b111610ef119172c53d6cf01f738c6bd82",
+        "fixtureSha256": "2e85f5f1d5a25db2ba8dd93ab12ff0b111610ef119172c53d6cf01f738c6bd82",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Internal/DummyParameter.cs",
+        "sourceSha256": "9e08f5a08e641017f8da4105645f200316512ebe6eecfa7aedb2a7c02f004dcc",
+        "fixtureSha256": "9e08f5a08e641017f8da4105645f200316512ebe6eecfa7aedb2a7c02f004dcc",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Internal/FieldAutoMethod.cs",
+        "sourceSha256": "01b74de881caa9bf9a86b8c7c5b0fe12dd63820cdfa3644680ec59d8d25171e6",
+        "fixtureSha256": "01b74de881caa9bf9a86b8c7c5b0fe12dd63820cdfa3644680ec59d8d25171e6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Internal/FieldDelegateMethod.cs",
+        "sourceSha256": "1dd069b637104e903ebbc2880599593d8ae9c4df78403f694b6f66d052f3c7ab",
+        "fixtureSha256": "1dd069b637104e903ebbc2880599593d8ae9c4df78403f694b6f66d052f3c7ab",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Internal/FieldMethod.cs",
+        "sourceSha256": "c27516a944bb433de5b012b8bf36b03b70332a1ef5db6edfe4a4c414a43d336e",
+        "fixtureSha256": "c27516a944bb433de5b012b8bf36b03b70332a1ef5db6edfe4a4c414a43d336e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/InvocationTargetFactory.cs",
+        "sourceSha256": "2cd50f5309ea17969f42c8be564d01faacb7dca40c0c7fdcce241e55ac73bcb7",
+        "fixtureSha256": "2cd50f5309ea17969f42c8be564d01faacb7dca40c0c7fdcce241e55ac73bcb7",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/LambdaCommandData.cs",
+        "sourceSha256": "1e1637e78e0b5b0227ddd5c10b334c5eddd3f990b1d249bdbf0bf65b3b3ac2a2",
+        "fixtureSha256": "1e1637e78e0b5b0227ddd5c10b334c5eddd3f990b1d249bdbf0bf65b3b3ac2a2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/ILog.cs",
+        "sourceSha256": "bd6c827eab46036ce65ec2e6299a658140b2ffcc7d6ecbe513978b4950ef9277",
+        "fixtureSha256": "bd6c827eab46036ce65ec2e6299a658140b2ffcc7d6ecbe513978b4950ef9277",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/ILogQueue.cs",
+        "sourceSha256": "2dc5635c5dbef16643e3f06862bb7b9141d7ae2c72cc46faa2d35d21a9a4038f",
+        "fixtureSha256": "2dc5635c5dbef16643e3f06862bb7b9141d7ae2c72cc46faa2d35d21a9a4038f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/ILogStorage.cs",
+        "sourceSha256": "8be4c72871b2d24545ea154ef9794f351427acad9bde21e254ce3c45a255cd51",
+        "fixtureSha256": "8be4c72871b2d24545ea154ef9794f351427acad9bde21e254ce3c45a255cd51",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/Log.cs",
+        "sourceSha256": "89bc65d42566e99976bf50a34d50679e5cff64e6970385061e62552c6c6eadd8",
+        "fixtureSha256": "89bc65d42566e99976bf50a34d50679e5cff64e6970385061e62552c6c6eadd8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/LogQueue.cs",
+        "sourceSha256": "558b2d7bb1c1c9da5ee05bedc88ced52852cb122140f560bd0be4eb5b1f3df76",
+        "fixtureSha256": "558b2d7bb1c1c9da5ee05bedc88ced52852cb122140f560bd0be4eb5b1f3df76",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Logging/LogStorage.cs",
+        "sourceSha256": "55b0b7682690f80d584f7c785926434e77bca50305a2e4a39d10c9933906753d",
+        "fixtureSha256": "55b0b7682690f80d584f7c785926434e77bca50305a2e4a39d10c9933906753d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/LoggingThreshold.cs",
+        "sourceSha256": "ad71054f8bdae8775c0e9141f154b6ae22bbcf371cc900fa3ef8f87477f1e45a",
+        "fixtureSha256": "ad71054f8bdae8775c0e9141f154b6ae22bbcf371cc900fa3ef8f87477f1e45a",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/ModifierKeyCombo.cs",
+        "sourceSha256": "1f6af5c116fa834f80558e6c27cd5dc21dd23f168bd0a66246ea07dadaf544ce",
+        "fixtureSha256": "1f6af5c116fa834f80558e6c27cd5dc21dd23f168bd0a66246ea07dadaf544ce",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/MonoTargetType.cs",
+        "sourceSha256": "f4215a50722ec501ed1a82520a77b5b8e74e1f1387c7d267a2bfbc554a6d6453",
+        "fixtureSha256": "f4215a50722ec501ed1a82520a77b5b8e74e1f1387c7d267a2bfbc554a6d6453",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/BasicCachedQcParser.cs",
+        "sourceSha256": "4e3335a335ffc4a04976913741bb11e916a9e8f471b5bf227c5fbb0862bfcebe",
+        "fixtureSha256": "4e3335a335ffc4a04976913741bb11e916a9e8f471b5bf227c5fbb0862bfcebe",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/BasicQcParser.cs",
+        "sourceSha256": "ff12d97c8706bf0de5fba06adf9baf14c8ecf4e126990f02ebeb48bc353831ba",
+        "fixtureSha256": "ff12d97c8706bf0de5fba06adf9baf14c8ecf4e126990f02ebeb48bc353831ba",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Exceptions/ParserException.cs",
+        "sourceSha256": "720ab4b0b48f3fb361df383494bfc4bca8f2883cb4d59e3e457ecc4bc390f4be",
+        "fixtureSha256": "720ab4b0b48f3fb361df383494bfc4bca8f2883cb4d59e3e457ecc4bc390f4be",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Exceptions/ParserInputException.cs",
+        "sourceSha256": "240b518a2a8782a43d64b617abb2ba6762e44293a59a01dfd8256d2458f68edb",
+        "fixtureSha256": "240b518a2a8782a43d64b617abb2ba6762e44293a59a01dfd8256d2458f68edb",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/GenericCachedQcParser.cs",
+        "sourceSha256": "eb3702056668fa24f6652c8af5557cdbe67c5b49ffbef81d3ba774d8b8bad471",
+        "fixtureSha256": "eb3702056668fa24f6652c8af5557cdbe67c5b49ffbef81d3ba774d8b8bad471",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/GenericQcParser.cs",
+        "sourceSha256": "1a07603caa771c5a10244e4e3ff362e355b9e3b8189fe89f0f596ae1aa277068",
+        "fixtureSha256": "1a07603caa771c5a10244e4e3ff362e355b9e3b8189fe89f0f596ae1aa277068",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/AdditionOperatorGrammar.cs",
+        "sourceSha256": "7f1e24de1f5cd491205c3530bbbcdb357192ffce10dbece3b434f44635ba9326",
+        "fixtureSha256": "7f1e24de1f5cd491205c3530bbbcdb357192ffce10dbece3b434f44635ba9326",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/BinaryAndUnaryOperatorGrammar.cs",
+        "sourceSha256": "a33a4acccef5a5aa2c0f082fc15405571d49971f2352a0086c0797892e84bde1",
+        "fixtureSha256": "a33a4acccef5a5aa2c0f082fc15405571d49971f2352a0086c0797892e84bde1",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorData.cs",
+        "sourceSha256": "c7721dec3396813d45118de1195dd5a153b21459653cf7de211c18a2886f3f27",
+        "fixtureSha256": "c7721dec3396813d45118de1195dd5a153b21459653cf7de211c18a2886f3f27",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorGrammar.cs",
+        "sourceSha256": "c1c53cce39cafe09b318bd44504bcf872af3d66c4e84112e716d7e0615da028e",
+        "fixtureSha256": "c1c53cce39cafe09b318bd44504bcf872af3d66c4e84112e716d7e0615da028e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/BitwiseAndOperatorGrammar.cs",
+        "sourceSha256": "e72f597be181aa621378eb63e4ce49e4ae7f25d7ad2c46e282396466d657fcee",
+        "fixtureSha256": "e72f597be181aa621378eb63e4ce49e4ae7f25d7ad2c46e282396466d657fcee",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/BitwiseOrOperatorGrammar.cs",
+        "sourceSha256": "36ada200907983b3d81f6b2cf9fa1753d000908b6d5a4dbe1ad3475171e3715b",
+        "fixtureSha256": "36ada200907983b3d81f6b2cf9fa1753d000908b6d5a4dbe1ad3475171e3715b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/DivisionOperatorGrammar.cs",
+        "sourceSha256": "5bfedf1ed682d2a9a2f44718fed4ec86ac7dd54803a44c147f3aa22d7a7d81a2",
+        "fixtureSha256": "5bfedf1ed682d2a9a2f44718fed4ec86ac7dd54803a44c147f3aa22d7a7d81a2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/DynamicBinaryOperator.cs",
+        "sourceSha256": "601b3734229f7a525a5cbbbee0e30528b7c195bb72cad81cc4f0065b2caa4c50",
+        "fixtureSha256": "601b3734229f7a525a5cbbbee0e30528b7c195bb72cad81cc4f0065b2caa4c50",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/ExclusiveOrOperatorGrammar.cs",
+        "sourceSha256": "754145d2737491030c63bc00efb94c2e1975283cc1b5f20fbace28a562a7cd19",
+        "fixtureSha256": "754145d2737491030c63bc00efb94c2e1975283cc1b5f20fbace28a562a7cd19",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/IBinaryOperator.cs",
+        "sourceSha256": "948b92011ccab120ff7b71a98fff1643567046f66cf26677eb34dcdc05a59dc4",
+        "fixtureSha256": "948b92011ccab120ff7b71a98fff1643567046f66cf26677eb34dcdc05a59dc4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/ModulusOperatorGrammar.cs",
+        "sourceSha256": "c5a0bb2d9f691bd44a0ba29dbab823b65b5431594834468059c4673f700a8ec8",
+        "fixtureSha256": "c5a0bb2d9f691bd44a0ba29dbab823b65b5431594834468059c4673f700a8ec8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/MultiplyOperatorGrammar.cs",
+        "sourceSha256": "fa9215a9de7e308fca70604dc649f26de28d18a72b03df34122609f010a2ed01",
+        "fixtureSha256": "fa9215a9de7e308fca70604dc649f26de28d18a72b03df34122609f010a2ed01",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/Binary Operators/SubtractionOperatorGrammar.cs",
+        "sourceSha256": "17149c434a4d2b65724342ba794a0ae86ce5dff7cf429e4e5f2a56d7bb791a5c",
+        "fixtureSha256": "17149c434a4d2b65724342ba794a0ae86ce5dff7cf429e4e5f2a56d7bb791a5c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/BooleanNegationGrammar.cs",
+        "sourceSha256": "15269b850d64235883eef46c0d9c9da573c4c86324c8ae7b7ffd5570e0100c35",
+        "fixtureSha256": "15269b850d64235883eef46c0d9c9da573c4c86324c8ae7b7ffd5570e0100c35",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/ExpressionBodyGrammar.cs",
+        "sourceSha256": "914349804c5d5144b3f0886dc4da7b177e3e795976ab9da4d21770afabec8f0c",
+        "fixtureSha256": "914349804c5d5144b3f0886dc4da7b177e3e795976ab9da4d21770afabec8f0c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Grammar/QFSW.QC.Grammar.asmdef",
+        "sourceSha256": "2960a9fe76eaa454e6bc675d78f4ccf1154ecb1baa719ad55d9e2f0d946330e6",
+        "fixtureSha256": "2960a9fe76eaa454e6bc675d78f4ccf1154ecb1baa719ad55d9e2f0d946330e6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/IQcGrammarConstruct.cs",
+        "sourceSha256": "d05c59e0ae20c020168c097b555dbaf9cc90776c0242f6e5d4483ef3439d6792",
+        "fixtureSha256": "d05c59e0ae20c020168c097b555dbaf9cc90776c0242f6e5d4483ef3439d6792",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/IQcParser.cs",
+        "sourceSha256": "d3f92c4646199ff55be197cee3810d2efcce01424631fd94bf0fdb512808ac37",
+        "fixtureSha256": "d3f92c4646199ff55be197cee3810d2efcce01424631fd94bf0fdb512808ac37",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/MassGenericQcParser.cs",
+        "sourceSha256": "913cac13c89124ba74123fc4167ba08a1c3a15dd1d74e0d283724cd04d7a0c2c",
+        "fixtureSha256": "913cac13c89124ba74123fc4167ba08a1c3a15dd1d74e0d283724cd04d7a0c2c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/ArrayParser.cs",
+        "sourceSha256": "d4a7f21d83630ca51c4be2b06a5086dbf856aedb94eda3d8e47f46707c83fff8",
+        "fixtureSha256": "d4a7f21d83630ca51c4be2b06a5086dbf856aedb94eda3d8e47f46707c83fff8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/BoolParser.cs",
+        "sourceSha256": "54f1875d8dca20e196b4f8d351c2a0abe03eedc9dc47d1bbb5651970de9636aa",
+        "fixtureSha256": "54f1875d8dca20e196b4f8d351c2a0abe03eedc9dc47d1bbb5651970de9636aa",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/CollectionParser.cs",
+        "sourceSha256": "835978aefea6c27eb540e82f8ea7c6f8a232d955c7548e01ce1b3c9f5103dd4e",
+        "fixtureSha256": "835978aefea6c27eb540e82f8ea7c6f8a232d955c7548e01ce1b3c9f5103dd4e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/ColorParser.cs",
+        "sourceSha256": "bf71fb5e5eb62a21fdaa4e3fcd1eda9b44a72b270ab99363a8c54d6d92de559c",
+        "fixtureSha256": "bf71fb5e5eb62a21fdaa4e3fcd1eda9b44a72b270ab99363a8c54d6d92de559c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/ComponentParser.cs",
+        "sourceSha256": "10d8517946ed625af0db9f2b5dd817e1a81449e1c267e3249fac8932d7d702dc",
+        "fixtureSha256": "10d8517946ed625af0db9f2b5dd817e1a81449e1c267e3249fac8932d7d702dc",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/EnumerableParser.cs",
+        "sourceSha256": "6e7b638128c4c18d9d6e55bb308153c52cb1f63d9fa921afe38de66e3156a83f",
+        "fixtureSha256": "6e7b638128c4c18d9d6e55bb308153c52cb1f63d9fa921afe38de66e3156a83f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/EnumParser.cs",
+        "sourceSha256": "4b5c6d37746263232e4f218196e7143f0fc3269519f284c9e8307d558cc0d3a4",
+        "fixtureSha256": "4b5c6d37746263232e4f218196e7143f0fc3269519f284c9e8307d558cc0d3a4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/GameObjectParser.cs",
+        "sourceSha256": "b14341f3b35389ef5c3a404923a94ac4aff942ffe9bd698dfddbd7895b7a8226",
+        "fixtureSha256": "b14341f3b35389ef5c3a404923a94ac4aff942ffe9bd698dfddbd7895b7a8226",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/NullableParser.cs",
+        "sourceSha256": "31989053bd1faf9a271470c42de27dc17b743223fbfa87eee5ef68ba877dcb26",
+        "fixtureSha256": "31989053bd1faf9a271470c42de27dc17b743223fbfa87eee5ef68ba877dcb26",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/PrimitiveParser.cs",
+        "sourceSha256": "15bcd9cdf1bf0e535cfc953f893aebc02bd7fcbf3e7a7db226697c1024d366e9",
+        "fixtureSha256": "15bcd9cdf1bf0e535cfc953f893aebc02bd7fcbf3e7a7db226697c1024d366e9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/QFSW.QC.Parsers.asmdef",
+        "sourceSha256": "5ea677f99d28c10d6e4d648286d2d7c9b8215f5aae73d36dac4b5ebf0ce4e052",
+        "fixtureSha256": "5ea677f99d28c10d6e4d648286d2d7c9b8215f5aae73d36dac4b5ebf0ce4e052",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/QuaternionParser.cs",
+        "sourceSha256": "81c5b987b5832939e09d5fb8e5fe6c895b4a6162d2b924dcdbfc4054f3006993",
+        "fixtureSha256": "81c5b987b5832939e09d5fb8e5fe6c895b4a6162d2b924dcdbfc4054f3006993",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/StringParser.cs",
+        "sourceSha256": "f568bff5895c7814403dc2980b53c643cbbafcf32fbe7bc0b86bc398ae89e45a",
+        "fixtureSha256": "f568bff5895c7814403dc2980b53c643cbbafcf32fbe7bc0b86bc398ae89e45a",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/TupleParser.cs",
+        "sourceSha256": "af74bd1904647245bdbe84bf3362e16f82dac9714e2a876aab1cfaeded25f61b",
+        "fixtureSha256": "af74bd1904647245bdbe84bf3362e16f82dac9714e2a876aab1cfaeded25f61b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/TypeParser.cs",
+        "sourceSha256": "0780ef6e10cb0cdc2057791aa6503cb003aad941ced45dba3d2e4afa06a73ea8",
+        "fixtureSha256": "0780ef6e10cb0cdc2057791aa6503cb003aad941ced45dba3d2e4afa06a73ea8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/Vector2IntParser.cs",
+        "sourceSha256": "5b52942d4c4f2b1d0722b2223949cfdb02222e04b9f8ff2290ab17b394a04a68",
+        "fixtureSha256": "5b52942d4c4f2b1d0722b2223949cfdb02222e04b9f8ff2290ab17b394a04a68",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/Vector2Parser.cs",
+        "sourceSha256": "efccaebfa46af9421dbff0b8e2282188bfa4ab02fe00aff53445f08df0bbd2e0",
+        "fixtureSha256": "efccaebfa46af9421dbff0b8e2282188bfa4ab02fe00aff53445f08df0bbd2e0",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/Vector3IntParser.cs",
+        "sourceSha256": "a29ccb0f030e6c1fdd26ed1cf0fec7f2876c4d7b5ac47fa85deb6d3c2fe0a2e8",
+        "fixtureSha256": "a29ccb0f030e6c1fdd26ed1cf0fec7f2876c4d7b5ac47fa85deb6d3c2fe0a2e8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/Vector3Parser.cs",
+        "sourceSha256": "9fc7fe984dc627c764906e4ef164f3068f1a8f0d656a55cf752f287413f29ac5",
+        "fixtureSha256": "9fc7fe984dc627c764906e4ef164f3068f1a8f0d656a55cf752f287413f29ac5",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/Parsers/Vector4Parser.cs",
+        "sourceSha256": "a3f1392bb88fb1c393f24f2528daea5be806e63dc15cab13485df3b88bee0a7d",
+        "fixtureSha256": "a3f1392bb88fb1c393f24f2528daea5be806e63dc15cab13485df3b88bee0a7d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/PolymorphicCachedQcParser.cs",
+        "sourceSha256": "c9923542b46583d13df749377b84f243bcd3319303586b5a6625d674ba6336b7",
+        "fixtureSha256": "c9923542b46583d13df749377b84f243bcd3319303586b5a6625d674ba6336b7",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/PolymorphicQcParser.cs",
+        "sourceSha256": "d7ae31c3c37c2984782a3eb8b366e9cee971029a53cb6ad6973e3fa1897e6962",
+        "fixtureSha256": "d7ae31c3c37c2984782a3eb8b366e9cee971029a53cb6ad6973e3fa1897e6962",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Parsing/QuantumParser.cs",
+        "sourceSha256": "ac68de7fd99be9d59fd52acf340e3992332c7ba56aded74bb4722912a85643e9",
+        "fixtureSha256": "ac68de7fd99be9d59fd52acf340e3992332c7ba56aded74bb4722912a85643e9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Platform.cs",
+        "sourceSha256": "ff0b7a6bca564470474c4df222270e698626d53670dcf1ccdf15538bb7d0991d",
+        "fixtureSha256": "ff0b7a6bca564470474c4df222270e698626d53670dcf1ccdf15538bb7d0991d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Pooling/ConcurrentPool.cs",
+        "sourceSha256": "4ffc841be110473369415983923ebbf06d2bdcad745973556a2f3c81b4c99a04",
+        "fixtureSha256": "4ffc841be110473369415983923ebbf06d2bdcad745973556a2f3c81b4c99a04",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Pooling/IPool.cs",
+        "sourceSha256": "d697b95a1513e40e0126e9355d1792970f9e5ba3f09d4229593597dc42a24f36",
+        "fixtureSha256": "d697b95a1513e40e0126e9355d1792970f9e5ba3f09d4229593597dc42a24f36",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Pooling/Pool.cs",
+        "sourceSha256": "69da30202edafe55bd34dfd807c659c605cacaacba1be8d1207d2db37f640626",
+        "fixtureSha256": "69da30202edafe55bd34dfd807c659c605cacaacba1be8d1207d2db37f640626",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Pooling/StringBuilderPool.cs",
+        "sourceSha256": "9bec5e78448769f14314fb0c8cb93158797087d1bb19eb44ee2ca2abcbab797c",
+        "fixtureSha256": "9bec5e78448769f14314fb0c8cb93158797087d1bb19eb44ee2ca2abcbab797c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Preprocessing/IQcPreprocessor.cs",
+        "sourceSha256": "6d28126526938fed9190ffa36d0f817e69e2f31bcdd3562c653922912715cd62",
+        "fixtureSha256": "6d28126526938fed9190ffa36d0f817e69e2f31bcdd3562c653922912715cd62",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Preprocessing/QuantumPreprocessor.cs",
+        "sourceSha256": "8cf40f2af14625f13a772d8696cb0f4572c5b84b09b0ea0292a19c4ca7cc94dd",
+        "fixtureSha256": "8cf40f2af14625f13a772d8696cb0f4572c5b84b09b0ea0292a19c4ca7cc94dd",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QFSW.QC.asmdef",
+        "sourceSha256": "913b23533e7cf58578ef57251f9cc159f498816d241f83d11a0be8a617f1a68e",
+        "fixtureSha256": "913b23533e7cf58578ef57251f9cc159f498816d241f83d11a0be8a617f1a68e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumConsole.cs",
+        "sourceSha256": "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49",
+        "fixtureSha256": "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumConsoleCommands.cs",
+        "sourceSha256": "1fa7858f1e524332e702d843a2956adbe945bf029d555e25a374465bb7c9c959",
+        "fixtureSha256": "1fa7858f1e524332e702d843a2956adbe945bf029d555e25a374465bb7c9c959",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumConsoleProcessor.cs",
+        "sourceSha256": "862a685f6fd77385fa3dbd6a056f6b20d2331e2c02191f1256eff63dd127cb4c",
+        "fixtureSha256": "862a685f6fd77385fa3dbd6a056f6b20d2331e2c02191f1256eff63dd127cb4c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumKeyConfig.cs",
+        "sourceSha256": "1addbd5a8d44c9e632791a3d09af706cceff1b17ee5a2766aeab9125d0a354d7",
+        "fixtureSha256": "1addbd5a8d44c9e632791a3d09af706cceff1b17ee5a2766aeab9125d0a354d7",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumLocalization.cs",
+        "sourceSha256": "52eba3d4e5047a96defd73dfc5c67745de46f5695760fc128782d28235f6206c",
+        "fixtureSha256": "52eba3d4e5047a96defd73dfc5c67745de46f5695760fc128782d28235f6206c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumMacros.cs",
+        "sourceSha256": "4438fe2bf6c4050f6b1e30fcb8ad320198ae15e62daed31c4f2a70dbb694735b",
+        "fixtureSha256": "4438fe2bf6c4050f6b1e30fcb8ad320198ae15e62daed31c4f2a70dbb694735b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumRegistry.cs",
+        "sourceSha256": "fdb99351167fbb5bf6f25f0bcd5e2c5ca5d34d44f3e2cad9aceb89e206cffba6",
+        "fixtureSha256": "fdb99351167fbb5bf6f25f0bcd5e2c5ca5d34d44f3e2cad9aceb89e206cffba6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/QuantumTheme.cs",
+        "sourceSha256": "aeaf8177094d669f0461fcdd350c108cc08be870482bed861f003a8f7f5b7ba2",
+        "fixtureSha256": "aeaf8177094d669f0461fcdd350c108cc08be870482bed861f003a8f7f5b7ba2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/ResponseConfig.cs",
+        "sourceSha256": "408360c7ea0bad7e4c6f1d097e8a046b1b3104559024684071126389447d96ab",
+        "fixtureSha256": "408360c7ea0bad7e4c6f1d097e8a046b1b3104559024684071126389447d96ab",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/IQcScanRule.cs",
+        "sourceSha256": "1a72ab05ea7d498fc834360443632132b5dcd0eba7594fc1fd273ad9952313da",
+        "fixtureSha256": "1a72ab05ea7d498fc834360443632132b5dcd0eba7594fc1fd273ad9952313da",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/QuantumScanRuleset.cs",
+        "sourceSha256": "3b7299ec330771275768a5061efe9f18786222268c02e8024d58828c84c1ae0f",
+        "fixtureSha256": "3b7299ec330771275768a5061efe9f18786222268c02e8024d58828c84c1ae0f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/Rules/AssemblyExclusionScanRule.cs",
+        "sourceSha256": "a2cb9eb7050a2a5e73dd01cca0b05f1f1ee85bb2ad91ce32ab773120470e2510",
+        "fixtureSha256": "a2cb9eb7050a2a5e73dd01cca0b05f1f1ee85bb2ad91ce32ab773120470e2510",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/Rules/QcIgnoreScanRule.cs",
+        "sourceSha256": "a9f8f2f6d8b5a647e51886ea7248d2cae745ea77e3bf52e2dcc17d49afdf3676",
+        "fixtureSha256": "a9f8f2f6d8b5a647e51886ea7248d2cae745ea77e3bf52e2dcc17d49afdf3676",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/Rules/QFSW.QC.ScanRules.asmdef",
+        "sourceSha256": "b6c60b14d08cef5ebca821972b71cd066cb8cb028d201371c6ecb1bd08ccb3b4",
+        "fixtureSha256": "b6c60b14d08cef5ebca821972b71cd066cb8cb028d201371c6ecb1bd08ccb3b4",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Scan Rules/ScanRuleResult.cs",
+        "sourceSha256": "37cd174923f9b1c0d8bd31cc9e16e876ad4b03184eafa6474b8891c5fb172f9e",
+        "fixtureSha256": "37cd174923f9b1c0d8bd31cc9e16e876ad4b03184eafa6474b8891c5fb172f9e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/BasicQcSerializer.cs",
+        "sourceSha256": "12bb1b1a5a1b292fbe2ccdb927d2cf2eafa6dc2191c0b7e5bafd97be4559ee42",
+        "fixtureSha256": "12bb1b1a5a1b292fbe2ccdb927d2cf2eafa6dc2191c0b7e5bafd97be4559ee42",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/GenericQcSerializer.cs",
+        "sourceSha256": "d8a0513ae97b8d5fc3d3aa33707013240a0b9e036c2e6a1795c6fe47507b7879",
+        "fixtureSha256": "d8a0513ae97b8d5fc3d3aa33707013240a0b9e036c2e6a1795c6fe47507b7879",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/IQcSerializer.cs",
+        "sourceSha256": "cd581133b9b7c2ecb40fc176e2e626bc52471b9c4f628f65c4b9bff2e0c84cab",
+        "fixtureSha256": "cd581133b9b7c2ecb40fc176e2e626bc52471b9c4f628f65c4b9bff2e0c84cab",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/PolymorphicQcSerializer.cs",
+        "sourceSha256": "ff8588e1cc29af40802d5ac2728dc3a3dbe62eab9928174cfbafd8a2a061e3ec",
+        "fixtureSha256": "ff8588e1cc29af40802d5ac2728dc3a3dbe62eab9928174cfbafd8a2a061e3ec",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/QuantumSerializer.cs",
+        "sourceSha256": "39feb78a43aa67dd63620235c08fa946d49f8d2666ff10cb627024d570af46bd",
+        "fixtureSha256": "39feb78a43aa67dd63620235c08fa946d49f8d2666ff10cb627024d570af46bd",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/DictionaryEntrySerializer.cs",
+        "sourceSha256": "3dfb0b2921f20b1326cc39c7d75128f39596e345a48b97668d9503ba11af0076",
+        "fixtureSha256": "3dfb0b2921f20b1326cc39c7d75128f39596e345a48b97668d9503ba11af0076",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/IDictionarySerializer.cs",
+        "sourceSha256": "edde628446d825271f0f1d44db7776ce02b7f50e298ab86145208ea7c8ed97e8",
+        "fixtureSha256": "edde628446d825271f0f1d44db7776ce02b7f50e298ab86145208ea7c8ed97e8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/IEnumerableSerializer.cs",
+        "sourceSha256": "24501d774de849c80b756e5112996de12900a11dbf32eb1df6189f208e39dc11",
+        "fixtureSha256": "24501d774de849c80b756e5112996de12900a11dbf32eb1df6189f208e39dc11",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/ITupleSerializer.cs",
+        "sourceSha256": "85640fe9ac31615fe6e116e396e27577f9038e28452ad931db4a0c41a99cdf1f",
+        "fixtureSha256": "85640fe9ac31615fe6e116e396e27577f9038e28452ad931db4a0c41a99cdf1f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/KeyValuePairSerializer.cs",
+        "sourceSha256": "4f14bb2a66bdcca63441fd3aba187c19d5b1bc1964c5756ce2eab217caacc77e",
+        "fixtureSha256": "4f14bb2a66bdcca63441fd3aba187c19d5b1bc1964c5756ce2eab217caacc77e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/QFSW.QC.Serializers.asmdef",
+        "sourceSha256": "d9c872fb2bfdbcfd7e04573250296a731062dcc4099c5009db27fd99c58c9133",
+        "fixtureSha256": "d9c872fb2bfdbcfd7e04573250296a731062dcc4099c5009db27fd99c58c9133",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/StringSerializer.cs",
+        "sourceSha256": "40e610da5663374086750d8fef0f8cf5a1c6b7a51bb4b6e65254dcfd776233fe",
+        "fixtureSha256": "40e610da5663374086750d8fef0f8cf5a1c6b7a51bb4b6e65254dcfd776233fe",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/TypeSerializer.cs",
+        "sourceSha256": "75ee426b47cca09d71096a741bab307784a0d0c9400eddc6e12ff916c6c6f914",
+        "fixtureSha256": "75ee426b47cca09d71096a741bab307784a0d0c9400eddc6e12ff916c6c6f914",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/UnityObjectSerializer.cs",
+        "sourceSha256": "4d6b4dfe39893f7cee01894b5bf14a41602e2522835f2e6c7f6ac58f2d8acb44",
+        "fixtureSha256": "4d6b4dfe39893f7cee01894b5bf14a41602e2522835f2e6c7f6ac58f2d8acb44",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/Vector2IntSerializer.cs",
+        "sourceSha256": "e4a093662791984d4eb99f80fb5fdbcad4e9450c68a84ea5f8e14aae0d66c342",
+        "fixtureSha256": "e4a093662791984d4eb99f80fb5fdbcad4e9450c68a84ea5f8e14aae0d66c342",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/Vector2Serializer.cs",
+        "sourceSha256": "adc340a1213eb37ea1d951e4a9dbde8b4aa7595c1c006d8e87187c57f8167b9f",
+        "fixtureSha256": "adc340a1213eb37ea1d951e4a9dbde8b4aa7595c1c006d8e87187c57f8167b9f",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/Vector3IntSerializer.cs",
+        "sourceSha256": "4e84868ad5a8f2f0863cacc550955ee46aee27afd4049b6578921a3092353dda",
+        "fixtureSha256": "4e84868ad5a8f2f0863cacc550955ee46aee27afd4049b6578921a3092353dda",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/Vector3Serializer.cs",
+        "sourceSha256": "1135e8983fc12a80c7fd49748d65a5126291638f65798f50789b9fccb55528d6",
+        "fixtureSha256": "1135e8983fc12a80c7fd49748d65a5126291638f65798f50789b9fccb55528d6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Serialization/Serializers/Vector4Serializer.cs",
+        "sourceSha256": "59583e402d9a13db04d440d3b8627c33767ec551ae366678dbd23cd98a2913ff",
+        "fixtureSha256": "59583e402d9a13db04d440d3b8627c33767ec551ae366678dbd23cd98a2913ff",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/SortOrder.cs",
+        "sourceSha256": "bb2c2e8dce95e9058465082a9681e0ba6a46169b565af2d160a5d87f41c39c35",
+        "fixtureSha256": "bb2c2e8dce95e9058465082a9681e0ba6a46169b565af2d160a5d87f41c39c35",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/SuggestionDisplay.cs",
+        "sourceSha256": "510183d98c33a3244a47b3d99f23197ff97ebf464999ad942165be8e291714f9",
+        "fixtureSha256": "510183d98c33a3244a47b3d99f23197ff97ebf464999ad942165be8e291714f9",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/BasicCachedQcSuggestor.cs",
+        "sourceSha256": "932169f086d96eff5026c0ae87b6377cbc3c45db1417d1868ff5a38409c7d7df",
+        "fixtureSha256": "932169f086d96eff5026c0ae87b6377cbc3c45db1417d1868ff5a38409c7d7df",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/IQcSuggestion.cs",
+        "sourceSha256": "cebce2c355e083893c1feddfe22fd6eacdbe91e809fe6da992e8dced5c5e1a13",
+        "fixtureSha256": "cebce2c355e083893c1feddfe22fd6eacdbe91e809fe6da992e8dced5c5e1a13",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/IQcSuggestionFilter.cs",
+        "sourceSha256": "8957f0641aa8982525a5fbe1d0ee2c60457ce3080f6dc1a786bd3c719cca6698",
+        "fixtureSha256": "8957f0641aa8982525a5fbe1d0ee2c60457ce3080f6dc1a786bd3c719cca6698",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/IQcSuggestor.cs",
+        "sourceSha256": "fd7ee3a93b5c6b964d6586ec83c8085bc3a79fff2b0c84e9e680d0476572f1f2",
+        "fixtureSha256": "fd7ee3a93b5c6b964d6586ec83c8085bc3a79fff2b0c84e9e680d0476572f1f2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/IQcSuggestorTag.cs",
+        "sourceSha256": "5911a415bc37cebd0f4e32d058689ee34807ff51f1ce96e03f5909e96fe9e106",
+        "fixtureSha256": "5911a415bc37cebd0f4e32d058689ee34807ff51f1ce96e03f5909e96fe9e106",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/QuantumSuggestor.cs",
+        "sourceSha256": "3a7bbb9f053c802a09e5e9633addeeb5b6502cf95261652474c20f47cd67695b",
+        "fixtureSha256": "3a7bbb9f053c802a09e5e9633addeeb5b6502cf95261652474c20f47cd67695b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/RawSuggestion.cs",
+        "sourceSha256": "4b6555d6a1226cd93773af1b3d86606693ba12057aeb19829d1da6d2435ca7c6",
+        "fixtureSha256": "4b6555d6a1226cd93773af1b3d86606693ba12057aeb19829d1da6d2435ca7c6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestionContext.cs",
+        "sourceSha256": "cab05a16529e1e3e0c4016a8388bc8981b2ca031b750b3ddf8340b2da32edbf6",
+        "fixtureSha256": "cab05a16529e1e3e0c4016a8388bc8981b2ca031b750b3ddf8340b2da32edbf6",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestionSet.cs",
+        "sourceSha256": "ffe67e65984b6e1968e2c36b0b7832b96fbe6ef151b3ee09969006b0e4be11ba",
+        "fixtureSha256": "ffe67e65984b6e1968e2c36b0b7832b96fbe6ef151b3ee09969006b0e4be11ba",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestionStack.cs",
+        "sourceSha256": "599f6f14b8b975293917c1c3c69b1525d819a2f2adadfdf3a2f49eaceffd5e84",
+        "fixtureSha256": "599f6f14b8b975293917c1c3c69b1525d819a2f2adadfdf3a2f49eaceffd5e84",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestorOptions.cs",
+        "sourceSha256": "5f96661a7d2a54092c54a00b7934f407da4dd916e49e89363033079027c57e93",
+        "fixtureSha256": "5f96661a7d2a54092c54a00b7934f407da4dd916e49e89363033079027c57e93",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/BoolSuggestor.cs",
+        "sourceSha256": "6c9640a155778a3aa7415286a35856429cf31d51e643f2012f95bf577d7d1214",
+        "fixtureSha256": "6c9640a155778a3aa7415286a35856429cf31d51e643f2012f95bf577d7d1214",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/BuiltInCommandFilter.cs",
+        "sourceSha256": "48eba23ddec25fe99ace13e1dd6334a8a1df43939e072975a0002cb7651df275",
+        "fixtureSha256": "48eba23ddec25fe99ace13e1dd6334a8a1df43939e072975a0002cb7651df275",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/CommandNameSuggestor.cs",
+        "sourceSha256": "f51576dcf0a37f645e5a2b9b9871b2b95b841e1a30c499d4d8deb06aa14451ce",
+        "fixtureSha256": "f51576dcf0a37f645e5a2b9b9871b2b95b841e1a30c499d4d8deb06aa14451ce",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/CommandSuggestion.cs",
+        "sourceSha256": "0024544f3b2db6a2c25ce82ceaa3f1aeb4bbd1bf96bd96c92fa003f85b85b81e",
+        "fixtureSha256": "0024544f3b2db6a2c25ce82ceaa3f1aeb4bbd1bf96bd96c92fa003f85b85b81e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/CommandSuggestor.cs",
+        "sourceSha256": "ce3460d7e5f4904b8d6b7236d38450998adedbea458cfe71eaad4a49cad933c2",
+        "fixtureSha256": "ce3460d7e5f4904b8d6b7236d38450998adedbea458cfe71eaad4a49cad933c2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/ComponentSuggestor.cs",
+        "sourceSha256": "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3",
+        "fixtureSha256": "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/EnumSuggestor.cs",
+        "sourceSha256": "75d7f7415d4bc01fdfb478057ab862a9591d530a2c5b2fd5fb4464c6eb036b0a",
+        "fixtureSha256": "75d7f7415d4bc01fdfb478057ab862a9591d530a2c5b2fd5fb4464c6eb036b0a",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs",
+        "sourceSha256": "af09742b162e35bab021039abd4fa5bc31e24d019bfd63dcbaf7720d52cea418",
+        "fixtureSha256": "af09742b162e35bab021039abd4fa5bc31e24d019bfd63dcbaf7720d52cea418",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/InlineSuggestor.cs",
+        "sourceSha256": "0cc621482bbf3497fae2889e51860f32c58b3a6c1a2a505abdcfb13fa322ba9c",
+        "fixtureSha256": "0cc621482bbf3497fae2889e51860f32c58b3a6c1a2a505abdcfb13fa322ba9c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/MacroSuggestor.cs",
+        "sourceSha256": "47fc831620049b63eb4991397c03beb6d71a2eb6f4a3281b6a0ae03f7ca550f8",
+        "fixtureSha256": "47fc831620049b63eb4991397c03beb6d71a2eb6f4a3281b6a0ae03f7ca550f8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/QFSW.QC.Suggestors.asmdef",
+        "sourceSha256": "a70f988d53c49b83a3ea148cae35d4810d038d79eb1d7913b533c73c25e46ec2",
+        "fixtureSha256": "a70f988d53c49b83a3ea148cae35d4810d038d79eb1d7913b533c73c25e46ec2",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Suggestors/SceneNameSuggestor.cs",
+        "sourceSha256": "cfa76fa9d7bfccebd54c901d3dae38c928c9b794edf37464cc3537712e39496d",
+        "fixtureSha256": "cfa76fa9d7bfccebd54c901d3dae38c928c9b794edf37464cc3537712e39496d",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestorTagAttribute.cs",
+        "sourceSha256": "33f2e31843b26af45280d24c5a50e26c2910788bc63d5cdf9b5f909914df355b",
+        "fixtureSha256": "33f2e31843b26af45280d24c5a50e26c2910788bc63d5cdf9b5f909914df355b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/SuggestorUtilities.cs",
+        "sourceSha256": "216d0da24ddfe6ac7607817496fc05238bbb5bb04e59d89b6565fbc43992d81e",
+        "fixtureSha256": "216d0da24ddfe6ac7607817496fc05238bbb5bb04e59d89b6565fbc43992d81e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Tags/CommandNameTag.cs",
+        "sourceSha256": "9713850a32ea4a19bd5c5321b0c156380119f90329779cc27277c0778e882da7",
+        "fixtureSha256": "9713850a32ea4a19bd5c5321b0c156380119f90329779cc27277c0778e882da7",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Tags/InlineSuggestionsTag.cs",
+        "sourceSha256": "f3564d7124544cf1a5c3cf9bd4064557bd7c68b9222e21e7ea620650ac0202bd",
+        "fixtureSha256": "f3564d7124544cf1a5c3cf9bd4064557bd7c68b9222e21e7ea620650ac0202bd",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Suggestions/Tags/SceneNameTag.cs",
+        "sourceSha256": "1398b36a271bb8b52622dbedb16f40e977a5c53cfdfeb096f9c568aa8bf09d06",
+        "fixtureSha256": "1398b36a271bb8b52622dbedb16f40e977a5c53cfdfeb096f9c568aa8bf09d06",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/SupportedState.cs",
+        "sourceSha256": "d88d0561b8aa6fe5d62ffaf6ae5401d31b7347e323334b55a9d07d1bd638b5fb",
+        "fixtureSha256": "d88d0561b8aa6fe5d62ffaf6ae5401d31b7347e323334b55a9d07d1bd638b5fb",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/TypeFormatter.cs",
+        "sourceSha256": "13b9019a9a4003ff1a11a3a2a63dc370103cf4cdcf722dd84b35b49fe6045bad",
+        "fixtureSha256": "13b9019a9a4003ff1a11a3a2a63dc370103cf4cdcf722dd84b35b49fe6045bad",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/BlurShaderController.cs",
+        "sourceSha256": "0817a83231b18cb536be42690821e77fb5b70cd0f487dc169259772a7dcd3efb",
+        "fixtureSha256": "0817a83231b18cb536be42690821e77fb5b70cd0f487dc169259772a7dcd3efb",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/DraggableUI.cs",
+        "sourceSha256": "ab11f2719fe372ccca6e11db01f1ee04d6da46fcf43cd23732fcf2d7a63b0272",
+        "fixtureSha256": "ab11f2719fe372ccca6e11db01f1ee04d6da46fcf43cd23732fcf2d7a63b0272",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/DynamicCanvasScaler.cs",
+        "sourceSha256": "bfd1a7bf87290619158284d2fc22a54395f47674f09bf3c8bec44bcb222bda7e",
+        "fixtureSha256": "bfd1a7bf87290619158284d2fc22a54395f47674f09bf3c8bec44bcb222bda7e",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/QFSW.QC.UI.asmdef",
+        "sourceSha256": "10a93aaf4e54acf398944a43a7266bf9fcc120bfdd1ea28f5a24b9599b5e80e8",
+        "fixtureSha256": "10a93aaf4e54acf398944a43a7266bf9fcc120bfdd1ea28f5a24b9599b5e80e8",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/ResizableUI.cs",
+        "sourceSha256": "9f884582a9b7555f0b59cb47a9b18915ebe43f6e21c596bbc1ac1fbd45c9ae6c",
+        "fixtureSha256": "9f884582a9b7555f0b59cb47a9b18915ebe43f6e21c596bbc1ac1fbd45c9ae6c",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/UI/ZoomUIController.cs",
+        "sourceSha256": "ef74faad07ed54287e75354ed8b66767a2d9b5edb711e8287b468962732ed7ed",
+        "fixtureSha256": "ef74faad07ed54287e75354ed8b66767a2d9b5edb711e8287b468962732ed7ed",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/CollectionExtensions.cs",
+        "sourceSha256": "3586a820b276eef8746960f1fd3d2ac374e9dbccd7b4980193bf09f94dcd70b3",
+        "fixtureSha256": "3586a820b276eef8746960f1fd3d2ac374e9dbccd7b4980193bf09f94dcd70b3",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/ColorExtensions.cs",
+        "sourceSha256": "f6ea668360a52325218fb1d9c206fed69365e5283abf3c539815f0d313eb12f0",
+        "fixtureSha256": "f6ea668360a52325218fb1d9c206fed69365e5283abf3c539815f0d313eb12f0",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/GameObjectExtensions.cs",
+        "sourceSha256": "2238d14db8793e9f863ae0a045079f6839987e1ebe531ed3c785e4e3f0387900",
+        "fixtureSha256": "2238d14db8793e9f863ae0a045079f6839987e1ebe531ed3c785e4e3f0387900",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/LogTypeExtensions.cs",
+        "sourceSha256": "f2e75731c201a0998b2714330c5a5928dbc7093e714209d8be3da529e34a480b",
+        "fixtureSha256": "f2e75731c201a0998b2714330c5a5928dbc7093e714209d8be3da529e34a480b",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/ReflectionExtensions.cs",
+        "sourceSha256": "14aa5e14c3b668f60a438006bbc4d580906fffeea702053d6653bc7e7f03f9be",
+        "fixtureSha256": "14aa5e14c3b668f60a438006bbc4d580906fffeea702053d6653bc7e7f03f9be",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/SceneUtilities.cs",
+        "sourceSha256": "4d29f4e3335c24c9562ae687bd63fa21b008f5a3cc19ec903b393eb29dddcc83",
+        "fixtureSha256": "4d29f4e3335c24c9562ae687bd63fa21b008f5a3cc19ec903b393eb29dddcc83",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/StringExtensions.cs",
+        "sourceSha256": "384d3ce49278dc007668243c086285dbbd03cca640317ef58ff4cece3dfe0d76",
+        "fixtureSha256": "384d3ce49278dc007668243c086285dbbd03cca640317ef58ff4cece3dfe0d76",
+        "equal": true,
+        "observation": "Present"
+      },
+      {
+        "path": "Quantum Console/Source/Scripts/Utilities/TextProcessing.cs",
+        "sourceSha256": "a37e38676a8adff0437848bf3766cd1749c22d4100fd3e4842d2aef650784e6a",
+        "fixtureSha256": "a37e38676a8adff0437848bf3766cd1749c22d4100fd3e4842d2aef650784e6a",
+        "equal": true,
+        "observation": "Present"
+      }
+    ],
+    "allPresentFilesEqual": true,
+    "absentAfterImport": []
+  }
+]

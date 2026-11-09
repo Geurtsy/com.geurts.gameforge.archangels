@@ -35,7 +35,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Focused Editor acceptance pending."
+        "10 focused Unity6000.6.3f1 Editor acceptance tests; independent Python3.14 tomllib parse of 6 native definitions."
       ]
     },
     {
@@ -46,7 +46,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Focused Editor acceptance pending."
+        "10 focused Unity6000.6.3f1 Editor acceptance tests; independent Python3.14 tomllib parse of 6 native definitions."
       ]
     },
     {
@@ -57,7 +57,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Focused Editor acceptance pending."
+        "10 focused Unity6000.6.3f1 Editor acceptance tests; independent Python3.14 tomllib parse of 6 native definitions."
       ]
     },
     {
@@ -75,7 +75,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Source implementation; focused validation pending. No remote release.",
+    "scope": "10 focused Editor acceptance tests passed, 0 failed/skipped on Git-resolved local candidate; 6 actual generated role files independently parsed. Source APIs compiled with warnings as errors. Native UI and continuous recovery are not accepted.",
     "unverified": [
       "Native rendered UI and physical interaction",
       "Real Notion/voice/model sessions",
