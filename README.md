@@ -17,3 +17,5 @@ Unity entry: **Tools > Geurts Game Forge > Archangels**, also available through 
 | Actual checks and remaining acceptance | [Validation](Documentation~/Validation.md) |
 
 Requires Unity6000.6.3f1+, God0.43.0+ and separately licensed Odin Inspector/Quantum Console. Forge's project prerequisites still apply. No licensed assets or credentials are included. The package is Editor-only; it adds no game AI or player runtime assembly. God, Angels and Commandments retain their names and ownership.
+
+The candidate requires God0.44.0, which requires the independent Compatibility0.1.0 core. Prepare Compatibility first through its host route if broken vendor compilation prevents Unity setup. These are source candidates until their owning releases are actually published; do not substitute a guessed URL or silently install/update them. Historical validation used God0.43.0; current native dependency qualification is tracked separately.

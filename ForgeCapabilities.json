@@ -7,9 +7,9 @@
     {
       "id": "com.geurts.gameforge.god",
       "kind": "package",
-      "minimumVersion": "0.43.0",
+      "minimumVersion": "0.44.0",
       "required": true,
-      "detail": "Actual settings validation/store, Editor theme and installed-menu contracts."
+      "detail": "Actual settings validation/store, Editor theme and installed-menu contracts; God0.44 requires Compatibility0.1.0 transitively."
     },
     {
       "id": "odin_inspector",
