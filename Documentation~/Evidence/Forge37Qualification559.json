@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "assemblies": 37,
+  "diagnostics": 0,
+  "inputsUnchanged": true,
+  "qualifierSourceCommit": "559860b632e226ff80567d48fdad8f79b31ea42f",
+  "scope": "Complete actual declared Forge fixture Csc closure; copied rsp+rsp2, original assembly basenames, noconfig/nostdlib, warning4/error, no NoWarn. Actual native immutable-package warn0 separately disclosed. No whole Dreadvault closure claim.",
+  "evidenceSha256": "86ecb1e5c294dd62025ea908ebe3b00edde4dc6c2c9182e7ad8e095d608c060a"
+}

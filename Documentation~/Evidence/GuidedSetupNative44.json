@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "44a88053e44c74389f9777a660cf64082af15bab",
+  "unityVersion": "6000.6.3f1",
+  "graphics": "Direct3D11",
+  "nativeTests": [
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.CustomFileAndDirectoryCollisionsArePreserved",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ExportRealRendererOutputForIndependentParsing",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GenerationIsIdempotentAndPreservesUnrelatedFiles",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GodStoreRetainsSettingsAndRejectsUnsupportedPayloads",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.HiddenWindowProvidesExplicitActionsAndCleansUp",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.LinkedOutputAncestorIsPreservedWithoutWriting",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.MissingGitFlowBlocksOnlySelectedQueueRole",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ModifiedRoleConflictsBeforeAnyTargetWrite",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.OverlongTemporaryPathsFailBeforeMutation",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SettingsValidateBoundariesAndOptionalRoleDefaults",
+      "result": "Passed"
+    },
+    {
+      "name": "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting",
+      "result": "Passed"
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "fullSelection": {
+    "total": "473",
+    "passed": "472",
+    "failed": "1",
+    "note": "One separate God test-fixture path-budget failure; no whole-selection pass claimed"
+  },
+  "fullSelectionXmlSha256": "08d18e936de4f23488437ba32fe85d6c894c3eee9af0cda7bbba0c14c323ff2d"
+}

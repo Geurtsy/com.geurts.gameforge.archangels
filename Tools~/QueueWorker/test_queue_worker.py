@@ -26,9 +26,18 @@ class WorkerAcceptance(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); config={'repo':str(root),'runner':str(root/'integration_queue.py'),'runnerHashes':{},'python':'python'}
             supervisor=worker.Supervisor(root/'config.json')
-            with patch.object(worker,'installed_gitflow',return_value=True), patch.object(worker,'runner_hashes',return_value={}), patch.object(supervisor,'runner',return_value={'running':True,'pid':123,'phase':'Validating','active_id':'q_test'}) as operation:
+            with patch.object(worker,'installed_gitflow',return_value=True), patch.object(worker,'runner_hashes',return_value={}), patch.object(worker,'process_matches_runner',return_value=True), patch.object(supervisor,'runner',return_value={'running':True,'status':'running','pid':123,'phase':'Validating','active_id':'q_test'}) as operation:
                 result=supervisor.tick(config)
             self.assertEqual(result['status'],'processor_running'); operation.assert_called_once_with(config,'processor-status')
+
+    def test_operator_lock_with_stale_pid_is_not_reported_as_live_publisher(self):
+        """A real held lock can belong to maintenance while old processor metadata remains."""
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);config={'repo':directory,'runner':str(root/'integration_queue.py'),'runnerHashes':{},'python':'python'};supervisor=worker.Supervisor(root/'config.json')
+            with patch.object(worker,'installed_gitflow',return_value=True), patch.object(worker,'runner_hashes',return_value={}), patch.object(worker,'process_matches_runner',return_value=False), patch.object(supervisor,'runner',return_value={'running':True,'status':'blocked','pid':123}) as operation:
+                result=supervisor.tick(config)
+            self.assertEqual(result['status'],'owner_busy');self.assertNotIn('processorPid',result);self.assertEqual(result['recordedProcessorPid'],123)
+            operation.assert_called_once_with(config,'processor-status')
 
     def test_absent_gitflow_starts_nothing(self):
         """Optional package removal stops queue actions while preserving core source and runner state."""
@@ -59,6 +68,31 @@ class WorkerAcceptance(unittest.TestCase):
             package=root/'Library/PackageCache'/ (worker.PACKAGE+'@'+'a'*12); package.mkdir(parents=True)
             (package/'package.json').write_text(json.dumps({'name':worker.PACKAGE,'version':'0.1.2'}))
             self.assertTrue(worker.installed_gitflow(root))
+
+    def test_host_control_dispatch_is_once_and_scope_bound(self):
+        """Only a fixed explicitly scoped operation dispatches once; changed config stays untouched."""
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);control=root/'processor';control.mkdir();legacy=control/'config.json';legacy.write_text('{}')
+            config={'repo':directory,'runner':str(root/'integration_queue.py'),'runnerHashes':{},'processorDirectory':str(control)}
+            request=dict(formatVersion=1,requestId='a'*32,createdUtc=worker.now(),action='resume',repository=directory,runner=config['runner'],runnerHashes={},configurationSha256=worker.hashlib.sha256(legacy.read_bytes()).hexdigest())
+            worker.atomic(root/'control-requests'/('a'*32+'.json'),request);supervisor=worker.Supervisor(root/'config.json')
+            with patch.object(supervisor,'runner',return_value={'status':'starting'}) as operation:
+                supervisor.control_request(config);supervisor.control_request(config)
+                operation.assert_called_once_with(config,'processor-start','--resume','--operator')
+                request['requestId']='b'*32;request['configurationSha256']='0'*64;worker.atomic(root/'control-requests'/('b'*32+'.json'),request);supervisor.control_request(config)
+                self.assertEqual(operation.call_count,1)
+            self.assertEqual(json.loads((root/'control-receipts'/('a'*32+'.json')).read_text())['status'],'dispatched')
+            self.assertEqual(json.loads((root/'control-receipts'/('b'*32+'.json')).read_text())['status'],'rejected')
+
+    def test_host_control_uncertain_claim_is_not_replayed(self):
+        """An interrupted dispatch retains a reconciliation receipt and never retries implicitly."""
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);control=root/'processor';control.mkdir();legacy=control/'config.json';legacy.write_text('{}')
+            config={'repo':directory,'runner':str(root/'integration_queue.py'),'runnerHashes':{},'processorDirectory':str(control)}
+            identifier='c'*32;request=dict(formatVersion=1,requestId=identifier,createdUtc=worker.now(),action='resume',repository=directory,runner=config['runner'],runnerHashes={},configurationSha256=worker.hashlib.sha256(legacy.read_bytes()).hexdigest())
+            worker.atomic(root/'control-requests'/(identifier+'.json'),request);worker.atomic(root/'control-inflight'/(identifier+'.json'),{'previous':'uncertain'})
+            with patch.object(worker.Supervisor,'runner') as operation:worker.Supervisor(root/'config.json').control_request(config);operation.assert_not_called()
+            self.assertEqual(json.loads((root/'control-receipts'/(identifier+'.json')).read_text())['status'],'needs_reconciliation')
 
     def test_status_redacts_common_secret_shapes(self):
         """Operational notifications do not retain embedded credential forms."""

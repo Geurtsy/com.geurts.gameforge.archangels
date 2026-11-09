@@ -70,6 +70,17 @@
       "validation": [
         "Six worker acceptance tests; actual boot task/heartbeat, deployed runtime/runner hashes, same-S4U Git read and successful account-default tool-less schema inference. Genuine reboot and successful unattended game repair remain unverified."
       ]
+    },
+    {
+      "id": "existing_runner_host_protocol",
+      "description": "Explicit scope-bound GitFlow lifecycle intents dispatched by the existing independent Windows boot host; no arbitrary command or second queue.",
+      "implemented": true,
+      "maturity": "experimental",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "Nine worker regressions and isolated actual Windows kill-on-close client/task lifecycle proof; source only, not deployed to live watcher."
+      ]
     }
   ],
   "operations": [],

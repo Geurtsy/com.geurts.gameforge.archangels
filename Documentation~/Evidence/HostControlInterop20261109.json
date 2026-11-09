@@ -1,0 +1,67 @@
+{
+  "protocol": "existing-runner-host-v1",
+  "sourceServerSha256": "46931b41036d7426f0a4babc74b5f5a3dadb827013254140af3d48746adb55ea",
+  "testedDeploymentSha256": "46931B41036D7426F0A4BABC74B5F5A3DADB827013254140AF3D48746ADB55EA",
+  "scope": "Isolated harmless protocol runner; resolver metadata simulated, no Unity package installation or live queue adoption claim.",
+  "lifecycle": {
+    "observedUtc": "2026-11-09T10:17:35.6681721Z",
+    "boundedClientPid": 46964,
+    "boundedClientAlive": false,
+    "hostTaskState": "Running",
+    "hostPid": 28656,
+    "hostAlive": true,
+    "receipt": {
+      "formatVersion": 1,
+      "requestId": "82aee53f8b0146f0a608613b76d62334",
+      "completedUtc": "2026-11-09T18:16:47.717358+08:00",
+      "status": "dispatched",
+      "action": "resume",
+      "reportedState": "starting"
+    },
+    "harmlessPublisherPid": 23644,
+    "harmlessPublisherAlive": true,
+    "heartbeat": {
+      "pid": 23644,
+      "epoch": 1794219455.483774,
+      "purpose": "Harmless fixture; no Git/ref/model/native game work"
+    },
+    "liveQueueTouched": false
+  },
+  "hostExit": {
+    "observedUtc": "2026-11-09T10:22:14.2658526Z",
+    "fixtureTaskState": "Disabled",
+    "hostPid": 28656,
+    "hostAlive": false,
+    "hostStatus": "disabled",
+    "publisherPid": 23644,
+    "publisherAlive": true,
+    "duplicateResumeLaunchCount": 1
+  },
+  "cleanup": {
+    "observedUtc": "2026-11-09T10:23:15.7576792Z",
+    "temporaryTaskRemoved": true,
+    "fixturePublisherAlive": false,
+    "fixtureHostAlive": false,
+    "liveDreadvaultWatcherAlive": true,
+    "liveDreadvaultPublisherAlive": true,
+    "liveQueueTouched": false
+  },
+  "finalIdentityGuard": {
+    "observedUtc": "2026-11-09T11:00:06.4127895Z",
+    "boundedClientExited": true,
+    "receipt": {
+      "formatVersion": 1,
+      "requestId": "364a0f49a95941259e14b7978366c934",
+      "completedUtc": "2026-11-09T18:57:55.719796+08:00",
+      "status": "dispatched",
+      "action": "resume",
+      "reportedState": "starting"
+    },
+    "publisherPid": 56344,
+    "publisherAlive": true,
+    "finalTaskIdentityChecks": "Executable, working directory, exact action, same account SID, boot trigger, deployed source hash",
+    "liveQueueTouched": false
+  },
+  "modelCalls": 0,
+  "liveIpcDeployment": false
+}

@@ -4,6 +4,7 @@ The game runner retains all publication, lease, exact-edit repair and check owne
 This supervisor never edits a candidate, releases a lease or manufactures queue results.
 """
 import argparse
+import base64
 import contextlib
 import datetime as dt
 import hashlib
@@ -79,6 +80,40 @@ def installed_gitflow(repo):
             selected = str(value.get('hash', ''))
             if selected and folder.name.rsplit('@', 1)[-1] == selected[:12]: return True
     return False
+
+
+def process_alive(pid):
+    """Check OS liveness without trusting recorded PID metadata; unknown is not ownership proof."""
+    if type(pid) is not int or pid <= 0: return False
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]; kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]; kernel.GetExitCodeProcess.restype = wintypes.BOOL
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        handle = kernel.OpenProcess(0x1000, False, pid)
+        if not handle: return None if ctypes.get_last_error() == 5 else False
+        try:
+            code = wintypes.DWORD()
+            return code.value == 259 if kernel.GetExitCodeProcess(handle, ctypes.byref(code)) else None
+        finally: kernel.CloseHandle(handle)
+    try: os.kill(pid, 0); return True
+    except ProcessLookupError: return False
+    except PermissionError: return None
+
+
+def process_matches_runner(pid, config):
+    """Verify the recorded live process actually runs this configured publisher; never print command lines."""
+    alive = process_alive(pid)
+    if alive is not True: return alive
+    if os.name != 'nt': return None
+    def quote(value): return "'" + str(value).replace("'", "''") + "'"
+    script = "$queueProcess=Get-CimInstance Win32_Process -Filter 'ProcessId = " + str(pid) + "' -ErrorAction Stop; [pscustomobject]@{matches=($null -ne $queueProcess -and $queueProcess.CommandLine.IndexOf(" + quote(config['runner']) + ", [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $queueProcess.CommandLine.IndexOf(" + quote(config['repo']) + ", [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $queueProcess.CommandLine.Contains('processor-serve'))}|ConvertTo-Json -Compress"
+    encoded = base64.b64encode(script.encode('utf-16-le')).decode('ascii')
+    result = run(['powershell.exe', '-NoProfile', '-NonInteractive', '-EncodedCommand', encoded], config['repo'], timeout=15)
+    if result.returncode: return None
+    return json.loads(result.stdout).get('matches') is True
 
 
 def runner_hashes(folder):
@@ -178,14 +213,61 @@ class Supervisor:
         if result.returncode: raise ValueError('Runner operation failed: ' + redact(result.stderr or result.stdout))
         return json.loads(result.stdout)
 
+    def host_capability(self, config):
+        """Advertise this independent host's narrow local control protocol; no queue operation starts."""
+        try: available = installed_gitflow(safe_path(config['repo']))
+        except (OSError, ValueError, KeyError): available = False
+        atomic(self.directory / 'host-capabilities.json', dict(formatVersion=1, protocol='existing-runner-host-v1',
+            repository=config['repo'], runner=config['runner'], runnerHashes=config['runnerHashes'],
+            enabled=bool(config.get('enabled')) and available, watcherPid=os.getpid(), heartbeatUtc=now(),
+            actions=['start', 'resume', 'request-stop']))
+
+    def control_request(self, config):
+        """Consume at most one explicit fingerprint-bound local request; uncertain outcomes never replay automatically."""
+        requests = safe_path(self.directory / 'control-requests')
+        if not requests.exists(): return
+        for path in sorted(requests.glob('*.json')):
+            safe_path(path)
+            identifier = path.stem
+            if not re.fullmatch('[0-9a-f]{32}', identifier): continue
+            receipt = safe_path(self.directory / 'control-receipts' / (identifier + '.json'))
+            if receipt.exists(): continue
+            claim = safe_path(self.directory / 'control-inflight' / (identifier + '.json'))
+            result = dict(formatVersion=1, requestId=identifier, completedUtc=now())
+            try:
+                value = json.loads(path.read_text(encoding='utf-8-sig'))
+                required = {'formatVersion', 'requestId', 'createdUtc', 'action', 'repository', 'runner', 'runnerHashes', 'configurationSha256'}
+                if set(value) != required or value['formatVersion'] != 1 or value['requestId'] != identifier: raise ValueError('Unsupported control request shape')
+                created = dt.datetime.fromisoformat(value['createdUtc'])
+                if created.tzinfo is None or not -10 <= (dt.datetime.now(dt.timezone.utc) - created).total_seconds() <= 300: raise ValueError('Control request expired or clock differs; review before a new explicit request')
+                if value['repository'] != config['repo'] or value['runner'] != config['runner'] or value['runnerHashes'] != config['runnerHashes']: raise ValueError('Reviewed runner scope changed')
+                legacy_config = safe_path(Path(config['processorDirectory']) / 'config.json')
+                if hashlib.sha256(legacy_config.read_bytes()).hexdigest() != value['configurationSha256']: raise ValueError('Existing owner configuration changed')
+                if claim.exists(): raise ValueError('Previous dispatch outcome is uncertain; inspect actual owner before issuing a new request')
+                commands = {'start': ['processor-start'], 'resume': ['processor-start', '--resume', '--operator'], 'request-stop': ['processor-stop']}
+                if value['action'] not in commands: raise ValueError('Unsupported host action')
+                # Durable claim precedes dispatch, preventing accidental replay after a host crash.
+                atomic(claim, dict(requestId=identifier, action=value['action'], claimedUtc=now()))
+                outcome = self.runner(config, *commands[value['action']])
+                result.update(status='dispatched', action=value['action'], reportedState=outcome.get('status', 'unknown'))
+            except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+                result.update(status='needs_reconciliation' if claim.exists() else 'rejected', detail=redact(str(error)))
+            atomic(receipt, result)
+            return
+
     def tick(self, config):
         """Inspect one fresh owner state and make at most one supported eligible restart/resume."""
         repo = safe_path(config['repo'])
         if not installed_gitflow(repo): return {'status': 'unavailable', 'detail': 'GitFlow was removed/unresolved; queue actions stopped. No automatic installation.'}
         if runner_hashes(Path(config['runner']).parent) != config['runnerHashes']:
             return {'status': 'needs_runner_review', 'detail': 'Runner source changed. Existing processor was not replaced; explicitly review/adopt the new committed runner.'}
+        self.control_request(config)
         status = self.runner(config, 'processor-status')
         if status.get('running'):
+            alive = process_matches_runner(status.get('pid'), config)
+            if status.get('status') != 'running' or alive is not True:
+                return {'status': 'owner_busy', 'recordedProcessorPid': status.get('pid'), 'recordedOwnerState': status.get('status'),
+                        'recordedPidAlive': alive, 'detail': 'An exclusive queue owner or operator holds the real lock. Recorded publisher PID/state is not current publisher proof. No second processor was started.'}
             return {'status': 'processor_running', 'processorPid': status.get('pid'), 'phase': status.get('phase'), 'activeId': status.get('active_id'),
                     'detail': 'Real existing processor owns queue/checks/lease and invokes its bounded repair path when needed. This state alone does not prove a model is currently running.'}
         reason, eligible = classify(status)
@@ -223,6 +305,7 @@ class Supervisor:
                 config = json.loads(self.config_path.read_text(encoding='utf-8-sig'))
                 if config.get('formatVersion') != 1: raise ValueError('Unsupported worker configuration version; original configuration retained.')
                 if config.get('machine') != os.environ.get('COMPUTERNAME', ''): raise ValueError('This machine configuration belongs to another computer.')
+                self.host_capability(config)
                 if not config.get('enabled'):
                     self.publish({'status': 'disabled', 'detail': 'Watcher disabled; existing shared processor was not force-terminated.'}); return
                 try: self.publish(self.tick(config))

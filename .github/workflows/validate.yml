@@ -1,0 +1,19 @@
+name: Archangels source and host checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-host:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate source, evidence and six native role definitions
+        run: python Tools~/Validate-Source.py
+      - name: Test independent host safety
+        run: python Tools~/QueueWorker/test_queue_worker.py

@@ -128,6 +128,18 @@
     {
       "path": "Documentation~/Evidence/QueueWorkerAdoption20261109.json",
       "sha256": "0fe9f5b11b2f8ad5a780c9723f3a90a18192a0f6e17ac9bc24328ab5cccf8872"
+    },
+    {
+      "path": "Documentation~/Evidence/GuidedSetupNative44.json",
+      "sha256": "4e2fad49b8332544dda68de568f4a8b32675f7f3a9426baf756e17789141de77"
+    },
+    {
+      "path": "Documentation~/Evidence/Forge37Qualification559.json",
+      "sha256": "bc109a2fe162c88c5faf9bb9720888461ea310dffe348215627599b722fed9c0"
+    },
+    {
+      "path": "Documentation~/Evidence/HostControlInterop20261109.json",
+      "sha256": "8edbdfb369e67857d99ab747f8212152dcab668bec0fb2ec809c4a69ce40a7ef"
     }
   ],
   "historicalTestScope": "10 passing Editor behavior tests at f337a634; later boot setup UI compiled but not natively exercised. Do not treat old result as all-current-source acceptance.",
@@ -138,5 +150,10 @@
     "scope": "bounded eligibility, backoff persistence, optional actual installation and no duplicate publisher operation",
     "actualRuntime": "Boot task installed, observed running with heartbeat and actual same-S4U-context Git read/local Codex login. Currently held disabled for coordinated dedicated runner maintenance; must be reenabled after reviewed adoption."
   },
-  "guidedSetupNativeRetest": "Pending: current own-source warning4/warnaserror compile passes; new status regression and guided hidden-window checks await native candidate test."
+  "guidedSetupNativeRetest": "Passed exact44a8805:11/11nativeUnity6000.6.3f1Direct3D11 tests,0skips; full declared37assemblyCsc independentzero-diagnosticqualificationpassed. Physicalinteraction/renderedappearanceandwholegameclosureseparate.",
+  "hostControlProtocol": {
+    "workerTests": 9,
+    "isolatedWindowsLifecycle": "Passed: bounded client exit, one-launch duplicate resume, supervisor exit and fixture cleanup",
+    "liveDeployed": false
+  }
 }
