@@ -1,0 +1,74 @@
+# Archangels beginner guide
+
+## What it does
+
+You are the coordinator. Archangels gives Codex ready-made project roles, with the same definitions available to each teammate. The lead developer helps turn your ideas into a Notion GDD, asks useful questions and coordinates clear tasks. The programmer builds bounded approved tasks. The Forge specialist checks current installed Forge guidance and reuse before, during and after coding. Tester and reviewer provide a review phase; you do not need five agents running at once.
+
+These files configure supported local Codex clients. They do not automatically configure ordinary ChatGPT voice chats. To use the conversational behavior there, explicitly provide the relevant Common and lead-developer instructions in that chat's supported instruction surface. Voice and tool availability depend on the product/account. A role is guidance, not an autonomous employee running after a chat closes.
+
+## Installation status and prerequisites
+
+This is a local source candidate, not a released Forge installation. The repository owner/visibility and real remote URL have not been selected. Do not paste a guessed GitHub address into Unity or substitute a live local/embedded package.
+
+Before team installation, the owner must publish the tested package to its actual Git remote, finish outstanding acceptance, create an immutable release and add that real target to the Commandments catalogue. Each consumer then explicitly installs that released Git target through Forge/Unity Package Manager after God and the licensed prerequisites are ready. Updates also remain explicit. Nothing in this package installs or updates another package.
+
+Required: supported Windows Unity6000.6.3f1+, God0.43.0+, separately acquired licensed Odin Inspector and Quantum Console, and the project's current Forge prerequisites. For game work, maintain a current installed Commandments copy with `GeurtsGameForgeCommandments/AGENTS.md`. Notion use additionally needs an authorized Notion connection with access to the configured pages. A URL is not authentication.
+
+## Configure a game in Unity
+
+1. Open **Tools > Geurts Game Forge > Archangels**, or its installed-brick menu in God.
+2. Expand **Configuration**, then fill in **Project**: project name, optional Notion GDD link, optional task-board link and project-specific rules.
+3. Open **Roles** to choose roles and add any per-role direction. Keep GitFlow Queue Steward OFF unless GitFlow is installed and you want its optional definition.
+4. Select **Save Settings**. This writes only `ProjectSettings/GeurtsGameForge/com.geurts.gameforge.archangels.json` using God's store. The enabled flag and supported unknown fields are retained. It starts no AI work.
+5. Select **Generate Agent Files**. It uses the saved settings and creates enabled `.codex/agents/geurts_*.toml` definitions. Save changes first. It starts no AI work and makes no Notion request.
+6. Open the game repository in a current Codex client. Ask: **Use geurts_lead_developer to help me plan this project. Read my configured GDD and board, interview me one question at a time, record approved decisions and open questions, then prepare the next ready task.**
+
+If the client cannot use custom roles, update/configure that client through its supported settings or explicitly ask it to read the role instructions. Archangels does not silently change Codex configuration. The native role schema is documented in [official Codex guidance](https://learn.chatgpt.com/docs/agent-configuration/subagents). Each role inherits active permissions and connections. The current files explicitly use model `gpt-6.1-sol` and reasoning `high`, as authored for this project; model access still depends on the active account/client.
+
+## Start now with the portable files
+
+You can use the files in `ReadyToUse~/.codex/agents/` without authoring role definitions. After checking that those five exact `geurts_*.toml` names do not already contain custom content, copy the five files into the game's `.codex/agents/` folder. Never overwrite a custom definition. Tell the lead the game name, authorized GDD/board links and project rules in the initial request; the portable files are deliberately project-neutral. Do not copy this source repository's root AGENTS.md into the game.
+
+The optional Queue Steward file lives separately in `ReadyToUse~/Optional/`. Copy it only when GitFlow is installed, after checking the exact destination. Copying it does not start a queue worker. Once the Unity package is released and installed, the configuration screen can generate these same role identities with saved per-game details.
+
+## Planning and delivery
+
+For new games, build most of the GDD through a short interview before gameplay implementation. Keep approved decisions separate from suggestions and unanswered questions. The lead uses your priorities to choose the next task whose requirements, dependencies and owner are clear. Existing approved tasks can proceed while unrelated design questions remain open. Unclear gameplay or scope returns to you.
+
+The lead can maintain authorized Notion design/tasks using the actual board schema and active connection. It does not invent schema fields or claim a write without verification. Clear user tasks and ready unambiguous tasks can proceed within an authorized project session; no background work is implied. Lack of Notion access should produce useful drafts and an exact access blocker.
+
+Use an explicit handoff: task link/identity, approved requirements and design links, acceptance criteria, priority/dependencies, one owner, source revision/workspace, changes, test evidence, bugs/open questions and next action. Share this through the project's agreed task records and repository. Notion assignment is not an atomic cross-machine lock. Check ownership and use separate code workspaces before editing. Follow the actual game's integration queue; do not invent another one.
+
+## Team and multiple computers
+
+Commit the per-game settings and generated role files to the game's Git repository. Teammates pull the same definitions and settings, then connect their own tools/accounts. Keep credentials and individual authorizations outside Git. A teammate's successful Notion request proves neither your access nor an always-running agent. Status and handoffs must be explicit rather than relying on private chat history.
+
+Settings remain outside the package, so replacing/updating package source does not reset them. **God0.43.0 exports settings for installed bricks into player defaults during a build**, including Editor-only package settings. Do not put credentials, private project secrets or information unsuitable for your build in these fields. Generated instructions also contain the saved links/rules and are intended to be shared with your team.
+
+## Optional continuous queue assistance
+
+Queue Steward starts OFF. Archangels detects the installed identity `com.geurts.gameforge.gitflow` locally; when absent, enabling/saving/generating this role is blocked with a reason. Core roles work without it. There is no mandatory peer dependency or automatic GitFlow installation.
+
+The actual inspected GitFlow0.1.2 (`a74071830b7aab17c47a10dbdb8eddc482625ddd`) provides only read-only `inspect_queue` / `GitFlowInspection.RefreshAsync(GitFlowTarget)`. It cannot submit, retry, release a lease, repair or publish. A role profile alone cannot continuously unblock a queue. Archangels supplies no replacement daemon and no undocumented recovery calls.
+
+**Actual continuous recovery is not implemented in this candidate.** It needs a selected always-on PC/cloud host, a specified game's existing supported runner, explicit operator authority and credentials, and verified recovery/lease interfaces. Those choices are not selected. The recommended next implementation is a supported GitFlow-owned runner/recovery integration, with an optional Archangels adapter, explicit start/stop and truthful status. Current read-only GitFlow is a concrete capability blocker. No live queue was selected, watched or changed during this work.
+
+Once that owning capability exists, the worker must coordinate exclusive ownership, diagnose actual blockers, make only authorized clear repairs, retain failed evidence, run required checks and retry through supported mechanisms. Ambiguous merge/design choices or destructive recovery return to you. Required protections/checks remain enforced. The host should notify only meaningful changes/results/decisions rather than repeatedly saying nothing changed.
+
+## Manual updates and custom changes
+
+Update a released Archangels package only through an explicit manual package update. After reading its change notes, review your settings and explicitly Generate again when you want updated role definitions. Updating the package alone never regenerates files or starts agents. Existing generated files remain until that action, even after disabling/removing the package; remove only their exact known owned files when you explicitly want that cleanup.
+
+Use per-role overrides for ordinary project additions. A generated file's ownership fingerprint protects custom edits: if anyone edits its bytes, generation stops before target writes and identifies the conflict. Preserve that custom file elsewhere or under a different role name, then explicitly remove the conflicting exact target if you want generation to own it again. Never delete unrelated role files or native instruction routes.
+
+## Common problems and limits
+
+- **Missing Forge entry:** obtain/update Commandments through its own explicit supported action; do not replace the authority with remembered rules. Existing outdated consumers require deliberate updates.
+- **Save rejected:** correct the visible Project/Role finding. If another editor changed saved settings, reload and review. Reload discards the current draft. Save is blocked during Play Mode or while Archangels is disabled.
+- **Malformed or newer settings:** the file is retained. Close Unity before any manual repair. Preserve a copy if wanted, use a compatible package, or explicitly remove only this brick's exact settings file to request defaults; that loses its configuration. Do not reset other modules.
+- **Generation conflict/failure:** custom files and directory/link collisions are preserved. Resolve the exact reported target. A late filesystem failure may leave earlier owned files changed; the result identifies them and an explicit rerun recognizes intact generated files. There is no multi-file rollback claim.
+- **Native UI/gameplay:** compilation and isolated tests do not prove normal/narrow docking, skin/scaling, physical input, voice, real Notion writes or gameplay. Consult the actual validation record.
+
+## Help for code extensions
+
+Ordinary use needs no code. Developers can call the same supported settings/generation APIs described in [API.md](API.md) for custom tooling. That path shares validation and preservation guards; it grants no new account or mutation permissions.

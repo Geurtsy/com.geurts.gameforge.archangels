@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="Geurts.GameForge.Archangels.Editor">
+    <type fullname="Geurts.GameForge.Archangels.Editor.ArchangelsBrick" preserve="all" />
+  </assembly>
+</linker>

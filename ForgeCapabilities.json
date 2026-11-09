@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.archangels",
+  "packageVersion": "0.1.0",
+  "maturity": "local_candidate",
+  "prerequisites": [
+    {
+      "id": "com.geurts.gameforge.god",
+      "kind": "package",
+      "minimumVersion": "0.43.0",
+      "required": true,
+      "detail": "Actual settings validation/store, Editor theme and installed-menu contracts."
+    },
+    {
+      "id": "odin_inspector",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Separately acquired licensed prerequisite; not distributed by Archangels."
+    },
+    {
+      "id": "quantum_console",
+      "kind": "licensed_integration",
+      "minimumVersion": "",
+      "required": true,
+      "detail": "Separately acquired licensed prerequisite; not distributed by Archangels."
+    }
+  ],
+  "features": [
+    {
+      "id": "project_configuration",
+      "description": "Explicit Editor configuration through God per-brick settings.",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "Focused Editor acceptance pending."
+      ]
+    },
+    {
+      "id": "codex_role_generation",
+      "description": "Five core roles and one optional default-off role; explicit safe file generation.",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "Focused Editor acceptance pending."
+      ]
+    },
+    {
+      "id": "optional_gitflow_definition",
+      "description": "Queue Steward definition gated on installed GitFlow; starts no work.",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "Focused Editor acceptance pending."
+      ]
+    },
+    {
+      "id": "continuous_queue_recovery",
+      "description": "Requires a selected supported authorized GitFlow/game runner and always-on host; unavailable in this candidate.",
+      "implemented": false,
+      "maturity": "blocked",
+      "provider": "none",
+      "operations": [],
+      "validation": [
+        "not_implemented"
+      ]
+    }
+  ],
+  "operations": [],
+  "validation": {
+    "unityVersion": "6000.6.3f1",
+    "scope": "Source implementation; focused validation pending. No remote release.",
+    "unverified": [
+      "Native rendered UI and physical interaction",
+      "Real Notion/voice/model sessions",
+      "Continuous queue recovery, hosting and live queue operation",
+      "Remote publication and consumer installation"
+    ]
+  }
+}

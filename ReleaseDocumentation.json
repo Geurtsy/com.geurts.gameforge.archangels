@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.archangels",
+  "packageVersion": "0.1.0",
+  "previousVersion": "",
+  "currentDocuments": [
+    "README.md",
+    "Documentation~/BeginnerGuide.md",
+    "Documentation~/API.md"
+  ],
+  "historicalDocuments": [],
+  "examples": [],
+  "integrationRecipes": []
+}
