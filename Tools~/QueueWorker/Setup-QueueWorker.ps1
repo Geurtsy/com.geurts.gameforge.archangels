@@ -27,6 +27,14 @@ if ($ProjectRoot) {
 $worker = Join-Path $PSScriptRoot 'queue_worker.py'
 $configuration = Join-Path $StateDirectory 'config.json'
 $deployedWorker = Join-Path $StateDirectory 'worker\queue_worker.py'
+if ($deployedWorker.Length -gt 220) { throw ('Choose a shorter machine state path; reserve temporary names below 260 characters: ' + $deployedWorker) }
+for ($ownedPath=[IO.DirectoryInfo]::new($StateDirectory); $ownedPath; $ownedPath=$ownedPath.Parent) {
+    if ($ownedPath.Exists -and ($ownedPath.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Linked machine state directory preserved.' }
+}
+if ((Test-Path -LiteralPath $configuration) -and $ProjectRoot) {
+    $existingConfiguration = Get-Content -Raw -LiteralPath $configuration | ConvertFrom-Json
+    if (-not [string]::Equals([IO.Path]::GetFullPath($existingConfiguration.repo),[IO.Path]::GetFullPath($ProjectRoot),[StringComparison]::OrdinalIgnoreCase)) { throw 'Existing machine configuration belongs to another project; it and its task were preserved. Select the exact owning scope.' }
+}
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 
 function Invoke-Worker([string[]]$WorkerArguments) {
