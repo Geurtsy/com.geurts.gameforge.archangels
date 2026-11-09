@@ -21,7 +21,7 @@ for document in release['currentDocuments']:
 fingerprint = hashlib.sha256()
 for path in sorted(root.rglob('*')):
     relative = path.relative_to(root)
-    if '.git' in relative.parts or not path.is_file():
+    if '.git' in relative.parts or '__pycache__' in relative.parts or not path.is_file():
         continue
     assert len(str(path)) <= 259, str(path)
     raw = path.read_bytes()
