@@ -144,7 +144,7 @@ def preflight(config_path):
              'gitRemoteRead': 'passed' if transport.returncode == 0 and re.search(r'^[0-9a-f]{40}\s', transport.stdout) else 'failed',
              'gitError': None if transport.returncode == 0 else redact(transport.stderr[-1500:]),
              'codexExecutableAvailable': bool(executable), 'codexLocalLoginStatus': 'available' if login and login.returncode == 0 else 'unavailable',
-             'codexInference': 'not_tested_in_task_context; selected-model ChatGPT inference rejected in explicit operator diagnostic',
+             'codexInference': 'not_tested; local login status is not proof of model inference or account-default availability',
              'beforeSignInExecution': 'unverified_without_actual_boot', 'credentialsCopied': False}
     atomic(path.parent/'task-context-preflight.json', value)
     return value

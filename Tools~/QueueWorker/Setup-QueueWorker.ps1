@@ -24,6 +24,7 @@ if ($ProjectRoot) {
     if (-not $StateDirectory) { $StateDirectory = Join-Path $env:ProgramData ('GeurtsGameForge\Archangels\' + $projectLeaf) }
     if (-not $TaskName) { $TaskName = 'Geurts Archangels Queue - ' + $projectLeaf }
 }
+$StateDirectory = [IO.Path]::GetFullPath($StateDirectory)
 $worker = Join-Path $PSScriptRoot 'queue_worker.py'
 $configuration = Join-Path $StateDirectory 'config.json'
 $deployedWorker = Join-Path $StateDirectory 'worker\queue_worker.py'
