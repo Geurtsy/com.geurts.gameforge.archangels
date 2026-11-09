@@ -1,0 +1,40 @@
+{
+  "observedUtc": "2026-11-09T09:03:03.750691+00:00",
+  "taskName": "Geurts Archangels Queue - Dreadvault",
+  "startupTrigger": "MSFT_TaskBootTrigger",
+  "principal": "same operator S4U",
+  "watcherObservation": {
+    "status": "stopped_by_operator",
+    "detail": "stopped_by_operator",
+    "processorRunning": false,
+    "next": "Preserve candidate/evidence and repair the actual blocker. Required checks, model/account support and ambiguous decisions remain enforced; no unchanged restart loop.",
+    "watcherPid": 33028,
+    "heartbeatUtc": "2026-11-09T09:03:00.046633+00:00",
+    "machine": "HEATEXHAUST"
+  },
+  "reviewedRunnerCommit": "06271a0a9c5c60499819bb41ca771923ef240973",
+  "deployedWorkerSha256": "0691AC093E8C5C48D0148CC616CE6D35B7C0531CA2AF7CFD0ED88EBEE4C9A542",
+  "processorHeld": true,
+  "inference": {
+    "startedUtc": "2026-11-09T08:51:16.465545+00:00",
+    "finishedUtc": "2026-11-09T08:51:22.666580+00:00",
+    "pid": 59964,
+    "sameTaskPrincipal": true,
+    "passed": true,
+    "schemaSummary": "ACCOUNT_DEFAULT_INFERENCE_OK",
+    "files": [],
+    "configHashesUnchanged": true,
+    "selection": {
+      "routing": "native-account-default-v1",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "account-model-default",
+      "default_reasoning_effort": "low",
+      "executed_model": "gpt-5.6-sol",
+      "executed_provider": "openai",
+      "executed_reasoning_effort": "none",
+      "exit_code": 0
+    }
+  },
+  "genuineBoot": "Not tested; no reboot/sign-out",
+  "actualGameRepair": "Not inferred from minimal tool-less schema call; queue publication held for real warnings/import blockers"
+}

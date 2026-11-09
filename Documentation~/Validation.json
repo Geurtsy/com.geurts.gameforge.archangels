@@ -124,6 +124,10 @@
     {
       "path": "Documentation~/Evidence/Unity6000.6.3f1.log",
       "sha256": "228c8fbd4315769a869c7ae8651109b01efcea723b362bc8fd8e26802f594377"
+    },
+    {
+      "path": "Documentation~/Evidence/QueueWorkerAdoption20261109.json",
+      "sha256": "0fe9f5b11b2f8ad5a780c9723f3a90a18192a0f6e17ac9bc24328ab5cccf8872"
     }
   ],
   "historicalTestScope": "10 passing Editor behavior tests at f337a634; later boot setup UI compiled but not natively exercised. Do not treat old result as all-current-source acceptance.",

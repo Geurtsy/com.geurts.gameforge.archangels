@@ -68,7 +68,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Six focused worker acceptance tests, actual task/heartbeat and same-S4U-principal remote-read/local-login probe. Genuine reboot and unattended successful AI repair remain unverified."
+        "Six worker acceptance tests; actual boot task/heartbeat, deployed runtime/runner hashes, same-S4U Git read and successful account-default tool-less schema inference. Genuine reboot and successful unattended game repair remain unverified."
       ]
     }
   ],
@@ -81,7 +81,7 @@
       "Native rendered UI normal/narrow, floating/docked, skin/scaling/physical interaction/Odin visible grouping; new worker setup UI has own-source compilation only",
       "Real Notion writes and voice integration",
       "Genuine boot/before-sign-in survival and account access; no reboot/sign-out performed",
-      "Successful unattended model repair through upgraded game runner: dedicated owner work in progress",
+      "Successful unattended game source repair and publication: actual tool-less inference succeeds through upgraded runner, but queue remains held for real warning/import gates",
       "Remote package publication, immutable release/catalogue registration and live Unity package installation"
     ]
   }
