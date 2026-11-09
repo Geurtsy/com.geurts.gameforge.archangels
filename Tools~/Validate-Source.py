@@ -25,6 +25,8 @@ for path in sorted(root.rglob('*')):
         continue
     assert len(str(path)) <= 259, str(path)
     raw = path.read_bytes()
+    if relative.parts[:2] == ('Documentation~', 'Evidence'):
+        continue  # Preserve generated acceptance artifacts byte-for-byte.
     assert b'\n' not in raw.replace(b'\r\n', b''), str(relative) + ': mixed/LF authoring'
     text = raw.decode('utf-8')
     if path.suffix == '.cs':
