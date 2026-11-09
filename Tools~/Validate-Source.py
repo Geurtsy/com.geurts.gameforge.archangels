@@ -16,6 +16,12 @@ assert package['version'] == capabilities['packageVersion'] == release['packageV
 assert package['dependencies'] == {'com.geurts.gameforge.god': '0.43.0'}
 assert capabilities['operations'] == []
 assert package['unity'] == '6000.6' and package['unityRelease'] == '3f1'
+validation = json.loads((root / 'Documentation~/Validation.json').read_text(encoding='utf-8'))
+for item in validation['evidence']:
+    artifact = root / item['path']
+    assert artifact.is_file() and hashlib.sha256(artifact.read_bytes()).hexdigest() == item['sha256'], item['path'] + ': evidence drift'
+for item in validation['compilerDiagnostics']['currentOwnSourceCompile']['sourceFiles']:
+    assert hashlib.sha256((root / item['path']).read_bytes()).hexdigest() == item['sha256'], item['path'] + ': compiled source changed'
 for document in release['currentDocuments']:
     assert (root / document).is_file(), document
 fingerprint = hashlib.sha256()
