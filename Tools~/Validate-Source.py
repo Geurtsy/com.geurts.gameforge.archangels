@@ -37,7 +37,7 @@ for path in sorted(root.rglob('*')):
         header, payload = raw.split(b'\r\n', 1)
         assert header == b'# GEURTS-ARCHANGELS format=1 sha256=' + hashlib.sha256(payload).hexdigest().encode(), str(relative)
         data = tomllib.loads(payload.decode())
-        assert data['model'] == 'gpt-6.1-sol' and data['model_reasoning_effort'] == 'high'
+        assert 'model' not in data and 'model_reasoning_effort' not in data
         assert 'GeurtsGameForgeCommandments/AGENTS.md' in data['developer_instructions']
         assert not {'mcp_servers', 'sandbox_mode', 'approval_policy', 'model_provider'} & data.keys()
     if path.suffix == '.md':

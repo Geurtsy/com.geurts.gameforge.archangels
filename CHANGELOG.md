@@ -4,5 +4,7 @@
 
 - Added per-game Unity Editor configuration using God's persistent settings contract and shared theme.
 - Added five core Codex roles, overrides and safe explicit TOML generation with custom-file preservation.
-- Added default-off GitFlow Queue Steward definition with installed-package gating; continuous recovery remains unavailable pending supported runner/hosting integration.
+- Added default-off GitFlow Queue Steward definition with installed-package gating, explicit Windows boot-supervisor setup, source adoption/update controls and recorded status around the game's existing queue runner.
+- Removed forced model/reasoning from generated profiles; retained AI repair responsibility with the supported game runner and the user's account-default direction.
 - Added beginner/team/API guidance and focused acceptance checks. No public release or live consumer installation is claimed.
+- Recorded actual HEATEXHAUST/Dreadvault Windows-task runtime evidence separately from unverified native UI, full dependency warning gate and pre-sign-in/unattended-model acceptance.

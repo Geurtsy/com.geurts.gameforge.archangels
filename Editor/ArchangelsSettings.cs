@@ -67,7 +67,7 @@ namespace Geurts.GameForge.Archangels.Editor
     [Serializable]
     public sealed class ArchangelsRoleSettings
     {
-        public static readonly string[] Identifiers = { "lead_developer", "programmer", "forge_specialist", "tester", "reviewer", "gitflow_queue_steward" };
+        internal static readonly string[] Identifiers = { "lead_developer", "programmer", "forge_specialist", "tester", "reviewer", "gitflow_queue_steward" };
         [ReadOnly, Tooltip("Stable role identity used by the generated Codex file.")] public string identifier;
         [Tooltip("Generate this role. Existing unchanged owned files for disabled roles are removed by Generate Agent Files.")] public bool enabled = true;
         [TextArea(3, 10), Tooltip("Additional project direction. Does not grant permissions or replace Forge policy.")] public string additionalInstructions = "";

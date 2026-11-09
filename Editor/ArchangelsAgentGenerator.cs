@@ -27,7 +27,6 @@ namespace Geurts.GameForge.Archangels.Editor
                 "\nProject rules:\n" + settings.projectRules + "\nAdditional role direction:\n" + role.additionalInstructions;
             string payload = "name = " + Quote("geurts_" + role.identifier) + "\r\n" +
                 "description = " + Quote(Description(role.identifier)) + "\r\n" +
-                "model = \"gpt-6.1-sol\"\r\nmodel_reasoning_effort = \"high\"\r\n" +
                 "developer_instructions = " + Quote(Normalize(instructions)) + "\r\n";
             return OwnershipPrefix + Fingerprint(Encoding.GetBytes(payload)) + "\r\n" + payload;
         }

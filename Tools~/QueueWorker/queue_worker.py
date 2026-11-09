@@ -11,7 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
-import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -94,23 +94,29 @@ def configure(args):
     processor = common / 'integration_processor'
     current = json.loads((processor / 'config.json').read_text(encoding='utf-8-sig'))
     runner = safe_path(current['runner'])
-    if runner.name != 'integration_queue.py' or runner.parent != repo / 'Tools/IntegrationQueue':
+    source_root = runner.parent.parent.parent
+    if runner.name != 'integration_queue.py' or runner.parent.name != 'IntegrationQueue' or runner.parent.parent.name != 'Tools':
         raise ValueError("Only the inspected existing per-game IntegrationQueue runner is supported.")
-    if git(repo, 'status', '--porcelain=v1', '--', 'Tools/IntegrationQueue'):
+    if Path(git(source_root, 'rev-parse', '--path-format=absolute', '--git-common-dir')).resolve() != common.resolve():
+        raise ValueError('Configured runner source belongs to another repository; preserved.')
+    if git(source_root, 'status', '--porcelain=v1', '--', 'Tools/IntegrationQueue'):
         raise ValueError("Runner source contains uncommitted work; review/commit its owning source before adoption.")
     if len(str(safe_path(current['integration_root']))) >= 40:
         raise ValueError("The existing runner's configured integration root must remain below 40 characters.")
     config = {'formatVersion': 1, 'enabled': True, 'machine': os.environ.get('COMPUTERNAME', ''),
               'repo': str(repo), 'python': str(Path(sys.executable).resolve()), 'runner': str(runner),
-              'runnerHashes': runner_hashes(runner.parent), 'runnerCommit': git(repo, 'rev-parse', 'HEAD'),
+              'runnerHashes': runner_hashes(runner.parent), 'runnerCommit': git(source_root, 'rev-parse', 'HEAD'), 'runnerSourceRoot': str(source_root),
               'processorDirectory': str(processor), 'intervalSeconds': 30,
               'maximumTransientResumes': 3, 'configuredUtc': now(),
-              'authorization': 'User explicitly requested install/start continuous Dreadvault queue assistance on HEATEXHAUST; only clear supported recovery.',
-              'startupAuthentication': 's4u_network_unverified', 'initialResumeAuthorized': False}
+              'authorization': 'Explicit user-invoked setup; continuous assistance only through this configured game runner, preserving checks and task ownership.',
+              'startupAuthentication': 's4u_network_unverified'}
     destination = safe_path(args.config)
     if destination.exists():
         existing = json.loads(destination.read_text(encoding='utf-8-sig'))
         if existing.get('repo') != str(repo): raise ValueError('Existing configuration belongs to another game; preserved.')
+        config = dict(existing, **config)
+        for key in ('intervalSeconds', 'maximumTransientResumes', 'startupAuthentication'):
+            if key in existing: config[key] = existing[key]
     atomic(destination, config)
     return {'status': 'configured', 'config': str(destination), 'repo': str(repo), 'source': config['runnerCommit']}
 
@@ -123,6 +129,25 @@ def classify(status):
         return ('transient_transport', True) if TRANSIENT.search(blocker) else ('needs_repair_or_decision', False)
     if status.get('status') in {'stopped', 'unconfigured'}: return 'stopped_by_operator', False
     return 'stale_or_crashed_processor', True
+
+
+def preflight(config_path):
+    """Probe actual noninteractive task credentials without printing tokens, editing source or invoking a model."""
+    path = safe_path(config_path); config = json.loads(path.read_text(encoding='utf-8-sig')); repo = Path(config['repo'])
+    if not installed_gitflow(repo): raise ValueError('GitFlow is unavailable; task-context queue probes stopped.')
+    identity = run(['whoami'], repo)
+    transport = run(['git', 'ls-remote', '--heads', 'origin', 'main'], repo, timeout=90)
+    processor = json.loads((Path(config['processorDirectory'])/'config.json').read_text(encoding='utf-8-sig'))
+    executable = shutil.which(processor.get('codex', 'codex'))
+    login = run([executable, 'login', 'status'], repo) if executable else None
+    value = {'observedUtc': now(), 'pid': os.getpid(), 'account': identity.stdout.strip(),
+             'gitRemoteRead': 'passed' if transport.returncode == 0 and re.search(r'^[0-9a-f]{40}\s', transport.stdout) else 'failed',
+             'gitError': None if transport.returncode == 0 else redact(transport.stderr[-1500:]),
+             'codexExecutableAvailable': bool(executable), 'codexLocalLoginStatus': 'available' if login and login.returncode == 0 else 'unavailable',
+             'codexInference': 'not_tested_in_task_context; selected-model ChatGPT inference rejected in explicit operator diagnostic',
+             'beforeSignInExecution': 'unverified_without_actual_boot', 'credentialsCopied': False}
+    atomic(path.parent/'task-context-preflight.json', value)
+    return value
 
 
 @contextlib.contextmanager
@@ -212,13 +237,14 @@ def main():
     parser.add_argument('--config', required=True)
     sub = parser.add_subparsers(dest='action', required=True)
     setup = sub.add_parser('configure'); setup.add_argument('--repo', required=True)
-    sub.add_parser('serve'); sub.add_parser('disable'); sub.add_parser('enable'); sub.add_parser('status')
+    sub.add_parser('serve'); sub.add_parser('disable'); sub.add_parser('enable'); sub.add_parser('status'); sub.add_parser('preflight')
     args = parser.parse_args()
     if args.action == 'configure': result = configure(args)
     elif args.action in {'disable', 'enable'}:
         path = safe_path(args.config); value = json.loads(path.read_text()); value['enabled'] = args.action == 'enable'; atomic(path, value)
         result = {'status': args.action + 'd', 'config': str(path)}
     elif args.action == 'serve': Supervisor(args.config).serve(); return
+    elif args.action == 'preflight': result = preflight(args.config)
     else:
         path = safe_path(args.config).parent / 'status.json'; result = json.loads(path.read_text()) if path.exists() else {'status': 'not_started'}
     print(json.dumps(result, indent=2, ensure_ascii=True))

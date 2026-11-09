@@ -4,7 +4,7 @@ Optional Forge brick for a human coordinator and a small AI development team. It
 
 Version **0.1.0**, local source candidate. No remote repository, public release, catalogue installation target or live-game installation is claimed.
 
-Start with [the beginner guide](Documentation~/BeginnerGuide.md). Five core roles are enabled by default: lead developer, programmer, Forge specialist, tester and reviewer. A sixth, **GitFlow Queue Steward**, starts OFF and is available only when GitFlow is installed. Continuous queue recovery remains blocked by the missing supported recovery runner/host; the present GitFlow0.1.2 is read-only.
+Start with [the beginner guide](Documentation~/BeginnerGuide.md). Five core roles are enabled by default: lead developer, programmer, Forge specialist, tester and reviewer. A sixth, **GitFlow Queue Steward**, starts OFF and is available only when GitFlow is installed. The separate optional [Windows boot supervisor](Documentation~/QueueWorker.md) reuses an existing game's supported queue processor. GitFlow0.1.2 itself is read-only; the game runner owns actual checks, bounded repairs and publication.
 
 Unity entry: **Tools > Geurts Game Forge > Archangels**, also available through God's installed-brick menu. Configure the project, select **Save Settings**, then **Generate Agent Files**. These actions do not launch AI work.
 

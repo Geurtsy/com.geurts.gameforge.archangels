@@ -6,7 +6,8 @@
   "currentDocuments": [
     "README.md",
     "Documentation~/BeginnerGuide.md",
-    "Documentation~/API.md"
+    "Documentation~/API.md",
+    "Documentation~/QueueWorker.md"
   ],
   "historicalDocuments": [],
   "examples": [],

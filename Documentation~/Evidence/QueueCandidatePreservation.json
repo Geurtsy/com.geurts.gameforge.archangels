@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-09T07:22:26.845740+00:00",
+  "root": "C:\\dvint",
+  "preservedBranch": "codex/integration-worker-cathedral-network-recovery-20261030",
+  "preservedCommit": "b06adee1da32d31ab7f6b68dfbe34810577605aa",
+  "retainedQueuedSource": "53117970b6117b44bb3dcd18ba1c672c154828cf",
+  "queuedRequest": "q_20261107_091017_291abd226bcf",
+  "newBranch": "codex/integration-worker-archangels-20261109",
+  "main": "c1f55201d90a6379e5364db96f274585e21f44b8",
+  "worktreeClean": true,
+  "resetOrDiscard": false,
+  "rootChanged": false,
+  "locks": "Existing runner launch.lock and owner.lock held during reversible branch switch"
+}

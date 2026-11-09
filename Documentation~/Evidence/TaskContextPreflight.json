@@ -1,0 +1,12 @@
+{
+  "observedUtc": "2026-11-09T07:28:26.916973+00:00",
+  "pid": 16800,
+  "account": "heatexhaust\\david_3oqzree",
+  "gitRemoteRead": "passed",
+  "gitError": null,
+  "codexExecutableAvailable": true,
+  "codexLocalLoginStatus": "available",
+  "codexInference": "not_tested_in_task_context; selected-model ChatGPT inference rejected in explicit operator diagnostic",
+  "beforeSignInExecution": "unverified_without_actual_boot",
+  "credentialsCopied": false
+}

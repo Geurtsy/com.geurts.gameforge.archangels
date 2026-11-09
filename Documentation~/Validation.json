@@ -13,38 +13,57 @@
   "failed": 0,
   "skipped": 0,
   "compilerDiagnostics": {
-    "warnings": 0,
-    "errors": 0,
-    "warningsAsErrors": false,
-    "responseFiles": [
-      {
-        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.dll.mvfrm.rsp",
-        "warningsAsErrors": false,
-        "sha256": "01513d67b35317c6a08ce56160bcfc8dadd2198686ddca9d0bd2d0b19cd7e44e"
-      },
-      {
-        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.rsp",
-        "warningsAsErrors": true,
-        "sha256": "7b80beb0d20443f4e838f0bdcf4cf031025951ebeeaa729059dc8825e94fecb1"
-      },
-      {
-        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.Tests.dll.mvfrm.rsp",
-        "warningsAsErrors": false,
-        "sha256": "01513d67b35317c6a08ce56160bcfc8dadd2198686ddca9d0bd2d0b19cd7e44e"
-      },
-      {
-        "path": "C:\\archv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Archangels.Editor.Tests.rsp",
-        "warningsAsErrors": true,
-        "sha256": "5e64f6defd16db08441d8a49277aeed517cbddfb5f9d1594c8362a9d21fc9e64"
-      }
-    ]
+    "scope": "Historical full Unity fixture run used inherited suppressCommonWarnings=1 and -warn:0; it is NOT the strict warning gate. Current own-source-only compilation uses warning level4, all nowarn removed, warnaserror+, zero diagnostics. Full dependency compilation gate remains blocked/unaccepted.",
+    "historicalObservedWarnings": 0,
+    "historicalObservedErrors": 0,
+    "historicalWarningLevel": 0,
+    "strictFullDependencyGatePassed": false,
+    "currentOwnSourceCompile": {
+      "exit": 0,
+      "warningLevel": 4,
+      "warningsAsErrors": true,
+      "nowarnAdded": false,
+      "warnings": 0,
+      "errors": 0,
+      "compilesDependencySources": false,
+      "nativeUIAcceptance": false,
+      "sourceFiles": [
+        {
+          "path": "Editor/ArchangelsAgentGenerator.cs",
+          "sha256": "2e5f6a245d07a6b77c5df83ce74a2c6056a816c05df04c716e2f46de89d7fcad"
+        },
+        {
+          "path": "Editor/ArchangelsBrick.cs",
+          "sha256": "fc4fda076567d320ae76997216a1cdcd2528de41df150da0b558f170f6b7c07f"
+        },
+        {
+          "path": "Editor/ArchangelsQueueSupport.cs",
+          "sha256": "6b34e8e02d78fd83ab46ca02b6f0f1bf87616853cb3429713cd26b0bfe82e11e"
+        },
+        {
+          "path": "Editor/ArchangelsQueueWorkerEditor.cs",
+          "sha256": "8b6cddb213bebd071afc3a12483bd027a4fb696dc7f46fede0c092de82b016fc"
+        },
+        {
+          "path": "Editor/ArchangelsSettings.cs",
+          "sha256": "dcaf02d97b51dd4f326c3208a5c6c648298a2204d58581d2cce4da87e17b2f5a"
+        },
+        {
+          "path": "Editor/ArchangelsWindow.cs",
+          "sha256": "b0ec409488ffa56ef04ff041409519c721b019c30ec4e40a402e9ee515042021"
+        }
+      ]
+    }
   },
   "independentTomlParser": {
     "python": "3.14.7",
     "rolesParsed": 6,
     "escaping": "passed",
     "ownership": "passed",
-    "crlf": "passed"
+    "crlf": "passed",
+    "forcedModelOrReasoning": false,
+    "renderer": "Actual current owning C# source compiled against real resolved dependencies; Render invoked without native API calls.",
+    "rendererAssemblySha256": "8aec7ef48cf50960e1251f44eb7f87b7f23b0c481bf8b9afabd1f5e9ca144452"
   },
   "privateDependencyProfile": [
     {
@@ -62,10 +81,12 @@
     }
   ],
   "unverified": [
-    "Native rendered normal/narrow UI, floating/docked/light/dark/high-DPI/physical interaction and visible Odin grouping",
-    "Real Notion writes, voice and model orchestration",
-    "Actual continuous queue recovery/hosting - separate work remains in progress",
-    "Remote publication, release/catalogue registration and live consumer installation"
+    "Full dependency visible-warning gate: separate third-party Unity/uGUI/QC diagnostics remain outstanding; no warning suppression added to obtain a pass",
+    "Native rendered UI normal/narrow, floating/docked, skin/scaling/physical interaction/Odin visible grouping; new worker setup UI has own-source compilation only",
+    "Real Notion writes and voice integration",
+    "Genuine boot/before-sign-in survival and account access; no reboot/sign-out performed",
+    "Successful unattended model repair through upgraded game runner: dedicated owner work in progress",
+    "Remote package publication, immutable release/catalogue registration and live Unity package installation"
   ],
   "evidence": [
     {
@@ -77,12 +98,40 @@
       "sha256": "4b83c8bab8083dfa41b590ba2418fbe9f6f4a10dddbcd0db4ee73195207a0b54"
     },
     {
+      "path": "Documentation~/Evidence/OwnSourceCompile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documentation~/Evidence/OwnSourceCompile.rsp",
+      "sha256": "5ac5bd3bdc47713d83a716dd82596e73e633687e2d2301a16c6b8fcfeeb913c1"
+    },
+    {
       "path": "Documentation~/Evidence/packages-lock.json",
       "sha256": "cfe532c306e0ecb552ada1f498530724994e0e05c1698c33cedefe5424eae89f"
+    },
+    {
+      "path": "Documentation~/Evidence/QueueCandidatePreservation.json",
+      "sha256": "89eb59163cf54c59e603a4deac9c11147b1090aa224dda23bdf11fcca6b1a629"
+    },
+    {
+      "path": "Documentation~/Evidence/QueueCycleResult.json",
+      "sha256": "1a9d93fc0ae34be946b8658ed02caf4bfd21af7dfc9621e2c2320d52d6365e31"
+    },
+    {
+      "path": "Documentation~/Evidence/TaskContextPreflight.json",
+      "sha256": "44ee2d251f1a0d670126249df3bf3abce5d7d3d322e38ae2f991c1673736fe25"
     },
     {
       "path": "Documentation~/Evidence/Unity6000.6.3f1.log",
       "sha256": "228c8fbd4315769a869c7ae8651109b01efcea723b362bc8fd8e26802f594377"
     }
-  ]
+  ],
+  "historicalTestScope": "10 passing Editor behavior tests at f337a634; later boot setup UI compiled but not natively exercised. Do not treat old result as all-current-source acceptance.",
+  "workerAcceptance": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "scope": "bounded eligibility, backoff persistence, optional actual installation and no duplicate publisher operation",
+    "actualRuntime": "Boot task installed, observed running with heartbeat and actual same-S4U-context Git read/local Codex login. Currently held disabled for coordinated dedicated runner maintenance; must be reenabled after reviewed adoption."
+  }
 }

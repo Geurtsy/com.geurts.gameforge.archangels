@@ -24,6 +24,7 @@ namespace Geurts.GameForge.Archangels.Editor
         private HelpBox _findings;
         private HelpBox _result;
         private HelpBox _queueStatus;
+        private HelpBox _workerStatus;
         private Button _save;
         private Button _generate;
         private string _loadFailure;
@@ -47,7 +48,14 @@ namespace Geurts.GameForge.Archangels.Editor
             configuration.Add(new IMGUIContainer(DrawSettings)); scroll.Add(configuration);
             var queue = Section("Optional GitFlow Queue Steward", false);
             _queueStatus = new HelpBox(ArchangelsQueueSupport.Status, HelpBoxMessageType.Warning); queue.Add(_queueStatus);
-            queue.Add(new HelpBox("This role starts OFF. Enabling it exposes a reusable role definition only when GitFlow is installed. It does not start continuous recovery. A supported authorized game runner and chosen always-on host are still required; GitFlow 0.1.2 provides no retry/publisher/recovery API. No live queue is selected or operated by this package.", HelpBoxMessageType.Info));
+            queue.Add(new HelpBox("This role starts OFF. Role generation never starts recovery. The separate explicit boot-worker controls below reuse an already configured supported game IntegrationQueue runner. GitFlow must be installed; its own 0.1.2 API is read-only. The existing game runner owns checks, bounded repair and publication. Boot setup needs administrator access; no package is automatically installed.", HelpBoxMessageType.Info));
+            _workerStatus = new HelpBox(ArchangelsQueueWorkerEditor.ReadStatus(ProjectRoot()), HelpBoxMessageType.Info); queue.Add(_workerStatus);
+            var installWorker = new Button(() => QueueSetup("Install")) { text = "Install and Start Boot Worker" }; installWorker.SetEnabled(ArchangelsQueueSupport.Installed); queue.Add(installWorker);
+            var enableWorker = new Button(() => QueueSetup("Enable")) { text = "Enable Existing Boot Worker" }; enableWorker.SetEnabled(ArchangelsQueueSupport.Installed); queue.Add(enableWorker);
+            var updateWorker = new Button(() => QueueSetup("Update")) { text = "Update Worker and Adopt Reviewed Runner" }; updateWorker.SetEnabled(ArchangelsQueueSupport.Installed); queue.Add(updateWorker);
+            queue.Add(new Button(() => QueueSetup("Disable")) { text = "Disable Boot Worker (leave shared processor intact)" });
+            queue.Add(new Button(() => QueueSetup("ConfigureCredentials")) { text = "Configure Protected Windows Task Credentials" });
+            queue.Add(new Button(RefreshWorkerStatus) { text = "Refresh Worker Status" });
             scroll.Add(queue);
             var actions = Section("Save and generate", true);
             actions.Add(new HelpBox("Save writes only this brick's God settings file. Generate uses the saved settings and changes only six geurts_*.toml role targets. The optional GitFlow Queue Steward starts disabled. Root AGENTS.md, Codex config.toml, Copilot routes and your GDD stay untouched.", HelpBoxMessageType.Info));
@@ -189,6 +197,20 @@ namespace Geurts.GameForge.Archangels.Editor
 
         /// <summary>Refreshes the optional-package status after Unity changes the installed graph.</summary>
         private void PackagesChanged(PackageRegistrationEventArgs arguments) => RefreshFindings();
+
+        /// <summary>Dispatches only the explicitly clicked machine setup action and preserves actual outcomes separately.</summary>
+        private void QueueSetup(string action)
+        {
+            try { Outcome(ArchangelsQueueWorkerEditor.LaunchSetup(ProjectRoot(), action), false); }
+            catch (Exception error) { Outcome(error.Message, true); }
+        }
+
+        /// <summary>Explicitly rereads the recorded machine heartbeat; no queue/model work is started.</summary>
+        private void RefreshWorkerStatus()
+        {
+            try { _workerStatus.text = ArchangelsQueueWorkerEditor.ReadStatus(ProjectRoot()); }
+            catch (Exception error) { _workerStatus.text = "Unavailable: " + error.Message; }
+        }
 
         /// <summary>Releases owned property trees, temporary theme resources and callbacks without stopping other work.</summary>
         private void OnDisable()

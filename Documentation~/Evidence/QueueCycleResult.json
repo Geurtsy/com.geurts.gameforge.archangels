@@ -1,0 +1,17 @@
+{
+  "id": "q_20261106_164720_9eb04c9ce213",
+  "status": "blocked",
+  "blocker": "Unexpected identity-owner settings/cache drift: Assets/_Project/UI/Fonts/DATA_UserInterface_PopupHeading.asset",
+  "failure_phase": "integration",
+  "candidate_root": null,
+  "retained_candidate": {
+    "branch": "codex/integration-retained/q_20261106_164720_9eb04c9ce213-c1f55201-da41c3",
+    "commit": "b5fda4e41468abd2e9d3a08f114e73b4e4875866",
+    "archive": "C:\\dvint\\Logs\\IntegrationQueue\\retained\\q_20261106_164720_9eb04c9ce213-a978c7",
+    "incomplete": true
+  },
+  "candidate_ref": null,
+  "auto_retries": null,
+  "failure_inputs": "100ac40e29208950f010eeb14862a43c395c37ff9e992ea4ec2f059bc51875ec",
+  "repair_attempts": null
+}
