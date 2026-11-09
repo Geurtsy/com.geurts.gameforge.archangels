@@ -1,2 +1,2 @@
 * text=auto eol=crlf
-Documentation~/Evidence/** -text
+Documentation~/Evidence/** -text -diff
