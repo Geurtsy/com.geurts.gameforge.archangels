@@ -81,6 +81,35 @@ namespace Geurts.GameForge.Archangels.Tests
             Assert.That(Directory.Exists(lead), Is.True);
         }
 
+        /// <summary>Checks predictable temporary-path overflow before even the output directory can be created.</summary>
+        [Test]
+        public void OverlongTemporaryPathsFailBeforeMutation()
+        {
+            string nested = Path.Combine(_root, new string('x', 125));
+            foreach (string child in new[] { "Assets", "Packages", "ProjectSettings" }) Directory.CreateDirectory(Path.Combine(nested, child));
+            Assert.Throws<IOException>(() => ArchangelsAgentGenerator.Generate(nested, new ArchangelsSettings(), Definitions));
+            Assert.That(Directory.Exists(Path.Combine(nested, ".codex")), Is.False);
+        }
+
+        /// <summary>Uses a real isolated Windows junction to prove generation never writes through a linked output ancestor.</summary>
+        [Test]
+        public void LinkedOutputAncestorIsPreservedWithoutWriting()
+        {
+            string elsewhere = Path.Combine(_root, "Elsewhere"); Directory.CreateDirectory(elsewhere);
+            string link = Path.Combine(_root, ".codex");
+            var launch = new System.Diagnostics.ProcessStartInfo(Environment.GetEnvironmentVariable("ComSpec"),
+                "/d /c mklink /J \"" + link + "\" \"" + elsewhere + "\"")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+            using (var process = System.Diagnostics.Process.Start(launch))
+            { Assert.That(process.WaitForExit(10000), Is.True); Assert.That(process.ExitCode, Is.Zero, process.StandardError.ReadToEnd()); }
+            try
+            {
+                Assert.Throws<IOException>(() => ArchangelsAgentGenerator.Generate(_root, new ArchangelsSettings(), Definitions));
+                Assert.That(Directory.GetFileSystemEntries(elsewhere), Is.Empty);
+            }
+            finally { if (Directory.Exists(link)) Directory.Delete(link, false); }
+        }
+
         /// <summary>Exercises actual God unknown-field/enabled preservation and malformed/newer-settings rejection.</summary>
         [Test]
         public void GodStoreRetainsSettingsAndRejectsUnsupportedPayloads()

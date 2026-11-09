@@ -51,6 +51,7 @@ namespace Geurts.GameForge.Archangels.Editor
             {
                 string path = Path.Combine(destination, "geurts_" + role.identifier + ".toml");
                 CheckedPath(root, path);
+                if (role.enabled) CheckedPath(root, path + "." + new string('0', 32) + ".tmp");
                 byte[] original = ReadExisting(path);
                 if (original != null && !Owned(original)) throw new IOException("Custom, modified or unsupported file preserved: " + path + ". Move your custom definition to another name, or preserve it elsewhere and explicitly remove this conflicting file before generating.");
                 byte[] replacement = role.enabled ? Encoding.GetBytes(Render(settings, role, common,
