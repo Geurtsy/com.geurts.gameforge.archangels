@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-03
+
+- Group setup and generated-file checks during draft editing. Keep explicit save, generation, reload and package changes immediate.
+- Match current release evidence to the exact tested Git source and actual native test and compiler results.
+
 ## 0.1.0 - 2026-11-10
 
 - Added per-game Unity Editor configuration using God's persistent settings contract and shared theme.
