@@ -1,6 +1,14 @@
 # Archangels validation
 
-## Current initial release acceptance
+## Archangels 0.1.1 on Unity 6000.6.10f1
+
+Unity 6000.6.10f1 passed 12 Edit Mode tests and native default-diagnostic qualification across 30 assemblies. The nine isolated host checks and independent parsing of all six role files passed.
+
+The attached Editor fixture coalesced 24 rapid edits into one refresh. Over seven matched runs, median CPU-side elapsed time per burst fell from 203.02 ms to 13.48 ms. The timing excludes the intentional 120 ms pause. A separate assertion waits for the actual scheduler, checks the final invalid draft, and confirms immediate Generate admission, preservation of the saved configuration and generated files, and cancellation on disposal. The fixture uses God 0.50.0 and Compatibility 0.6.4. The receipt links the native test result, strict compiler report and reproducible probe. [Validation receipt](Validation.json).
+
+Place the probe from the receipt in a disposable project Editor test folder as a C# source file. Add an assembly reference to Geurts.GameForge.Archangels.Editor.Tests and a marker named ArchangelsDraftProbe.fixture beside Assets. Use the receipt Git pins and prerequisites. Use batchmode with graphics initialized for the attached panel lifecycle assertion.
+
+## Historical 0.1.0 release acceptance
 
 The source-bound [release receipt](Evidence/Release0.1.0.json) supersedes historical candidate publication status below. All seven current C# files exactly match native-tested44a8805:11/11checks passed, with no failed/skipped Archangels checks. The complete67-assembly default-diagnostic qualification is centralized once in Compatibilityv0.1.0:zero diagnostics,2,546inputs unchanged, both Archangels Editor/test assemblies included. All seven current C# raw hashes match that qualified source. Native immutable-package warn0 remains disclosed; only private complete-response copies restore default policy. Nine current worker regressions pass; the unchanged source IPC protocol has isolated actual Windows persistence/duplicate-launch/cleanup evidence, and is not deployed to live Dreadvault.
 
@@ -10,7 +18,7 @@ The following sections retain historical evidence and its original limitations; 
 
 ## Historical candidate status
 
-Local candidate0.1.0: **10 historical Editor behavior tests passed, 0 failed/skipped** at f337a634. That fixture inherited suppressCommonWarnings=1 / warning level0; it is **not** the strict zero-warning gate. The current owning C# source, including boot-setup controls, separately compiles at visible warning level4 with all nowarn entries removed and warnings as errors, producing zero own-source diagnostics against real dependencies. This component check does not recompile dependency sources or establish native UI acceptance. Six worker checks pass. Python3.14.7 independently parses all six current actual-renderer TOMLs, verifies escaping/hashes/CRLF and confirms no forced model/effort fields. The durable record is [Validation.json](Validation.json).
+Local candidate0.1.0: **10 historical Editor behavior tests passed, 0 failed/skipped** at f337a634. That fixture inherited suppressCommonWarnings=1 / warning level0; it is **not** the strict zero-warning gate. The current owning C# source, including boot-setup controls, separately compiles at visible warning level4 with all nowarn entries removed and warnings as errors, producing zero own-source diagnostics against real dependencies. This component check does not recompile dependency sources or establish native UI acceptance. Six worker checks pass. Python3.14.7 independently parses all six current actual-renderer TOMLs, verifies escaping/hashes/CRLF and confirms no forced model/effort fields. The durable record is [the archived 0.1.0 validation](Evidence/Validation0.1.0.json).
 
 The tested Git-resolved source is f337a634f484beae093b50cf52d5f5c6f770e2d0. A read-only localhost Git server supplied that exact local candidate without a guessed public remote or embedded/file package. God resolved to its real0.43.0 Git pin5bab056bd33c873ccd3edce2814ae7870cdfb119. Private Odin4.0.2.4 and the existing repaired Quantum Console profile were copied from the machine's disposable sources. All retained C#/DLL/asmdef bytes match; Odin import removed its two inactive Unity.Mathematics module files because that optional package is absent. Exact observations/hashes are recorded. This does not establish stock vendor compatibility or grant redistribution. The initial compile found a Unity PackageInfo type ambiguity; the owning source was fixed before the recorded passing run.
 

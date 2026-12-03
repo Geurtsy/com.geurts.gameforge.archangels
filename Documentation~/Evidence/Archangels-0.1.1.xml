@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.5711584">
+  <test-suite type="TestSuite" id="1000" name="GFT610" fullname="GFT610" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.571158" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="Geurts.GameForge.Archangels.Editor.Tests.dll" fullname="F:/Projects/GFARF11/Library/ScriptAssemblies/Geurts.GameForge.Archangels.Editor.Tests.dll" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.555897" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="66260" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.554673" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.554088" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1018" name="Archangels" fullname="Geurts.GameForge.Archangels" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.553531" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1019" name="Tests" fullname="Geurts.GameForge.Archangels.Tests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:14Z" duration="4.552821" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="ArchangelsDraftProbe" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe" classname="Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:13Z" duration="3.858751" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="CoalescesDraftEditsAndPreservesExplicitActions" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe.CoalescesDraftEditsAndPreservesExplicitActions" methodname="CoalescesDraftEditsAndPreservesExplicitActions" classname="Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe" runstate="Runnable" seed="1909369711" result="Passed" start-time="2026-12-03 10:28:09Z" end-time="2026-12-03 10:28:13Z" duration="3.833192" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[forge-archangels-refresh,0,24,2152838,134813,10000000
+forge-archangels-refresh,1,24,2126223,134822,10000000
+forge-archangels-refresh,2,24,1929546,116101,10000000
+forge-archangels-refresh,3,24,2030183,116678,10000000
+forge-archangels-refresh,4,24,2404533,162701,10000000
+forge-archangels-refresh,5,24,1952374,104288,10000000
+forge-archangels-refresh,6,24,1955523,206780,10000000
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1003" name="ArchangelsGenerationTests" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:14Z" duration="0.691849" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1006" name="CustomFileAndDirectoryCollisionsArePreserved" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.CustomFileAndDirectoryCollisionsArePreserved" methodname="CustomFileAndDirectoryCollisionsArePreserved" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="90254770" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:13Z" duration="0.024753" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="ExportRealRendererOutputForIndependentParsing" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ExportRealRendererOutputForIndependentParsing" methodname="ExportRealRendererOutputForIndependentParsing" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="1719106213" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:13Z" duration="0.015793" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="GenerationIsIdempotentAndPreservesUnrelatedFiles" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GenerationIsIdempotentAndPreservesUnrelatedFiles" methodname="GenerationIsIdempotentAndPreservesUnrelatedFiles" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="282649146" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:13Z" duration="0.066659" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="GodStoreRetainsSettingsAndRejectsUnsupportedPayloads" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GodStoreRetainsSettingsAndRejectsUnsupportedPayloads" methodname="GodStoreRetainsSettingsAndRejectsUnsupportedPayloads" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="1999003911" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:13Z" duration="0.030224" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="HiddenWindowProvidesExplicitActionsAndCleansUp" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.HiddenWindowProvidesExplicitActionsAndCleansUp" methodname="HiddenWindowProvidesExplicitActionsAndCleansUp" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="949761719" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:13Z" duration="0.034294" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="LinkedOutputAncestorIsPreservedWithoutWriting" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.LinkedOutputAncestorIsPreservedWithoutWriting" methodname="LinkedOutputAncestorIsPreservedWithoutWriting" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="45833312" result="Passed" start-time="2026-12-03 10:28:13Z" end-time="2026-12-03 10:28:14Z" duration="0.320907" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="MissingGitFlowBlocksOnlySelectedQueueRole" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.MissingGitFlowBlocksOnlySelectedQueueRole" methodname="MissingGitFlowBlocksOnlySelectedQueueRole" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="102716155" result="Passed" start-time="2026-12-03 10:28:14Z" end-time="2026-12-03 10:28:14Z" duration="0.032064" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="ModifiedRoleConflictsBeforeAnyTargetWrite" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ModifiedRoleConflictsBeforeAnyTargetWrite" methodname="ModifiedRoleConflictsBeforeAnyTargetWrite" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="775683792" result="Passed" start-time="2026-12-03 10:28:14Z" end-time="2026-12-03 10:28:14Z" duration="0.058366" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="OverlongTemporaryPathsFailBeforeMutation" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.OverlongTemporaryPathsFailBeforeMutation" methodname="OverlongTemporaryPathsFailBeforeMutation" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="519719964" result="Passed" start-time="2026-12-03 10:28:14Z" end-time="2026-12-03 10:28:14Z" duration="0.006192" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="SettingsValidateBoundariesAndOptionalRoleDefaults" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SettingsValidateBoundariesAndOptionalRoleDefaults" methodname="SettingsValidateBoundariesAndOptionalRoleDefaults" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="1428939193" result="Passed" start-time="2026-12-03 10:28:14Z" end-time="2026-12-03 10:28:14Z" duration="0.003134" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting" methodname="SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting" classname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests" runstate="Runnable" seed="432631557" result="Passed" start-time="2026-12-03 10:28:14Z" end-time="2026-12-03 10:28:14Z" duration="0.074399" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: F:\Projects\GFARE11\edit.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

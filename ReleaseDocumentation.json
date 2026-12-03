@@ -7,7 +7,9 @@
     "README.md",
     "Documentation~/BeginnerGuide.md",
     "Documentation~/API.md",
-    "Documentation~/QueueWorker.md"
+    "Documentation~/QueueWorker.md",
+    "Documentation~/Validation.md",
+    "Documentation~/Validation.json"
   ],
   "historicalDocuments": [
     "Documentation~/Evidence/Release0.1.0.json",
