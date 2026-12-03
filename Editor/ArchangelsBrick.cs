@@ -9,7 +9,7 @@ namespace Geurts.GameForge.Archangels.Editor
     public sealed class ArchangelsBrick : IBrick, IBrickSettingsValidation
     {
         public const string PackageIdentity = "com.geurts.gameforge.archangels";
-        public const string PackageVersion = "0.1.0";
+        public const string PackageVersion = "0.1.1";
         public string Id => PackageIdentity;
         public string DisplayName => "Geurts Game Forge Archangels";
         public string Version => PackageVersion;

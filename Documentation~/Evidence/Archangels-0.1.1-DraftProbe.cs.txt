@@ -1,0 +1,133 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Geurts.GameForge.Archangels.Editor;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using PackageInfo = UnityEditor.PackageManager.PackageInfo;
+
+namespace Geurts.GameForge.Archangels.Tests
+{
+    /// <summary>Runs publication-only measurements and lifecycle checks in an isolated Editor fixture.</summary>
+    public sealed class ArchangelsDraftProbe
+    {
+        private const BindingFlags WindowMembers = BindingFlags.Instance | BindingFlags.NonPublic;
+        private const string SavedName = "Fixture project";
+        private const int Edits = 24;
+
+        /// <summary>Compares the released per-edit refresh path and coalesced bursts while preserving explicit actions and file bytes.</summary>
+        [UnityTest]
+        public IEnumerator CoalescesDraftEditsAndPreservesExplicitActions()
+        {
+            string project = Path.GetDirectoryName(Application.dataPath);
+            Assert.That(File.Exists(Path.Combine(project, "ArchangelsDraftProbe.fixture")), Is.True);
+            string savedDirectory = Path.Combine(project, "ProjectSettings", "GeurtsGameForge");
+            var store = new BrickSettingsStore(savedDirectory);
+            var saved = new ArchangelsSettings { projectName = SavedName };
+            store.SetEnabled(ArchangelsBrick.PackageIdentity, true);
+            store.Save(ArchangelsBrick.PackageIdentity, saved);
+            string settingsFile = Path.Combine(savedDirectory, ArchangelsBrick.PackageIdentity + ".json");
+            var package = PackageInfo.FindForAssembly(typeof(ArchangelsWindow).Assembly);
+            ArchangelsAgentGenerator.Generate(project, saved, Path.Combine(package.resolvedPath, "RoleDefinitions~"));
+            string[] observedFiles = Directory.GetFiles(Path.Combine(project, ".codex", "agents"), "*.toml").Append(settingsFile).ToArray();
+            Assert.That(observedFiles.Length, Is.EqualTo(6));
+            byte[][] original = observedFiles.Select(File.ReadAllBytes).ToArray();
+
+            var window = ScriptableObject.CreateInstance<ArchangelsWindow>();
+            try
+            {
+                window.Show();
+                yield return null;
+                window.CreateGUI();
+                var draft = Read<ArchangelsSettings>(window, "_settings");
+                var setup = Read<HelpBox>(window, "_setupStatus");
+                var copy = Read<Button>(window, "_copyStart");
+                var reveal = Read<Button>(window, "_revealFiles");
+                var refresh = Bind(window, "RefreshFindings");
+                var queue = Bind(window, "QueueDraftRefresh");
+                Assert.That(window.rootVisualElement.panel, Is.Not.Null);
+                Assert.That(copy.enabledSelf && reveal.enabledSelf, Is.True, setup.text);
+
+                Burst(draft, refresh);
+                Burst(draft, queue, refresh);
+                for (int sample = 0; sample < 7; sample++)
+                {
+                    long released;
+                    long coalesced;
+                    if (sample % 2 == 0)
+                    {
+                        released = Burst(draft, refresh);
+                        coalesced = Burst(draft, queue, refresh);
+                    }
+                    else
+                    {
+                        coalesced = Burst(draft, queue, refresh);
+                        released = Burst(draft, refresh);
+                    }
+                    Assert.That(copy.enabledSelf && reveal.enabledSelf, Is.True);
+                    UnityEngine.Debug.Log($"forge-archangels-refresh,{sample},{Edits},{released},{coalesced},{Stopwatch.Frequency}");
+                }
+
+                draft.projectName = "First draft";
+                queue();
+                var pending = Read<IVisualElementScheduledItem>(window, "_draftRefresh");
+                draft.projectName = "";
+                queue();
+                Assert.That(Read<IVisualElementScheduledItem>(window, "_draftRefresh"), Is.SameAs(pending));
+                Assert.That(pending.isActive, Is.True);
+                Assert.That(copy.enabledSelf || reveal.enabledSelf, Is.False);
+                double deadline = UnityEditor.EditorApplication.timeSinceStartup + 4;
+                while (pending.isActive && UnityEditor.EditorApplication.timeSinceStartup < deadline)
+                    yield return null;
+                Assert.That(pending.isActive, Is.False);
+                Assert.That(setup.text, Does.Contain("Project name must contain"));
+
+                draft.projectName = "Unsaved draft";
+                queue();
+                window.GenerateAgentFiles();
+                Assert.That(pending.isActive, Is.False);
+                Assert.That(Read<HelpBox>(window, "_result").text, Does.Contain("Save Settings first"));
+                for (int i = 0; i < observedFiles.Length; i++)
+                    Assert.That(File.ReadAllBytes(observedFiles[i]), Is.EqualTo(original[i]), observedFiles[i]);
+
+                queue();
+                Assert.That(pending.isActive, Is.True);
+                UnityEngine.Object.DestroyImmediate(window);
+                Assert.That(pending.isActive, Is.False);
+            }
+            finally
+            {
+                if (window != null)
+                    UnityEngine.Object.DestroyImmediate(window);
+            }
+        }
+
+        /// <summary>Alternates clean and unsaved names to exercise both saved role inspection and dirty draft detection.</summary>
+        private static long Burst(ArchangelsSettings draft, Action edited, Action flush = null)
+        {
+            long start = Stopwatch.GetTimestamp();
+            for (int edit = 0; edit < Edits; edit++)
+            {
+                draft.projectName = edit % 2 == 0 ? "Fixture draft" : SavedName;
+                edited();
+            }
+            flush?.Invoke();
+            return Stopwatch.GetTimestamp() - start;
+        }
+
+        /// <summary>Reads the Editor surface state without exposing production internals.</summary>
+        private static T Read<T>(ArchangelsWindow window, string name) =>
+            (T)typeof(ArchangelsWindow).GetField(name, WindowMembers).GetValue(window);
+
+        /// <summary>Binds the exact shared refresh implementation and the package scheduler entry.</summary>
+        private static Action Bind(ArchangelsWindow window, string name) =>
+            (Action)typeof(ArchangelsWindow).GetMethod(name, WindowMembers).CreateDelegate(typeof(Action), window);
+    }
+}

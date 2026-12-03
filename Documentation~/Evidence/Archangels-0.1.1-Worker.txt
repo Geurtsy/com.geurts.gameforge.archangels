@@ -1,0 +1,23 @@
+test_absent_gitflow_starts_nothing (__main__.WorkerAcceptance.test_absent_gitflow_starts_nothing)
+Optional package removal stops queue actions while preserving core source and runner state. ... ok
+test_classification_preserves_real_blockers (__main__.WorkerAcceptance.test_classification_preserves_real_blockers)
+Unknown retained work, model auth and explicit stop never become transport retries. ... ok
+test_host_control_dispatch_is_once_and_scope_bound (__main__.WorkerAcceptance.test_host_control_dispatch_is_once_and_scope_bound)
+Only a fixed explicitly scoped operation dispatches once; changed config stays untouched. ... ok
+test_host_control_uncertain_claim_is_not_replayed (__main__.WorkerAcceptance.test_host_control_uncertain_claim_is_not_replayed)
+An interrupted dispatch retains a reconciliation receipt and never retries implicitly. ... ok
+test_operator_lock_with_stale_pid_is_not_reported_as_live_publisher (__main__.WorkerAcceptance.test_operator_lock_with_stale_pid_is_not_reported_as_live_publisher)
+A real held lock can belong to maintenance while old processor metadata remains. ... ok
+test_resolved_package_required_not_only_manifest (__main__.WorkerAcceptance.test_resolved_package_required_not_only_manifest)
+GitFlow declaration alone does not enable boot queue work. ... ok
+test_running_owner_is_never_started_again (__main__.WorkerAcceptance.test_running_owner_is_never_started_again)
+A live existing owner is observed once and never replaced by another publisher. ... ok
+test_status_redacts_common_secret_shapes (__main__.WorkerAcceptance.test_status_redacts_common_secret_shapes)
+Operational notifications do not retain embedded credential forms. ... ok
+test_transport_resumes_are_bounded_and_persisted (__main__.WorkerAcceptance.test_transport_resumes_are_bounded_and_persisted)
+One supported resume is followed by backoff and retained budget, without editing queue data. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.337s
+
+OK

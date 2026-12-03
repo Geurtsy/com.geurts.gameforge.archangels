@@ -3,7 +3,8 @@ from pathlib import Path
 import hashlib
 import json
 import re
-import sys
+import subprocess
+from xml.etree import ElementTree
 import tomllib
 
 root = Path(__file__).resolve().parent.parent
@@ -12,17 +13,42 @@ capabilities = json.loads((root / 'ForgeCapabilities.json').read_text(encoding='
 release = json.loads((root / 'ReleaseDocumentation.json').read_text(encoding='utf-8'))
 assert package['name'] == capabilities['packageId'] == release['packageId'] == 'com.geurts.gameforge.archangels'
 assert package['displayName'] == 'Geurts Game Forge Archangels'
-assert package['version'] == capabilities['packageVersion'] == release['packageVersion'] == '0.1.0'
+assert package['version'] == capabilities['packageVersion'] == release['packageVersion'] == '0.1.1'
 assert package['dependencies'] == {'com.geurts.gameforge.god': '0.44.0'}
 assert capabilities['operations'] == []
 assert package['unity'] == '6000.6' and package['unityRelease'] == '3f1'
 validation = json.loads((root / 'Documentation~/Validation.json').read_text(encoding='utf-8'))
-for item in validation['evidence']:
-    artifact = root / item['path']
-    assert artifact.is_file() and hashlib.sha256(artifact.read_bytes()).hexdigest() == item['sha256'], item['path'] + ': evidence drift'
-for item in validation['compilerDiagnostics']['currentOwnSourceCompile']['sourceFiles']:
-    assert hashlib.sha256((root / item['path']).read_bytes()).hexdigest() == item['sha256'], item['path'] + ': compiled source changed'
-for document in release['currentDocuments']:
+assert validation['packageId'] == package['name'] and validation['packageVersion'] == package['version']
+assert validation['publicationReady'] is True
+candidate = validation['testedSourceCommit']
+assert re.fullmatch(r'[0-9a-f]{40}', candidate)
+tested = validation['testedPackage']
+assert tested == {'commit': candidate, 'version': package['version'],
+                  'gitUrl': package['repository']['url'] + '#' + candidate}
+subprocess.run(['git', 'merge-base', '--is-ancestor', candidate, 'HEAD'], cwd=root, check=True)
+subprocess.run(['git', 'diff', '--exit-code', candidate, '--', 'package.json', 'Editor', 'Tests', 'RoleDefinitions~', 'ReadyToUse~', 'Tools~/QueueWorker'],
+               cwd=root, check=True)
+
+def evidence_file(relative):
+    path = (root / relative).resolve(strict=True)
+    assert path.is_relative_to(root / 'Documentation~' / 'Evidence') and path.is_file(), relative
+    return path
+
+nunit = ElementTree.parse(evidence_file(validation['testResult'])).getroot()
+assert nunit.tag == 'test-run' and nunit.attrib['result'] == 'Passed'
+assert all(nunit.attrib[key] == '0' for key in ('failed', 'skipped', 'inconclusive'))
+assert int(nunit.attrib['passed']) == validation['passed'] > 0
+passed = {item.attrib['fullname'] for item in nunit.findall('.//test-case[@result="Passed"]')}
+assert set(validation['passedTests']) == passed and len(passed) == validation['passed']
+compiler = json.loads(evidence_file(validation['compilerReport']).read_bytes())
+assert compiler['testedSourceCommit'] == candidate and compiler['unityVersion'] == validation['unityVersion']
+assert compiler['diagnosticPolicy'] == 'native-default-diagnostics-v1'
+assert compiler['diagnostics'] == 0 and compiler['inputsUnchanged'] is True and compiler['policyCopiesUnchanged'] is True
+assert {'Geurts.GameForge.Archangels.Editor', 'Geurts.GameForge.Archangels.Editor.Tests'}.issubset(compiler['assemblies'])
+assert len(set(compiler['assemblies'])) == compiler['assemblyCount'] > 0
+worker = evidence_file(validation['workerTestReport']).read_text(encoding='utf-8-sig')
+assert re.search(r'(?m)^OK\s*$', worker), 'Worker regression evidence lacks a passing outcome'
+for document in (*release['currentDocuments'], *release['historicalDocuments']):
     assert (root / document).is_file(), document
 fingerprint = hashlib.sha256()
 for path in sorted(root.rglob('*')):

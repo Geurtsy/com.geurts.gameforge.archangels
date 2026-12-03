@@ -36,6 +36,7 @@ namespace Geurts.GameForge.Archangels.Editor
         private Button _save;
         private Button _generate;
         private string _loadFailure;
+        private IVisualElementScheduledItem _draftRefresh;
 
         /// <summary>Opens the canonical themed standalone surface; God independently owns its embedded instance.</summary>
         [MenuItem("Tools/Geurts Game Forge/Archangels")]
@@ -115,7 +116,7 @@ namespace Geurts.GameForge.Archangels.Editor
             {
                 Undo.RecordObject(this, "Edit Archangels settings draft");
                 EditorGUI.BeginChangeCheck(); _properties.Draw(false);
-                if (EditorGUI.EndChangeCheck()) RefreshFindings();
+                if (EditorGUI.EndChangeCheck()) QueueDraftRefresh();
             }
         }
 
@@ -193,9 +194,19 @@ namespace Geurts.GameForge.Archangels.Editor
             ArchangelsQueueSupport.RequireInstalledIfSelected(_settings);
         }
 
+        /// <summary>Coalesces Odin draft edits before rereading saved settings and generated role files.</summary>
+        private void QueueDraftRefresh()
+        {
+            _draftRefresh ??= rootVisualElement.schedule.Execute(RefreshFindings);
+            _draftRefresh.ExecuteLater(120);
+            _copyStart?.SetEnabled(false);
+            _revealFiles?.SetEnabled(false);
+        }
+
         /// <summary>Shows all current findings above collapsed sections and inactive Odin tabs without Console spam.</summary>
         private void RefreshFindings()
         {
+            _draftRefresh?.Pause();
             if (_findings == null) return;
             string failure = _loadFailure ?? _settings?.ValidateSettings();
             if (failure == null && EditorApplication.isPlayingOrWillChangePlaymode) failure = "Leave Play Mode before saving or generating.";
@@ -313,6 +324,7 @@ namespace Geurts.GameForge.Archangels.Editor
             Undo.undoRedoPerformed -= UndoChanged;
             EditorApplication.playModeStateChanged -= PlayModeChanged;
             Events.registeredPackages -= PackagesChanged;
+            _draftRefresh?.Pause(); _draftRefresh = null;
             _properties?.Dispose(); _properties = null; _theme?.Dispose(); _theme = null;
         }
     }

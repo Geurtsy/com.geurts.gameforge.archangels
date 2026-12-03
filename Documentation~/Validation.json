@@ -1,174 +1,88 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.archangels",
-  "packageVersion": "0.1.0",
-  "testedCandidateCommit": "f337a634f484beae093b50cf52d5f5c6f770e2d0",
-  "candidateSource": "git://127.0.0.1:19418/Archangels.git#f337a634f484beae093b50cf52d5f5c6f770e2d0",
-  "localValidationOnly": false,
+  "packageVersion": "0.1.1",
   "publicationReady": true,
-  "documentationAuthority": "Commandments0.68.0 candidate e4545c69dd4f1d529aea3e6205bd3c800c56a42a, GeurtsGameForgeCommandments/AGENTS.md",
-  "unityVersion": "6000.6.3f1",
-  "fixture": "C:\\archv",
-  "passed": 10,
+  "testedSourceCommit": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+  "testedPackage": {
+    "commit": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+    "version": "0.1.1",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.archangels.git#0b0e97861afe0f239efe81e469b42a4e8047ae63"
+  },
+  "unityVersion": "6000.6.10f1",
+  "fixture": {
+    "project": "disposable Windows Editor project",
+    "commandmentsVersion": "0.81.111",
+    "commandmentsCommit": "91da1d3a58db3cad7df0813b10d96921c98d0a59",
+    "packageGitPins": {
+      "com.geurts.gameforge.archangels": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+      "com.geurts.gameforge.god": "75acf7bded1e21749c9d7c2cf7c5bcfb96f58937",
+      "com.geurts.gameforge.compatibility": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664"
+    },
+    "dependencies": "God 0.50.0, Compatibility 0.6.4, private licensed Odin Inspector and Quantum Console and local Compatibility repairs for uGUI, Input System and the Unity Test Framework"
+  },
+  "testResult": "Documentation~/Evidence/Archangels-0.1.1.xml",
+  "passed": 12,
   "failed": 0,
   "skipped": 0,
-  "compilerDiagnostics": {
-    "scope": "Historical full Unity fixture run used inherited suppressCommonWarnings=1 and -warn:0; it is NOT the strict warning gate. Current own-source-only compilation uses warning level4, all nowarn removed, warnaserror+, zero diagnostics. Full dependency compilation gate remains blocked/unaccepted.",
-    "historicalObservedWarnings": 0,
-    "historicalObservedErrors": 0,
-    "historicalWarningLevel": 0,
-    "strictFullDependencyGatePassed": true,
-    "currentOwnSourceCompile": {
-      "exit": 0,
-      "warningLevel": 4,
-      "warningsAsErrors": true,
-      "nowarnAdded": false,
-      "warnings": 0,
-      "errors": 0,
-      "compilesDependencySources": false,
-      "nativeUIAcceptance": false,
-      "sourceFiles": [
-        {
-          "path": "Editor/ArchangelsAgentGenerator.cs",
-          "sha256": "9a6f8aeabe8feb736d681a3f22a0e8f5d9a39873f3c2c548464ed9b17c9516d7"
-        },
-        {
-          "path": "Editor/ArchangelsBrick.cs",
-          "sha256": "fc4fda076567d320ae76997216a1cdcd2528de41df150da0b558f170f6b7c07f"
-        },
-        {
-          "path": "Editor/ArchangelsQueueSupport.cs",
-          "sha256": "6b34e8e02d78fd83ab46ca02b6f0f1bf87616853cb3429713cd26b0bfe82e11e"
-        },
-        {
-          "path": "Editor/ArchangelsQueueWorkerEditor.cs",
-          "sha256": "8b6cddb213bebd071afc3a12483bd027a4fb696dc7f46fede0c092de82b016fc"
-        },
-        {
-          "path": "Editor/ArchangelsSettings.cs",
-          "sha256": "dcaf02d97b51dd4f326c3208a5c6c648298a2204d58581d2cce4da87e17b2f5a"
-        },
-        {
-          "path": "Editor/ArchangelsWindow.cs",
-          "sha256": "ccdaedf9f346243a33df4fc779608ba131d1edaf1b12e34310c22a3e637414d8"
-        }
-      ]
-    },
-    "currentCompleteDependencyGate": "Canonical Corev0.1.0 full67 default-policy qualification,0diagnostics/2546inputsunchanged; all7currentArchC# rawmatch. Nativeimmutablewarn0unchanged; privatecopiesrestoredefaultpolicy."
-  },
-  "independentTomlParser": {
-    "python": "3.14.7",
-    "rolesParsed": 6,
-    "escaping": "passed",
-    "ownership": "passed",
-    "crlf": "passed",
-    "forcedModelOrReasoning": false,
-    "renderer": "Actual current owning C# source compiled against real resolved dependencies; Render invoked without native API calls.",
-    "rendererAssemblySha256": "8aec7ef48cf50960e1251f44eb7f87b7f23b0c481bf8b9afabd1f5e9ca144452"
-  },
-  "privateDependencyProfile": [
-    {
-      "name": "Odin4.0.2.4",
-      "allPresentFilesByteEqual": true,
-      "absentAfterImport": [
-        "Odin Inspector/Modules/Unity.Mathematics/MathematicsDrawers.cs",
-        "Odin Inspector/Modules/Unity.Mathematics/Sirenix.OdinInspector.Modules.UnityMathematics.asmdef"
-      ]
-    },
-    {
-      "name": "Existing private repaired Quantum Console profile",
-      "allPresentFilesByteEqual": true,
-      "absentAfterImport": []
-    }
+  "passedTests": [
+    "Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe.CoalescesDraftEditsAndPreservesExplicitActions",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.CustomFileAndDirectoryCollisionsArePreserved",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ExportRealRendererOutputForIndependentParsing",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GenerationIsIdempotentAndPreservesUnrelatedFiles",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GodStoreRetainsSettingsAndRejectsUnsupportedPayloads",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.HiddenWindowProvidesExplicitActionsAndCleansUp",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.LinkedOutputAncestorIsPreservedWithoutWriting",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.MissingGitFlowBlocksOnlySelectedQueueRole",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ModifiedRoleConflictsBeforeAnyTargetWrite",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.OverlongTemporaryPathsFailBeforeMutation",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SettingsValidateBoundariesAndOptionalRoleDefaults",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting"
   ],
-  "unverified": [
-    "Visual acceptance user-waived, not passed; desktop control stays stopped.",
-    "Generate writes definitions and never launches agents or authenticates Notion.",
-    "Continuous operation requires explicit Windows task setup plus installed GitFlow and supported existing game runner; no daemon starts on package installation.",
-    "New host IPC protocol is tested in isolation and is not deployed to live Dreadvault. Genuine reboot/pre-sign-in survival remains unverified.",
-    "No native Steam/network/player/voice/Notion-write or successful autonomous source-repair claim.",
-    "A stale repository-identity paragraph in AGENTS.md is retained due automatic review rejection; README/package metadata identify the verified owner."
-  ],
-  "evidence": [
-    {
-      "path": "Documentation~/Evidence/Archangels.xml",
-      "sha256": "747afb3538721b9ee67e0b76d308ac9c30078c96a39a46c32e633ac9849ea9ce"
-    },
-    {
-      "path": "Documentation~/Evidence/DependencyHashes.json",
-      "sha256": "4b83c8bab8083dfa41b590ba2418fbe9f6f4a10dddbcd0db4ee73195207a0b54"
-    },
-    {
-      "path": "Documentation~/Evidence/OwnSourceCompile.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "Documentation~/Evidence/OwnSourceCompile.rsp",
-      "sha256": "5ac5bd3bdc47713d83a716dd82596e73e633687e2d2301a16c6b8fcfeeb913c1"
-    },
-    {
-      "path": "Documentation~/Evidence/packages-lock.json",
-      "sha256": "cfe532c306e0ecb552ada1f498530724994e0e05c1698c33cedefe5424eae89f"
-    },
-    {
-      "path": "Documentation~/Evidence/QueueCandidatePreservation.json",
-      "sha256": "89eb59163cf54c59e603a4deac9c11147b1090aa224dda23bdf11fcca6b1a629"
-    },
-    {
-      "path": "Documentation~/Evidence/QueueCycleResult.json",
-      "sha256": "1a9d93fc0ae34be946b8658ed02caf4bfd21af7dfc9621e2c2320d52d6365e31"
-    },
-    {
-      "path": "Documentation~/Evidence/TaskContextPreflight.json",
-      "sha256": "44ee2d251f1a0d670126249df3bf3abce5d7d3d322e38ae2f991c1673736fe25"
-    },
-    {
-      "path": "Documentation~/Evidence/Unity6000.6.3f1.log",
-      "sha256": "228c8fbd4315769a869c7ae8651109b01efcea723b362bc8fd8e26802f594377"
-    },
-    {
-      "path": "Documentation~/Evidence/QueueWorkerAdoption20261109.json",
-      "sha256": "0fe9f5b11b2f8ad5a780c9723f3a90a18192a0f6e17ac9bc24328ab5cccf8872"
-    },
-    {
-      "path": "Documentation~/Evidence/GuidedSetupNative44.json",
-      "sha256": "4e2fad49b8332544dda68de568f4a8b32675f7f3a9426baf756e17789141de77"
-    },
-    {
-      "path": "Documentation~/Evidence/Forge37Qualification559.json",
-      "sha256": "bc109a2fe162c88c5faf9bb9720888461ea310dffe348215627599b722fed9c0"
-    },
-    {
-      "path": "Documentation~/Evidence/HostControlInterop20261109.json",
-      "sha256": "8edbdfb369e67857d99ab747f8212152dcab668bec0fb2ec809c4a69ce40a7ef"
-    },
-    {
-      "path": "Documentation~/Evidence/Release0.1.0.json",
-      "sha256": "93b1fa4d81ceb2012ea4ddf8422bc6f3b2649324f449a14c39b05fe20439334d"
-    }
-  ],
-  "historicalTestScope": "10 passing Editor behavior tests at f337a634; later boot setup UI compiled but not natively exercised. Do not treat old result as all-current-source acceptance.",
-  "workerAcceptance": {
-    "tests": 9,
-    "passed": 9,
-    "failed": 0,
-    "scope": "bounded eligibility, backoff persistence, optional actual installation and no duplicate publisher operation",
-    "actualRuntime": "Historical current-session/boot-task runtime and same-S4U Git/account-default inference observed. Runtime may change independently; source IPC is not deployed. No genuine reboot proof."
-  },
-  "guidedSetupNativeRetest": "Passed exact44a8805:11/11nativeUnity6000.6.3f1Direct3D11 tests,0skips; full declared37assemblyCsc independentzero-diagnosticqualificationpassed. Physicalinteraction/renderedappearanceandwholegameclosureseparate.",
-  "hostControlProtocol": {
-    "workerTests": 9,
-    "isolatedWindowsLifecycle": "Passed: bounded client exit, one-launch duplicate resume, supervisor exit and fixture cleanup",
-    "liveDeployed": false
-  },
-  "releaseEligibility": "Documentation~/Evidence/Release0.1.0.json",
-  "visualAcceptance": {
-    "status": "user-waived",
-    "visualWaived": true,
-    "passed": false,
-    "userInstruction": "Ignore visual checks and push. Continue live queue.",
-    "desktopControlStopped": true,
-    "compilerWaived": false,
-    "functionalFailuresWaived": false
+  "compilerReport": "Documentation~/Evidence/Archangels-0.1.1-Compiler.json",
+  "workerTestReport": "Documentation~/Evidence/Archangels-0.1.1-Worker.txt",
+  "tomlReport": "Documentation~/Evidence/Archangels-0.1.1-Toml.txt",
+  "draftRefresh": {
+    "baselineCommit": "9348b0338e424f4267e6d5f543cfca66d5559f96",
+    "fixtureSource": "Documentation~/Evidence/Archangels-0.1.1-DraftProbe.cs.txt",
+    "editsPerBurst": 24,
+    "timedPairs": 7,
+    "baselineRefreshesPerBurst": 24,
+    "candidateRefreshesPerBurst": 1,
+    "debounceMilliseconds": 120,
+    "baselineMedianMilliseconds": 203.0183,
+    "candidateMedianMilliseconds": 13.4813,
+    "samples": [
+      {
+        "releasedMilliseconds": 215.2838,
+        "coalescedMilliseconds": 13.4813
+      },
+      {
+        "releasedMilliseconds": 212.6223,
+        "coalescedMilliseconds": 13.4822
+      },
+      {
+        "releasedMilliseconds": 192.9546,
+        "coalescedMilliseconds": 11.6101
+      },
+      {
+        "releasedMilliseconds": 203.0183,
+        "coalescedMilliseconds": 11.6678
+      },
+      {
+        "releasedMilliseconds": 240.4533,
+        "coalescedMilliseconds": 16.2701
+      },
+      {
+        "releasedMilliseconds": 195.2374,
+        "coalescedMilliseconds": 10.4288
+      },
+      {
+        "releasedMilliseconds": 195.5523,
+        "coalescedMilliseconds": 20.678
+      }
+    ],
+    "timingScope": "Editor work only; fixture manually flushes the single pending refresh for timing. Separate tests execute the attached scheduler, check the latest draft, verify immediate Generate enforcement, and confirm unchanged file bytes and disposal.",
+    "releasedAlgorithm": "The released settings change handler invoked the shared RefreshFindings synchronously once per edit."
   }
 }
