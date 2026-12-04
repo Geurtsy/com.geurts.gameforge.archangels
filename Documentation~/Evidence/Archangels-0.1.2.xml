@@ -1,0 +1,9 @@
+<test-run result="Passed" passed="5" failed="0" skipped="0" inconclusive="0">
+  <test-suite name="Archangels selected Editor checks" result="Passed">
+    <test-case name="ExportRealRendererOutputForIndependentParsing" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ExportRealRendererOutputForIndependentParsing" result="Passed" duration="0.040229" />
+    <test-case name="GenerationIsIdempotentAndPreservesUnrelatedFiles" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GenerationIsIdempotentAndPreservesUnrelatedFiles" result="Passed" duration="0.068166" />
+    <test-case name="MissingGitFlowBlocksOnlySelectedQueueRole" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.MissingGitFlowBlocksOnlySelectedQueueRole" result="Passed" duration="0.040370" />
+    <test-case name="ModifiedRoleConflictsBeforeAnyTargetWrite" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ModifiedRoleConflictsBeforeAnyTargetWrite" result="Passed" duration="0.050168" />
+    <test-case name="SettingsValidateBoundariesAndOptionalRoleDefaults" fullname="Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SettingsValidateBoundariesAndOptionalRoleDefaults" result="Passed" duration="0.005281" />
+  </test-suite>
+</test-run>

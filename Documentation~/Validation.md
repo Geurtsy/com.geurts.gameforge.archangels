@@ -1,5 +1,9 @@
 # Archangels validation
 
+## Archangels 0.1.2 release checks
+
+The existing Windows release job uses the shared committed Unity metadata action. Unity 6000.6.10f1 passed 5 focused Editor checks for this package. The shared fixture compiled 31 assemblies with zero default C# diagnostics. Nine isolated worker checks passed and all six generated role files parsed independently. [Exact candidate evidence](Validation.json).
+
 ## Archangels 0.1.1 on Unity 6000.6.10f1
 
 Unity 6000.6.10f1 passed 12 Edit Mode tests and native default-diagnostic qualification across 30 assemblies. The nine isolated host checks and independent parsing of all six role files passed.
