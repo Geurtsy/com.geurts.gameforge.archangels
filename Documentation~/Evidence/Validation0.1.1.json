@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.archangels",
+  "packageVersion": "0.1.1",
+  "publicationReady": true,
+  "testedSourceCommit": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+  "testedPackage": {
+    "commit": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+    "version": "0.1.1",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.archangels.git#0b0e97861afe0f239efe81e469b42a4e8047ae63"
+  },
+  "unityVersion": "6000.6.10f1",
+  "fixture": {
+    "project": "disposable Windows Editor project",
+    "commandmentsVersion": "0.81.111",
+    "commandmentsCommit": "91da1d3a58db3cad7df0813b10d96921c98d0a59",
+    "packageGitPins": {
+      "com.geurts.gameforge.archangels": "0b0e97861afe0f239efe81e469b42a4e8047ae63",
+      "com.geurts.gameforge.god": "75acf7bded1e21749c9d7c2cf7c5bcfb96f58937",
+      "com.geurts.gameforge.compatibility": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664"
+    },
+    "dependencies": "God 0.50.0, Compatibility 0.6.4, private licensed Odin Inspector and Quantum Console and local Compatibility repairs for uGUI, Input System and the Unity Test Framework"
+  },
+  "testResult": "Documentation~/Evidence/Archangels-0.1.1.xml",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Archangels.Tests.ArchangelsDraftProbe.CoalescesDraftEditsAndPreservesExplicitActions",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.CustomFileAndDirectoryCollisionsArePreserved",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ExportRealRendererOutputForIndependentParsing",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GenerationIsIdempotentAndPreservesUnrelatedFiles",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.GodStoreRetainsSettingsAndRejectsUnsupportedPayloads",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.HiddenWindowProvidesExplicitActionsAndCleansUp",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.LinkedOutputAncestorIsPreservedWithoutWriting",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.MissingGitFlowBlocksOnlySelectedQueueRole",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.ModifiedRoleConflictsBeforeAnyTargetWrite",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.OverlongTemporaryPathsFailBeforeMutation",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SettingsValidateBoundariesAndOptionalRoleDefaults",
+    "Geurts.GameForge.Archangels.Tests.ArchangelsGenerationTests.SetupStatusTracksMissingReadyStaleAndConflictWithoutWriting"
+  ],
+  "compilerReport": "Documentation~/Evidence/Archangels-0.1.1-Compiler.json",
+  "workerTestReport": "Documentation~/Evidence/Archangels-0.1.1-Worker.txt",
+  "tomlReport": "Documentation~/Evidence/Archangels-0.1.1-Toml.txt",
+  "draftRefresh": {
+    "baselineCommit": "9348b0338e424f4267e6d5f543cfca66d5559f96",
+    "fixtureSource": "Documentation~/Evidence/Archangels-0.1.1-DraftProbe.cs.txt",
+    "editsPerBurst": 24,
+    "timedPairs": 7,
+    "baselineRefreshesPerBurst": 24,
+    "candidateRefreshesPerBurst": 1,
+    "debounceMilliseconds": 120,
+    "baselineMedianMilliseconds": 203.0183,
+    "candidateMedianMilliseconds": 13.4813,
+    "samples": [
+      {
+        "releasedMilliseconds": 215.2838,
+        "coalescedMilliseconds": 13.4813
+      },
+      {
+        "releasedMilliseconds": 212.6223,
+        "coalescedMilliseconds": 13.4822
+      },
+      {
+        "releasedMilliseconds": 192.9546,
+        "coalescedMilliseconds": 11.6101
+      },
+      {
+        "releasedMilliseconds": 203.0183,
+        "coalescedMilliseconds": 11.6678
+      },
+      {
+        "releasedMilliseconds": 240.4533,
+        "coalescedMilliseconds": 16.2701
+      },
+      {
+        "releasedMilliseconds": 195.2374,
+        "coalescedMilliseconds": 10.4288
+      },
+      {
+        "releasedMilliseconds": 195.5523,
+        "coalescedMilliseconds": 20.678
+      }
+    ],
+    "timingScope": "Editor work only; fixture manually flushes the single pending refresh for timing. Separate tests execute the attached scheduler, check the latest draft, verify immediate Generate enforcement, and confirm unchanged file bytes and disposal.",
+    "releasedAlgorithm": "The released settings change handler invoked the shared RefreshFindings synchronously once per edit."
+  }
+}

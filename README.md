@@ -2,7 +2,7 @@
 
 Optional Forge brick for a human coordinator and a small AI development team. It creates actual project-scoped Codex roles and provides a Unity configuration screen. It does not run models or connect to Notion by itself.
 
-Version **0.1.1**, distributed through the [private source repository](https://github.com/Geurtsy/com.geurts.gameforge.archangels). Select its immutable versioned release explicitly after required prerequisites are ready. Publishing source does not install it in a game.
+Version **0.1.2**, distributed through the [private source repository](https://github.com/Geurtsy/com.geurts.gameforge.archangels). Select its immutable versioned release explicitly after required prerequisites are ready. Publishing source does not install it in a game.
 
 Start with [the beginner guide](Documentation~/BeginnerGuide.md). Five core roles are enabled by default: lead developer, programmer, Forge specialist, tester and reviewer. A sixth, **GitFlow Queue Steward**, starts OFF and is available only when GitFlow is installed. The separate optional [Windows boot supervisor](Documentation~/QueueWorker.md) reuses an existing game's supported queue processor. GitFlow0.1.2 itself is read-only; the game runner owns actual checks, bounded repairs and publication.
 
