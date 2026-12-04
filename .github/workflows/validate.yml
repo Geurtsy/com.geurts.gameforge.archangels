@@ -14,6 +14,8 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Verify committed Unity metadata
+        uses: Geurtsy/GeurtsGameForge_Commandments/Tools/GitHub/ValidateBrickMetadata@737fb19fba6addc5371d68554338051da56576c4
       - name: Validate source, evidence and six native role definitions
         run: python Tools~/Validate-Source.py
       - name: Test independent host safety

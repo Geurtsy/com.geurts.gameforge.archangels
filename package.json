@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.archangels",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Geurts Game Forge Archangels",
   "description": "Optional Editor configuration and shareable Codex project roles. Saving or generating does not start agents, connect to Notion, install packages or update documentation.",
   "unity": "6000.6",

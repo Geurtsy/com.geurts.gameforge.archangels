@@ -1,10 +1,14 @@
 # Archangels validation
 
+## Archangels 0.1.2 release checks
+
+The existing Windows release job uses the shared committed Unity metadata action. Unity 6000.6.10f1 passed 5 focused Editor checks for this package. The shared fixture compiled 31 assemblies with zero default C# diagnostics. Nine isolated worker checks passed and all six generated role files parsed independently. [Exact candidate evidence](Validation.json).
+
 ## Archangels 0.1.1 on Unity 6000.6.10f1
 
 Unity 6000.6.10f1 passed 12 Edit Mode tests and native default-diagnostic qualification across 30 assemblies. The nine isolated host checks and independent parsing of all six role files passed.
 
-The attached Editor fixture coalesced 24 rapid edits into one refresh. Over seven matched runs, median CPU-side elapsed time per burst fell from 203.02 ms to 13.48 ms. The timing excludes the intentional 120 ms pause. A separate assertion waits for the actual scheduler, checks the final invalid draft, and confirms immediate Generate admission, preservation of the saved configuration and generated files, and cancellation on disposal. The fixture uses God 0.50.0 and Compatibility 0.6.4. The receipt links the native test result, strict compiler report and reproducible probe. [Validation receipt](Validation.json).
+The attached Editor fixture coalesced 24 rapid edits into one refresh. Over seven matched runs, median CPU-side elapsed time per burst fell from 203.02 ms to 13.48 ms. The timing excludes the intentional 120 ms pause. A separate assertion waits for the actual scheduler, checks the final invalid draft, and confirms immediate Generate admission, preservation of the saved configuration and generated files, and cancellation on disposal. The fixture uses God 0.50.0 and Compatibility 0.6.4. The receipt links the native test result, strict compiler report and reproducible probe. [Validation receipt](Evidence/Validation0.1.1.json).
 
 Place the probe from the receipt in a disposable project Editor test folder as a C# source file. Add an assembly reference to Geurts.GameForge.Archangels.Editor.Tests and a marker named ArchangelsDraftProbe.fixture beside Assets. Use the receipt Git pins and prerequisites. Use batchmode with graphics initialized for the attached panel lifecycle assertion.
 

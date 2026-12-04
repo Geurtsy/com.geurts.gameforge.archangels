@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04
+
+- Verify committed Unity metadata in the existing Windows release job.
+
 ## 0.1.1 — 2026-12-03
 
 - Group setup and generated-file checks during draft editing. Keep explicit save, generation, reload and package changes immediate.

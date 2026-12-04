@@ -13,7 +13,7 @@ capabilities = json.loads((root / 'ForgeCapabilities.json').read_text(encoding='
 release = json.loads((root / 'ReleaseDocumentation.json').read_text(encoding='utf-8'))
 assert package['name'] == capabilities['packageId'] == release['packageId'] == 'com.geurts.gameforge.archangels'
 assert package['displayName'] == 'Geurts Game Forge Archangels'
-assert package['version'] == capabilities['packageVersion'] == release['packageVersion'] == '0.1.1'
+assert package['version'] == capabilities['packageVersion'] == release['packageVersion'] == '0.1.2'
 assert package['dependencies'] == {'com.geurts.gameforge.god': '0.44.0'}
 assert capabilities['operations'] == []
 assert package['unity'] == '6000.6' and package['unityRelease'] == '3f1'
